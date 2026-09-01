@@ -1,176 +1,105 @@
 "use client";
 
 import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { profile } from "@/content/profile";
-import { gsap, useGSAP } from "@/lib/gsap";
-import { Badge } from "@/components/ui/Badge";
-import { TextLink } from "@/components/ui/TextLink";
-import { DoodleSelfPortrait } from "@/components/ui/DoodleSelfPortrait";
 
-/**
- * About — bio, education, interests, leadership nod.
- *
- * Layout: asymmetric two-column on desktop (content-heavy left, doodle + at-a-
- * glance right); stacks on mobile. The short bold `aboutHeadline` leads,
- * followed by structured bio paragraphs, then supporting blocks (education,
- * interests, leadership).
- *
- * Scroll entrance: GSAP ScrollTrigger staggers child elements in, matching the
- * Hero's `power3.out / 0.8s` timing + `0.12s` stagger. The doodle wrapper
- * fades+scales separately so its idle `.doodle-float` CSS animation starts
- * only after the reveal (GSAP sets it to `paused` initially by toggling a
- * class). Motion-respecting via matchMedia.
- */
 export function About() {
-  const root = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        /* ── Left column: staggered text reveals ── */
-        gsap.from(".about-reveal", {
-          opacity: 0,
-          y: 28,
-          stagger: 0.1,
-          duration: 0.5,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: root.current,
-            start: "top 80%",
-            once: true,
-          },
-        });
-
-        /* ── Right column: doodle fades + scales in ── */
-        gsap.from(".about-doodle-reveal", {
-          opacity: 0,
-          scale: 0.92,
-          duration: 0.6,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: root.current,
-            start: "top 75%",
-            once: true,
-          },
-          onComplete: () => {
-            /* Start the idle float only after the entrance finishes */
-            const el = root.current?.querySelector(".doodle-float");
-            if (el) (el as HTMLElement).style.animationPlayState = "running";
-          },
-        });
-      });
-    },
-    { scope: root }
-  );
+  const y = useTransform(scrollYProgress, [0, 1], ["20%", "-20%"]);
 
   return (
-    <section
-      id="about"
-      ref={root}
-      aria-labelledby="about-heading"
-      className="bg-bg py-24 sm:py-32 border-t border-border/40 relative"
+    <section 
+      id="about" 
+      ref={ref}
+      className="relative w-full bg-surface py-32 md:py-48 overflow-hidden"
     >
       <div className="mx-auto w-full max-w-5xl px-6 sm:px-8">
-        {/* ── Eyebrow ── */}
-        <p className="about-reveal text-label text-accent mb-4 font-semibold uppercase tracking-eyebrow">
-          About
-        </p>
-
-        {/* ── Two-column grid ── */}
-        <div className="grid gap-12 lg:grid-cols-[1fr_auto] lg:gap-16">
-          {/* ─── Left: content column ─── */}
-          <div>
-            {/* Headline */}
-            <h2
-              id="about-heading"
-              className="about-reveal text-h2 font-heading text-text-primary"
+        
+        <div className="flex flex-col md:flex-row gap-16 md:gap-24 relative">
+          
+          {/* Section Marker */}
+          <div className="md:w-1/4 shrink-0">
+            <motion.div 
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-20%" }}
+              className="sticky top-32 flex flex-col gap-4"
             >
-              {profile.aboutHeadline}
-            </h2>
-
-            {/* Bio paragraphs */}
-            <div className="mt-6 space-y-3">
-              {profile.bio.map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="about-reveal text-body-lg text-text-secondary max-w-2xl"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-
-            {/* ── Education ── */}
-            <div className="mt-10">
-              <h3 className="about-reveal text-h3 font-heading text-text-primary">
-                Education
-              </h3>
-              <div className="mt-4 space-y-4">
-                {profile.education.map((entry) => (
-                  <div
-                    key={entry.degree}
-                    className="about-reveal border-border rounded-xl border p-4"
-                  >
-                    <p className="text-label font-semibold text-text-primary">
-                      {entry.degree}
-                      {entry.current && (
-                        <span className="bg-accent-subtle text-accent ml-2 inline-block rounded-full px-2 py-0.5 text-caption font-medium">
-                          Current
-                        </span>
-                      )}
-                    </p>
-                    <p className="text-body text-text-secondary mt-1">
-                      {entry.institution}
-                      {entry.affiliation ? ` — ${entry.affiliation}` : null}
-                    </p>
-                    <p className="text-caption text-text-muted mt-0.5">
-                      {entry.period}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* ── Core Interests ── */}
-            <div className="mt-10">
-              <h3 className="about-reveal text-h3 font-heading text-text-primary">
-                Core Interests
-              </h3>
-              <div className="about-reveal mt-4 flex flex-wrap gap-2">
-                {profile.interests.map((interest) => (
-                  <Badge
-                    key={interest}
-                    className="text-label rounded-full px-3 py-1"
-                  >
-                    {interest}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-
-            {/* ── Leadership nod ── */}
-            <div className="mt-10">
-              <h3 className="about-reveal text-h3 font-heading text-text-primary">
-                Leadership
-              </h3>
-              <p className="about-reveal text-body text-text-secondary mt-3 max-w-2xl">
-                {profile.leadershipNote}{" "}
-                <TextLink href="#experience">
-                  See the full timeline →
-                </TextLink>
-              </p>
-            </div>
+              <h2 className="text-label font-mono text-text-muted">
+                01 / ABOUT
+              </h2>
+              {/* Optional structural visual here */}
+              <div className="w-12 h-[1px] bg-accent" />
+            </motion.div>
           </div>
 
-          {/* ─── Right: doodle column ─── */}
-          <div className="about-doodle-reveal flex items-start justify-center lg:pt-8">
-            <div
-              className="doodle-float"
-              style={{ animationPlayState: "paused" }}
+          {/* Content */}
+          <div className="md:w-3/4 flex flex-col gap-12">
+            
+            <motion.div 
+              style={{ y }}
+              className="flex flex-col gap-8 text-lg md:text-xl text-text-secondary leading-relaxed font-body"
             >
-              <DoodleSelfPortrait className="h-48 w-48 sm:h-56 sm:w-56 lg:h-64 lg:w-64" />
-            </div>
+              <h3 className="text-3xl md:text-4xl font-heading font-medium text-text-primary leading-tight mb-4">
+                I engineer intelligent systems and robust software products from first principles.
+              </h3>
+              
+              <p>
+                Bridging artificial intelligence with full-stack product engineering. I am currently studying AI/ML at A.P. Shah Institute of Technology, building upon a strict foundation in Computer Engineering.
+              </p>
+              
+              <p>
+                My focus remains on architecture before abstraction. Whether training machine learning pipelines, structuring relational databases, or crafting complex interfaces, I prioritize writing code that is lean, scalable, and verifiable. 
+              </p>
+              
+              <p>
+                Beyond technical execution, I view software through a product lens—optimizing for performance, system reliability, and measurable user value. Technology must solve real constraints, not introduce new ones.
+              </p>
+              
+            </motion.div>
+
+            {/* Education / Hard Facts block */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-10%" }}
+              className="mt-8 border-t border-border-strong pt-8 grid grid-cols-1 md:grid-cols-2 gap-12"
+            >
+              <div>
+                <h4 className="text-sm font-mono text-text-primary uppercase tracking-widest mb-6">Current Focus</h4>
+                <ul className="flex flex-col gap-4">
+                  {profile.education.map((edu, i) => (
+                    <li key={i} className="flex flex-col gap-1">
+                      <span className="font-heading font-medium text-text-primary">{edu.degree}</span>
+                      <span className="text-sm text-text-secondary">{edu.institution}</span>
+                      <span className="text-xs font-mono text-text-muted">{edu.period}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              
+              <div>
+                <h4 className="text-sm font-mono text-text-primary uppercase tracking-widest mb-6">Certifications</h4>
+                <ul className="flex flex-col gap-4">
+                  {profile.certifications.map((cert, i) => (
+                    <li key={i} className="text-text-secondary">
+                      {cert}
+                    </li>
+                  ))}
+                  {/* TODO(content): add any other hard technical certifications or specific ML courses */}
+                  <li className="text-accent text-sm font-mono mt-2 flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+                    TODO(content): Verify additional certifications
+                  </li>
+                </ul>
+              </div>
+            </motion.div>
           </div>
         </div>
       </div>

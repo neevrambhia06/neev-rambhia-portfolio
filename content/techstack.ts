@@ -6,13 +6,12 @@ export type TechCategory = {
 };
 
 /**
- * Derived from profile.ts so skill data stays single-sourced.
- * Labels refined per Phase 5 content update.
+ * Categorized technology system following the "NEEV = FOUNDATION" hierarchy.
  */
 export const techstack: TechCategory[] = [
-  { label: 'Languages & OOP', items: profile.skills.languages },
-  { label: 'Frameworks & Libraries', items: profile.skills.frameworks },
-  { label: 'Databases', items: profile.skills.databases },
-  { label: 'Hardware & IoT', items: profile.skills.hardware },
-  { label: 'Tools', items: profile.skills.tools },
+  { label: 'Intelligence (AI & ML)', items: ['Python', 'Machine Learning', 'Computer Vision', 'Data Processing', 'AI Systems'] },
+  { label: 'Systems (Frontend & Backend)', items: ['Next.js', 'React', 'Node.js', 'Express', 'Tailwind CSS', 'REST APIs', 'FastAPI'] },
+  { label: 'Infrastructure (Databases & Cloud)', items: ['PostgreSQL', 'MongoDB', 'Supabase', 'Firebase', 'NoSQL'] },
+  { label: 'Foundation (Programming & Tools)', items: ['JavaScript', 'TypeScript', 'Java', 'C++', 'Git', 'GitHub', 'Figma', 'Claude Code', 'Cursor'] },
+  { label: 'Hardware (IoT)', items: ['ESP32', 'Arduino', 'IoT Systems'] }
 ];

@@ -1,5 +1,6 @@
 import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
+import { FoundationLine } from "@/components/ui/FoundationLine";
 
 export default function SiteLayout({
   children,
@@ -8,6 +9,7 @@ export default function SiteLayout({
 }) {
   return (
     <>
+      <FoundationLine />
       <Nav />
       {children}
       <Footer />

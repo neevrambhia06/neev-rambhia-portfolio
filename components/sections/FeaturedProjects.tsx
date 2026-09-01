@@ -1,112 +1,134 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
-import { Card } from "@/components/ui/Card";
 import { TextLink } from "@/components/ui/TextLink";
 import { projects } from "@/content/projects";
 
-/**
- * FeaturedProjects — a bento-style grid highlighting key work.
- * 
- * Layout:
- * - Uses a 6-column CSS grid on desktop to allow varied sizing.
- * - The first project (Voltpark) spans 4 columns and 2 rows to act as a flagship feature.
- * - Subsequent projects span 2 or 3 columns to create an asymmetric, interlocking grid.
- * - Stacks to a single column on mobile.
- * 
- * Interaction:
- * - Built using Framer Motion for a simple stagger-in on scroll.
- * - Hover state uses a subtle custom lift (-translate-y-1) and a soft glow/shadow
- *   to feel polished without relying on premium UI libraries.
- */
-
-const container: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { ease: "easeOut", duration: 0.6 },
-  },
-};
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { EffectCoverflow, Pagination } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/effect-coverflow';
+import 'swiper/css/pagination';
 
 export function FeaturedProjects() {
   const featured = projects.filter((project) => project.featured);
 
   return (
-    <section id="projects" aria-labelledby="projects-heading" className="bg-bg py-24 sm:py-32 border-t border-border/40 relative">
-      <div className="mx-auto w-full max-w-5xl px-6 sm:px-8">
-        <p className="text-label text-accent mb-4 font-semibold uppercase tracking-eyebrow">
-          Work
-        </p>
-        <h2 id="projects-heading" className="text-h2 font-heading text-text-primary mb-12">
-          Featured Projects
-        </h2>
+    <section id="projects" aria-labelledby="projects-heading" className="bg-bg py-24 md:py-32 relative overflow-hidden">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
 
-        <motion.ul
-          className="grid grid-cols-1 md:grid-cols-6 gap-6"
-          variants={container}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
+        <div className="mb-12 md:mb-20 flex flex-col md:flex-row md:items-end justify-between border-b border-border-strong pb-8 px-2 md:px-8">
+          <div>
+            <h2 id="projects-heading" className="text-h2 font-heading text-text-primary">
+              Selected Work
+            </h2>
+            <p className="mt-4 text-text-secondary max-w-xl">
+              A curated collection of products, systems, and tools I have engineered.
+            </p>
+          </div>
+          <p className="hidden md:block text-label font-mono text-text-muted">
+            02 / PROJECTS
+          </p>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-10%" }}
+          transition={{ duration: 0.7 }}
+          className="w-full relative px-0 md:px-8"
         >
-          {featured.map((project, i) => {
-            // Grid sizing logic for 3 text-heavy items without cover images:
-            // Item 0 (Voltpark): flagship, spans full width of the first row (6 cols)
-            // Item 1, 2: half width, span 3 cols each on the second row
-            let spanClass = "md:col-span-6";
-            if (i === 0) spanClass = "md:col-span-6 lg:col-span-6";
-            else spanClass = "md:col-span-6 lg:col-span-3";
+          {/* Swiper Custom Styles via Tailwind arbitrary values in globals or inline */}
+          <style dangerouslySetInnerHTML={{
+            __html: `
+              .swiper-pagination-bullet { background: var(--text-muted); opacity: 0.5; }
+              .swiper-pagination-bullet-active { background: var(--accent); opacity: 1; }
+              .swiper-3d .swiper-slide-shadow-left,
+              .swiper-3d .swiper-slide-shadow-right { background-image: none !important; }
+            `
+          }} />
 
-            return (
-              <motion.li key={project.slug} className={spanClass} variants={item}>
-                <Card className="h-full group hover:-translate-y-1 transition-all duration-300 relative overflow-hidden flex flex-col p-8">
-                  {/* Subtle hover gradient/glow */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                  
-                  <article className="flex flex-col h-full z-10 relative">
-                    <h3 className="text-h3 font-heading text-text-primary mb-3">
-                      <TextLink
-                        href={`/projects/${project.slug}`}
-                        className="before:absolute before:inset-0"
-                      >
-                        {project.title}
-                      </TextLink>
-                    </h3>
-                    <p className="text-text-secondary text-body mb-8 flex-grow">
-                      {project.summary}
-                    </p>
-                    <div className="mt-auto">
-                      <div className="flex flex-wrap gap-2 mb-8">
-                        {project.tech.map((tech) => (
-                          <Badge key={tech} className="text-xs">
+          <Swiper
+            effect={'coverflow'}
+            grabCursor={true}
+            centeredSlides={true}
+            slidesPerView={1.1}
+            breakpoints={{
+              640: { slidesPerView: 1.5 },
+              1024: { slidesPerView: 2 },
+            }}
+            coverflowEffect={{
+              rotate: 5,
+              stretch: 0,
+              depth: 100,
+              modifier: 2,
+              slideShadows: false,
+            }}
+            pagination={{ clickable: true, dynamicBullets: true }}
+            modules={[EffectCoverflow, Pagination]}
+            className="w-full pb-16 pt-8"
+          >
+            {featured.map((project, index) => (
+              <SwiperSlide key={project.slug} className="h-auto">
+                <article
+                  className="group relative h-full flex flex-col border border-border bg-bg-elevated rounded-2xl overflow-hidden shadow-card transition-all duration-500 hover:shadow-card-hover"
+                >
+                  {/* Media / Placeholder Area */}
+                  <div className="relative bg-surface min-h-[260px] lg:min-h-[320px] flex items-center justify-center overflow-hidden border-b border-border">
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,var(--accent-subtle)_1px,transparent_1px)] bg-[size:24px_24px] opacity-40" />
+                    <div className="relative z-10 flex flex-col items-center gap-4 px-8 text-center group-hover:scale-105 transition-transform duration-700">
+                      <span className="text-[6rem] md:text-[8rem] font-heading font-bold text-text-primary/[0.03] leading-none select-none" aria-hidden="true">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-mono text-sm text-text-muted">
+                        TODO(content): Add project screenshot
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Content Area */}
+                  <div className="flex flex-col flex-grow justify-between p-6 md:p-8">
+                    <div>
+                      <div className="mb-4 flex flex-wrap gap-2">
+                        {project.tech.slice(0, 3).map((tech) => (
+                          <Badge key={tech} className="text-[0.65rem]">
                             {tech}
                           </Badge>
                         ))}
+                        {project.tech.length > 3 && (
+                          <span className="text-[0.65rem] font-mono text-text-muted px-2 py-0.5">
+                            +{project.tech.length - 3}
+                          </span>
+                        )}
                       </div>
-                      <p className="text-label text-accent font-medium group-hover:text-accent-hover transition-colors inline-flex items-center">
-                        Read case study
-                        <span className="ml-1 transition-transform group-hover:translate-x-1">
-                          →
-                        </span>
+
+                      <h3 className="text-xl md:text-2xl font-heading font-bold text-text-primary mb-3">
+                        {project.title}
+                      </h3>
+
+                      <p className="text-text-secondary mb-6 text-sm md:text-base leading-relaxed line-clamp-3">
+                        {project.summary}
                       </p>
                     </div>
-                  </article>
-                </Card>
-              </motion.li>
-            );
-          })}
-        </motion.ul>
+
+                    <div className="flex items-center gap-6 mt-auto">
+                      <TextLink
+                        href={`/projects/${project.slug}`}
+                        className="inline-flex items-center gap-2 font-mono text-sm tracking-wide text-primary font-medium transition-colors hover:text-accent no-underline hover:no-underline"
+                      >
+                        View Case Study
+                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                      </TextLink>
+                    </div>
+                  </div>
+                </article>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </motion.div>
+
       </div>
     </section>
   );

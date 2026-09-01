@@ -1,8 +1,3 @@
-/**
- * Single source of truth for personal data.
- * Every section/component imports from here — never hardcode profile text.
- */
-
 export type Education = {
   degree: string;
   institution: string;
@@ -15,11 +10,8 @@ export type Education = {
 export type Profile = {
   name: string;
   role: string;
-  /** One-line value proposition for the hero. */
   tagline: string;
-  /** Short, bold intro statement — the lede headline of the About section. */
   aboutHeadline: string;
-  /** Short bio paragraphs for the About section. */
   bio: string[];
   interests: string[];
   leadershipNote: string;
@@ -31,40 +23,32 @@ export type Profile = {
   };
   education: Education[];
   certifications: string[];
-  skills: {
-    languages: string[];
-    frameworks: string[];
-    databases: string[];
-    hardware: string[];
-    tools: string[];
-  };
 };
 
 export const profile: Profile = {
   name: "Neev Rambhia",
-  role: "AI/ML Engineering Student • Full-Stack AI Developer • Product Builder",
+  role: "AI/ML Engineer • Full-Stack Developer • Product Builder",
   tagline:
-    "I build AI-powered products end to end — from ML models and IoT hardware to polished full-stack web experiences.",
+    "Engineering intelligent systems and robust software products from first principles.",
   aboutHeadline:
-    "AI/ML engineering student and full-stack product builder — I ship real products, not just prototypes.",
+    "I believe good products start with strong foundations — understanding the problem, architecting the system, and building technology that scales.",
   bio: [
-    "I'm an AI/ML engineering student at A.P. Shah Institute of Technology (University of Mumbai, Class of 2028), with a diploma in Computer Engineering from Shri Bhagubhai Mafatlal Polytechnic.",
-    "I work across the stack — machine learning in Python, full-stack web with React and Next.js, and hardware/IoT systems on ESP32 and Arduino. I care about shipping products, not just prototypes.",
+    "I bridge the gap between artificial intelligence and product engineering. Currently studying AI/ML at A.P. Shah Institute of Technology (following a foundation in Computer Engineering from SBMP), I focus on writing clean, scalable, and maintainable code.",
+    "My work spans training machine learning models, designing backend architectures, and crafting intuitive user interfaces. I don't just write code; I build systems that solve real problems.",
   ],
   interests: [
-    "AI",
-    "Agentic AI",
+    "Artificial Intelligence",
+    "Machine Learning",
     "Full-Stack Development",
-    "Automation",
     "Product Engineering",
+    "Automation",
     "Modern Web Technologies",
   ],
   leadershipNote:
-    "As Technical Head for a multi-day Jain Temple Exhibition, I led technical operations, media coverage, and volunteer coordination — experience that shaped how I run projects and teams.",
+    "As Technical Head for a multi-day Jain Temple Exhibition, I led technical operations, media coverage, and team coordination. This experience reinforced my belief that successful execution requires clear communication, problem-solving under constraints, and a strong foundational plan.",
   links: {
-    // TODO: confirm real handles/addresses.
     email: "neevrambhia06@gmail.com",
-    phone: "+91 9372266373", // Included in data; omit from public UI if preferred.
+    phone: "+91 9372266373", 
     github: "https://github.com/neevrambhia06",
     linkedin: "https://www.linkedin.com/in/neevrambhia",
   },
@@ -86,36 +70,4 @@ export const profile: Profile = {
     "Oracle Academy Java Certification",
     "Deloitte Australia Virtual Internship (Forage)",
   ],
-  skills: {
-    languages: ["Python", "Java", "JavaScript", "TypeScript", "C++", "PHP"],
-    frameworks: [
-      "React",
-      "Next.js",
-      "Node.js",
-      "Express",
-      "Tailwind CSS",
-      "Three.js",
-      "React Three Fiber",
-      "FastAPI",
-    ],
-    databases: [
-      "MySQL",
-      "PostgreSQL",
-      "MongoDB",
-      "Firebase",
-      "Supabase",
-      "NoSQL",
-    ],
-    hardware: ["ESP32", "Arduino", "GPS", "DHT22", "IoT Systems"],
-    tools: [
-      "Git",
-      "GitHub",
-      "VS Code",
-      "Colab",
-      "Figma",
-      "Claude Code",
-      "Codex",
-      "Cursor",
-    ],
-  },
 };

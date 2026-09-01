@@ -1,6 +1,13 @@
 import "./globals.css";
 import { fontBody, fontHeading, fontMono } from "@/lib/fonts";
 import { defaultMetadata } from "@/lib/metadata";
+import { cn } from "@/lib/utils";
+import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { WordsPreloader } from "@/components/ui/WordsPreloader";
+import { CookieConsent } from "@/components/ui/CookieConsent";
+import { Nav } from "@/components/layout/Nav";
+import { Footer } from "@/components/layout/Footer";
+import { FoundationLine } from "@/components/ui/FoundationLine";
 
 export const metadata = defaultMetadata;
 
@@ -12,9 +19,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fontHeading.variable} ${fontBody.variable} ${fontMono.variable}`}
+      className={cn(fontHeading.variable, fontBody.variable, fontMono.variable, "font-sans")}
     >
-      <body className="font-body antialiased">{children}</body>
+      <body className="font-body antialiased overflow-x-hidden max-w-full">
+        <WordsPreloader />
+        <Nav />
+        <FoundationLine />
+        <SmoothScrollProvider>
+          {children}
+          <Footer />
+        </SmoothScrollProvider>
+        <CookieConsent />
+      </body>
     </html>
   );
 }

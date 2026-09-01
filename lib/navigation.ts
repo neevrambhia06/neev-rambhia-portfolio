@@ -4,12 +4,11 @@
  */
 export const sections = [
   { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
   { id: "tech-stack", label: "Tech Stack" },
-  { id: "github", label: "GitHub" },
   { id: "achievements", label: "Achievements" },
-  { id: "gallery", label: "Gallery" },
+  { id: "github", label: "GitHub" },
   { id: "contact", label: "Contact" },
 ] as const;
 
@@ -22,8 +21,8 @@ export type SectionId = (typeof sections)[number]["id"];
  */
 const primaryNavIds: SectionId[] = [
   "about",
-  "experience",
   "projects",
+  "experience",
   "achievements",
 ];
 export const primaryNav = sections.filter((s) => primaryNavIds.includes(s.id));

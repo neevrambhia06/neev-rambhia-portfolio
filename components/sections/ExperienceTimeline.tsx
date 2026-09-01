@@ -1,32 +1,24 @@
 "use client";
 
 import { useRef } from "react";
-import { Card } from "@/components/ui/Card";
 import { experience } from "@/content/experience";
 import { gsap, useGSAP } from "@/lib/gsap";
 
-/**
- * ExperienceTimeline — vertical connected timeline with GSAP scroll-scrub.
- *
- * Structure:
- *   ┌──────────────────────────────────────────────────────────┐
- *   │  Central vertical rail (.timeline-rail)                 │
- *   │    ├ drawn line (.timeline-line) — scaleY scrubbed 0→1  │
- *   │    ├ node ● (.timeline-node)                            │
- *   │    ├ card  (.timeline-card) — alternates left/right     │
- *   │    ├ node ●                                             │
- *   │    └ card                                               │
- *   └──────────────────────────────────────────────────────────┘
- *
- * Desktop: alternating left/right cards via CSS grid columns.
- * Mobile:  collapses to single-column with rail on the left edge.
- *
- * GSAP (scroll-linked choreography per lib/gsap.ts convention):
- *  - The connecting line scrubs its scaleY from 0→1 as you scroll through
- *    the section — smooth and continuous, not stepped.
- *  - Each card + node fades/slides in when it enters the viewport (once).
- *  - All motion gated behind matchMedia(prefers-reduced-motion).
- */
+import {
+  Timeline,
+  TimelineContent,
+  TimelineDate,
+  TimelineHeader,
+  TimelineIndicator,
+  TimelineItem,
+  TimelineSeparator,
+} from "@/components/reui/timeline";
+
+import {
+  Avatar,
+  AvatarFallback,
+} from "@/components/ui/avatar";
+
 export function ExperienceTimeline() {
   const root = useRef<HTMLElement>(null);
 
@@ -34,58 +26,39 @@ export function ExperienceTimeline() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        /* ── Progressive line draw via scroll scrub ── */
-        gsap.fromTo(
-          ".timeline-line",
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: "power2.out",
-            duration: 0.8,
-            scrollTrigger: {
-              trigger: root.current,
-              start: "top 70%",
-              once: true,
-            },
-          }
-        );
-
-        /* ── Reveal each entry (node + card) as it enters ── */
+        // Find all timeline items
         const entries = gsap.utils.toArray<HTMLElement>(".timeline-entry");
-        entries.forEach((entry, i) => {
-          const card = entry.querySelector(".timeline-card");
-          const node = entry.querySelector(".timeline-node");
-          const isLeft = i % 2 === 0;
+        entries.forEach((entry) => {
+          const content = entry.querySelector(".timeline-content");
+          const indicator = entry.querySelector(".timeline-indicator");
 
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: entry,
-              start: "top 82%",
+              start: "top 85%",
               once: true,
             },
           });
 
-          /* Node pops in */
-          if (node) {
-            tl.from(node, {
+          if (indicator) {
+            tl.from(indicator, {
               scale: 0,
               opacity: 0,
-              duration: 0.4,
+              duration: 0.5,
               ease: "back.out(2)",
             });
           }
 
-          /* Card slides in from the side it's placed on */
-          if (card) {
+          if (content) {
             tl.from(
-              card,
+              content,
               {
                 opacity: 0,
-                x: isLeft ? -32 : 32,
-                duration: 0.5,
+                y: 20,
+                duration: 0.6,
                 ease: "power2.out",
               },
-              "-=0.2"
+              "-=0.3"
             );
           }
         });
@@ -99,100 +72,74 @@ export function ExperienceTimeline() {
       id="experience"
       ref={root}
       aria-labelledby="experience-heading"
-      className="bg-bg py-24 sm:py-32 border-t border-border/40 relative"
+      className="bg-bg py-32 border-t border-border-strong relative"
     >
       <div className="mx-auto w-full max-w-5xl px-6 sm:px-8">
-        {/* ── Eyebrow + heading ── */}
-        <p className="text-label text-accent mb-4 font-semibold uppercase tracking-eyebrow">
-          Experience
-        </p>
-        <h2
-          id="experience-heading"
-          className="text-h2 font-heading text-text-primary"
-        >
-          Where I&rsquo;ve contributed
-        </h2>
+        
+        <div className="mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between border-b border-border-strong pb-8">
+          <div>
+            <h2 id="experience-heading" className="text-h2 font-heading text-text-primary">
+              Experience
+            </h2>
+          </div>
+          <p className="hidden md:block text-label font-mono text-text-muted">
+            03 / EXPERIENCE
+          </p>
+        </div>
 
-        {/* ── Timeline ── */}
-        <ol
-          className="timeline-rail relative mt-14"
-          aria-label="Experience timeline"
-        >
-          {/* Connecting line — anchored top-to-bottom of the rail.
-              transform-origin is top so scaleY(0→1) draws downward. */}
-          <li aria-hidden="true" className="pointer-events-none">
-            {/* Mobile: left-aligned line | Desktop: center-aligned line */}
-            <div className="timeline-line bg-border-strong absolute top-0 left-[11px] h-full w-[2px] origin-top lg:left-1/2 lg:-translate-x-1/2" />
-          </li>
-
-          {experience.map((entry, i) => {
-            const isLeft = i % 2 === 0;
-            return (
-              <li
+        <div className="w-full">
+          <Timeline defaultValue={experience.length}>
+            {experience.map((entry, idx) => (
+              <TimelineItem
                 key={`${entry.role}-${entry.organization}`}
-                className={`timeline-entry relative grid gap-x-8 pb-14 last:pb-0 lg:grid-cols-[1fr_auto_1fr] lg:gap-x-10 ${
-                  isLeft
-                    ? "lg:[&>.timeline-card]:col-start-1 lg:[&>.timeline-node-col]:col-start-2 lg:[&>.timeline-spacer]:col-start-3"
-                    : "lg:[&>.timeline-spacer]:col-start-1 lg:[&>.timeline-node-col]:col-start-2 lg:[&>.timeline-card]:col-start-3"
-                }`}
+                step={idx + 1}
+                className="timeline-entry group-data-[orientation=vertical]/timeline:ms-12 mb-16 last:mb-0"
               >
-                {/* ── Node column (the dot on the rail) ── */}
-                <div className="timeline-node-col absolute left-0 top-1 z-10 flex items-center justify-center lg:static lg:row-start-1">
-                  <span
-                    className="timeline-node bg-accent block h-[24px] w-[24px] rounded-full border-[4px] border-white shadow-card"
-                    aria-hidden="true"
-                  />
-                </div>
+                <TimelineHeader>
+                  <TimelineSeparator className="bg-border group-data-[orientation=vertical]/timeline:top-2 group-data-[orientation=vertical]/timeline:-left-[2.1rem] group-data-[orientation=vertical]/timeline:h-[calc(100%+3rem)] group-data-[orientation=vertical]/timeline:translate-y-6" />
+                  <TimelineIndicator className="timeline-indicator size-10 overflow-hidden rounded-none border border-border group-data-[orientation=vertical]/timeline:-left-[3.35rem] bg-bg-elevated flex items-center justify-center">
+                    <Avatar className="size-10">
+                      <AvatarFallback className="text-sm font-bold bg-surface text-text-primary">
+                        {entry.organization
+                          .split(" ")
+                          .map((n) => n[0])
+                          .join("")
+                          .substring(0, 2)}
+                      </AvatarFallback>
+                    </Avatar>
+                  </TimelineIndicator>
+                </TimelineHeader>
+                <TimelineContent className="timeline-content -mt-1 pb-4">
+                  <div className="flex flex-col md:flex-row md:justify-between md:items-baseline mb-4">
+                    <div>
+                      <h3 className="text-h3 font-heading text-text-primary">{entry.role}</h3>
+                      <p className="text-body-lg text-accent font-medium mt-1">{entry.organization}</p>
+                    </div>
+                    <TimelineDate className="mt-2 md:mt-0 font-mono text-text-muted text-sm uppercase tracking-wider">
+                      {entry.period}
+                    </TimelineDate>
+                  </div>
 
-                {/* ── Card ── */}
-                <div className="timeline-card pl-10 lg:row-start-1 lg:pl-0">
-                  <Card className="relative">
-                    <article>
-                      <h3 className="text-h3 font-heading text-text-primary">
-                        {entry.role}{" "}
-                        <span className="text-text-muted font-normal">
-                          — {entry.organization}
-                        </span>
-                      </h3>
-                      {entry.period && (
-                        <p className="text-caption text-text-muted mt-1 font-mono">
-                          {entry.period}
-                        </p>
-                      )}
-                      {entry.summary && (
-                        <p className="text-body text-text-secondary mt-3">
-                          {entry.summary}
-                        </p>
-                      )}
-                      {entry.highlights && (
-                        <ul className="mt-4 space-y-2">
-                          {entry.highlights.map((highlight) => (
-                            <li
-                              key={highlight}
-                              className="text-body text-text-secondary flex items-start gap-2"
-                            >
-                              <span
-                                className="bg-accent mt-[9px] block h-[5px] w-[5px] shrink-0 rounded-full"
-                                aria-hidden="true"
-                              />
-                              {highlight}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </article>
-                  </Card>
-                </div>
+                  <div className="border border-border-strong bg-bg-elevated shadow-card p-6 md:p-8 mt-6">
+                    <p className="text-body text-text-secondary mb-6">{entry.summary}</p>
+                    
+                    {entry.highlights && (
+                      <ul className="space-y-3">
+                        {entry.highlights.map((highlight, hIdx) => (
+                          <li key={hIdx} className="flex items-start text-sm text-text-secondary">
+                            <span className="w-1.5 h-1.5 bg-border-strong mt-2 mr-3 shrink-0" />
+                            <span>{highlight}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </TimelineContent>
+              </TimelineItem>
+            ))}
+          </Timeline>
+        </div>
 
-                {/* ── Spacer (opposite side on desktop, hidden on mobile) ── */}
-                <div
-                  className="timeline-spacer hidden lg:block lg:row-start-1"
-                  aria-hidden="true"
-                />
-              </li>
-            );
-          })}
-        </ol>
       </div>
     </section>
   );

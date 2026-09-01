@@ -8,9 +8,9 @@ My personal site: selected projects with case studies, experience and contact.
 
 ## Stack
 
-`Next.js 15` (App Router) `React 19` `TypeScript` · `Tailwind v4` · `GSAP` (scroll-driven reveals) `Framer Motion` (micro-interactions) · `Web3Forms` · `Vercel`
+`Next.js 15` (App Router) `React 19` `TypeScript` · `Tailwind v4` · `Lucide` (icons) · `GSAP` (scroll-driven reveals) `Framer Motion` (micro-interactions) · `Web3Forms` · `Vercel`
 
-Type: Bricolage Grotesque for headings, Figtree for body, both via `next/font`.
+Type: Space Grotesk for headings, Manrope for body, both via `next/font`.
 
 ## Structure
 

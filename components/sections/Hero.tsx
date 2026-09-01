@@ -1,96 +1,172 @@
 "use client";
 
+import { useState, useRef, useEffect } from "react";
+import { motion, useScroll, useTransform, AnimatePresence, useReducedMotion } from "framer-motion";
+import { useLenis } from "lenis/react";
+import { ArrowDown } from "lucide-react";
 import Link from "next/link";
-import { useRef } from "react";
-import { profile } from "@/content/profile";
-import { gsap, useGSAP } from "@/lib/gsap";
 
-/**
- * Hero — first impression of the site.
- *
- * Signature element: the hand-rolled "aurora" (soft drifting cobalt/azure
- * blobs) defined in globals.css. One ambient effect only, kept restrained so
- * the headline stays the focus.
- *
- * Entrance: GSAP timeline staggers the aurora fade-in then headline → role →
- * tagline → CTAs — exactly the choreographed sequence GSAP is reserved for
- * (see the division of labor in lib/gsap.ts). Gated behind matchMedia so
- * visitors who prefer reduced motion get the final, static layout with no
- * flash (useGSAP runs in a layout effect, before paint).
- */
 export function Hero() {
-  const root = useRef<HTMLElement>(null);
+  const [isLocked, setIsLocked] = useState(true);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const lenis = useLenis();
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const tl = gsap.timeline({
-          defaults: { ease: "power2.out", duration: 0.8 },
-        });
-        tl.from(".hero-aurora", {
-          opacity: 0,
-          duration: 0.6,
-          ease: "power2.out",
-        }).from(
-          ".hero-reveal",
-          { opacity: 0, y: 24, stagger: 0.12 },
-          "-=0.9"
-        );
-      });
-    },
-    { scope: root }
-  );
+  // Stop lenis scrolling when locked
+  useEffect(() => {
+    if (!lenis) return;
+    if (isLocked) {
+      lenis.stop();
+      // Optional: hide scrollbar on body
+      document.body.style.overflow = 'hidden';
+    } else {
+      lenis.start();
+      document.body.style.overflow = '';
+    }
+    return () => {
+      if (lenis) lenis.start();
+      document.body.style.overflow = '';
+    };
+  }, [isLocked, lenis]);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end start"]
+  });
+  
+  const prefersReducedMotion = useReducedMotion();
+
+  const yTextRaw = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
+  const opacityTextRaw = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+
+  const yText = prefersReducedMotion ? "0%" : yTextRaw;
+  const opacityText = prefersReducedMotion ? 1 : opacityTextRaw;
+
+  const handleUnlock = () => {
+    setIsLocked(false);
+    // Slight scroll down to indicate unlock
+    if (lenis) {
+      setTimeout(() => {
+        lenis.scrollTo(window.innerHeight * 0.2, { duration: 1.5, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+      }, 100);
+    } else {
+      window.scrollBy({ top: 150, behavior: "smooth" });
+    }
+  };
 
   return (
-    <section
-      id="hero"
-      ref={root}
-      aria-label="Introduction"
-      className="bg-bg relative isolate flex min-h-svh items-center overflow-hidden"
+    <section 
+      id="hero" 
+      ref={containerRef}
+      className="relative w-full h-[150vh] bg-bg overflow-clip"
     >
-      <div className="hero-aurora" aria-hidden="true">
-        <span className="hero-blob hero-blob--1" />
-        <span className="hero-blob hero-blob--2" />
-        <span className="hero-blob hero-blob--3" />
-      </div>
-
-      <div className="mx-auto w-full max-w-5xl px-6 pt-28 pb-20 sm:px-8 lg:pt-32">
-        <h1 className="hero-reveal text-display font-heading text-text-primary max-w-4xl">
-          {profile.name}
-        </h1>
-
-        <p className="hero-reveal text-text-primary mt-4 text-body-lg font-medium sm:mt-5">
-          {profile.role}
-        </p>
-
-        <p className="hero-reveal text-text-secondary mt-4 max-w-2xl text-body-lg">
-          {profile.tagline}
-        </p>
-
-        {/* Two CTAs, deliberately weighted: solid slate primary draws the eye
-            to the work; quieter outline secondary offers contact without
-            competing (primary/secondary composition per cta.gallery). */}
-        <div className="hero-reveal mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:items-center">
-          <Link
-            href="#projects"
-            className="bg-primary hover:bg-primary-hover text-label group inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold text-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent"
-          >
-            View Featured Projects
-            <span
-              aria-hidden="true"
-              className="ml-2 transition-transform duration-200 group-hover:translate-x-0.5"
-            >
-              →
-            </span>
-          </Link>
-          <Link
-            href="#contact"
-            className="border-border-strong bg-bg-elevated/70 text-text-primary hover:bg-surface text-label inline-flex items-center justify-center rounded-full border px-6 py-3 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent"
-          >
-            Contact
-          </Link>
+      <div className="sticky top-0 h-screen w-full flex flex-col justify-center px-4 md:px-12 lg:px-24">
+        
+        {/* Cinematic Video Background */}
+        <div className="absolute inset-0 z-0">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="object-cover w-full h-full opacity-30 mix-blend-luminosity pointer-events-none"
+            poster="TODO(content): Add poster image URL"
+            src="TODO(content): Add cinematic hero video URL"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/80 to-bg/40 pointer-events-none" />
         </div>
+
+        {/* Status Chip */}
+        <motion.div 
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1, duration: 0.8 }}
+          className="absolute top-32 left-4 md:left-12 lg:left-24 z-10"
+        >
+          <div className="flex items-center gap-2 bg-surface/50 backdrop-blur-md border border-border-strong px-3 py-1.5 rounded-lg shadow-sm">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+            </span>
+            <span className="text-[10px] sm:text-xs font-mono font-medium text-text-secondary uppercase tracking-widest">
+              Available for new roles
+            </span>
+          </div>
+        </motion.div>
+
+        {/* Massive Typography Reveal */}
+        <motion.div 
+          className="flex flex-col w-full z-10"
+          style={{ y: yText, opacity: opacityText }}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9, y: 50, filter: "blur(10px)" }}
+            animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+            className="w-full flex items-center justify-center max-w-[90vw] mx-auto md:max-w-none md:justify-start"
+          >
+            <h1 className="text-[18vw] md:text-[14vw] font-heading font-bold text-text-primary leading-[0.8] tracking-tighter">
+              NEEV
+            </h1>
+          </motion.div>
+
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.6 }}
+            className="mt-6 md:mt-8 flex flex-col md:flex-row md:items-end justify-between gap-6 max-w-[90vw] mx-auto md:max-w-none w-full"
+          >
+            <h2 className="text-xl md:text-3xl lg:text-4xl font-heading font-medium text-text-primary max-w-2xl leading-tight">
+              Building from strong foundations.
+            </h2>
+            
+            <div className="flex flex-col gap-1 text-xs md:text-sm font-mono text-text-secondary uppercase tracking-widest md:text-right">
+              <span>AI/ML Engineer</span>
+              <span>Full-Stack Developer</span>
+              <span>Product Builder</span>
+            </div>
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.8 }}
+            className="mt-12 flex justify-start w-full max-w-[90vw] mx-auto md:max-w-none"
+          >
+            <Link 
+              href="#contact"
+              className="bg-primary hover:bg-primary-hover text-white px-8 py-4 rounded-md font-mono text-sm tracking-widest uppercase transition-colors"
+            >
+              TODO(content): Confirm CTA Destination
+            </Link>
+          </motion.div>
+        </motion.div>
+
+        {/* Tap to Unlock Overlay */}
+        <AnimatePresence>
+          {isLocked && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, scale: 0.95, filter: "blur(5px)" }}
+              transition={{ duration: 0.6, delay: 1.5 }}
+              className="absolute bottom-12 left-0 right-0 flex justify-center z-20"
+            >
+              <button
+                onClick={handleUnlock}
+                className="group flex flex-col items-center gap-3 cursor-pointer"
+                aria-label="Tap to explore portfolio"
+              >
+                <div className="flex items-center justify-center w-12 h-12 rounded-full border border-border-strong bg-surface/50 backdrop-blur-md shadow-sm group-hover:scale-110 group-hover:border-accent transition-all duration-300">
+                  <ArrowDown className="w-5 h-5 text-text-primary group-hover:text-accent" />
+                </div>
+                <span className="font-mono text-xs uppercase tracking-widest text-text-secondary group-hover:text-accent transition-colors">
+                  Tap to explore
+                </span>
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
       </div>
     </section>
   );

@@ -35,8 +35,4 @@ export const defaultMetadata: Metadata = {
     description: siteConfig.description,
     images: [siteConfig.ogImage],
   },
-  icons: {
-    // Placeholder favicon from create-next-app; replaced in Phase 2.
-    icon: "/favicon.ico",
-  },
 };

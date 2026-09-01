@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
+import { motion } from "framer-motion";
 import { BookOpen, Star, GitFork, ExternalLink, Activity } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { profile } from "@/content/profile";
@@ -40,12 +42,9 @@ export function GitHubOpenSource() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
-  // Extract GitHub username dynamically from the profile URL
   const username = profile.links.github.split("/").pop() || "neevrambhia06";
 
   useEffect(() => {
-    // Fetch the 4 most recently updated non-fork repositories to represent active "pinned" work.
-    // The GitHub REST API doesn't expose a direct "pinned" endpoint, so this is the cleanest proxy.
     fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=10`)
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch");
@@ -65,168 +64,132 @@ export function GitHubOpenSource() {
   }, [username]);
 
   return (
-    <section id="github" aria-labelledby="github-heading" className="bg-bg py-24 sm:py-32 border-t border-border/40 relative">
-      <div className="mx-auto w-full max-w-5xl px-6 sm:px-8">
-        <div className="flex items-center justify-between mb-12">
+    <section id="github" aria-labelledby="github-heading" className="bg-bg py-32 border-t border-border-strong relative">
+      <div className="mx-auto w-full max-w-6xl px-6 sm:px-8">
+        
+        <div className="mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between border-b border-border-strong pb-8">
           <div>
-            <p className="text-label text-accent mb-4 font-semibold uppercase tracking-eyebrow">
-              Open Source
-            </p>
             <h2 id="github-heading" className="text-h2 font-heading text-text-primary">
-              GitHub Activity
+              Open Source
             </h2>
           </div>
-          <a
-            href={profile.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:flex items-center gap-2 bg-surface hover:bg-surface-hover border border-border text-text-primary text-label px-5 py-2.5 rounded-full transition-colors font-medium"
-          >
-            <GithubIcon className="w-4 h-4" />
-            View Profile
-          </a>
+          <p className="hidden md:block text-label font-mono text-text-muted">
+            06 / OPEN SOURCE
+          </p>
         </div>
 
-        {/* ── Contribution Graph ── */}
-        <div className="mb-12">
-          <Card className="p-6 sm:p-8 overflow-hidden flex flex-col bg-surface/50 border-border/50">
-            <h3 className="text-h4 font-heading text-text-primary mb-6 flex items-center gap-2">
-              <Activity className="h-4 w-4 text-accent" />
-              Contributions in the last year
-            </h3>
-            <div className="w-full overflow-x-auto pb-2">
-              {/* ghchart allows tinting the graph via hex codes in the URL. 2563eb is our accent blue. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`https://ghchart.rshah.org/2563eb/${username}`}
-                alt={`GitHub Contribution Graph for ${username}`}
-                className="min-w-[700px] w-full mix-blend-multiply opacity-90"
-              />
-            </div>
-          </Card>
-        </div>
-
-        {/* ── Repositories Row ── */}
-        <h3 className="text-h4 font-heading text-text-primary mb-6 flex items-center gap-2">
-          <BookOpen className="h-4 w-4 text-accent" />
-          Recent Repositories
-        </h3>
-
-        {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[1, 2, 3, 4].map((i) => (
-              <Card key={i} className="p-6 h-40 flex flex-col justify-center">
-                <div className="animate-pulse flex flex-col space-y-4">
-                  <div className="h-4 bg-border rounded w-1/2"></div>
-                  <div className="space-y-2">
-                    <div className="h-3 bg-border rounded w-full"></div>
-                    <div className="h-3 bg-border rounded w-5/6"></div>
-                  </div>
-                  <div className="flex gap-4 pt-4">
-                    <div className="h-3 bg-border rounded w-12"></div>
-                    <div className="h-3 bg-border rounded w-8"></div>
-                  </div>
-                </div>
-              </Card>
-            ))}
-          </div>
-        ) : error || repos.length === 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Fallback Static Cards in case of API rate limiting / failure */}
-            <Card className="p-6 h-full flex flex-col group hover:-translate-y-1 transition-all duration-300">
-              <h4 className="text-h4 font-heading text-text-primary mb-2 flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-text-muted" />
-                <span>Voltpark</span>
-              </h4>
-              <p className="text-text-secondary text-sm mb-6 flex-grow">
-                EV charging booking and management platform.
-              </p>
-              <div className="flex items-center gap-4 text-xs text-text-muted font-medium">
-                <span className="flex items-center gap-1.5">
-                  <div className="w-2 h-2 rounded-full bg-blue-500" /> TypeScript
-                </span>
-                <span className="flex items-center gap-1">
-                  <Star className="w-3.5 h-3.5" /> 3
-                </span>
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 lg:gap-16">
+          
+          {/* Left Column - Graph & Profile CTA */}
+          <div className="flex flex-col gap-8">
+            <Card className="p-8 border-border-strong shadow-card flex flex-col items-start h-auto">
+              <h3 className="text-h4 font-heading text-text-primary mb-6 flex items-center gap-2">
+                <Activity className="h-5 w-5 text-accent" />
+                Contributions
+              </h3>
+              <div className="w-full overflow-hidden">
+                <Image
+                  src={`https://ghchart.rshah.org/2563eb/${username}`}
+                  alt="GitHub Contribution Graph"
+                  width={800}
+                  height={150}
+                  className="w-full opacity-80"
+                  unoptimized
+                />
               </div>
             </Card>
-            <Card className="p-6 h-full flex flex-col group hover:-translate-y-1 transition-all duration-300">
-              <h4 className="text-h4 font-heading text-text-primary mb-2 flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-text-muted" />
-                <span>portfolio-v2</span>
-              </h4>
-              <p className="text-text-secondary text-sm mb-6 flex-grow">
-                My personal portfolio website built with Next.js 15.
-              </p>
-              <div className="flex items-center gap-4 text-xs text-text-muted font-medium">
-                <span className="flex items-center gap-1.5">
-                  <div className="w-2 h-2 rounded-full bg-yellow-400" /> JavaScript
-                </span>
-                <span className="flex items-center gap-1">
-                  <Star className="w-3.5 h-3.5" /> 1
-                </span>
-              </div>
-            </Card>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {repos.map((repo) => (
-              <a
-                href={repo.html_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                key={repo.id}
-                className="block group h-full"
-              >
-                <Card className="p-6 h-full flex flex-col group-hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
-                  <div className="flex justify-between items-start mb-3 z-10">
-                    <h4 className="text-h4 font-heading text-text-primary flex items-center gap-2">
-                      <BookOpen className="h-4 w-4 text-text-muted group-hover:text-accent transition-colors" />
-                      <span className="group-hover:text-accent transition-colors truncate">
-                        {repo.name}
-                      </span>
-                    </h4>
-                    <ExternalLink className="h-4 w-4 text-text-muted opacity-0 group-hover:opacity-100 transition-opacity shrink-0 ml-4" />
-                  </div>
-
-                  <p className="text-text-secondary text-sm mb-6 flex-grow z-10 line-clamp-2">
-                    {repo.description || "No description provided."}
+            <a
+              href={profile.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-between p-6 border border-border-strong bg-surface hover:bg-surface-hover transition-colors group"
+            >
+              <div className="flex items-center gap-4">
+                <GithubIcon className="w-6 h-6 text-text-primary" />
+                <div>
+                  <p className="text-label font-mono font-bold text-text-primary uppercase tracking-widest">
+                    @{username}
                   </p>
-
-                  <div className="flex items-center gap-4 text-xs text-text-muted font-medium z-10">
-                    {repo.language && (
-                      <span className="flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-accent opacity-70" />
-                        {repo.language}
-                      </span>
-                    )}
-                    <span className="flex items-center gap-1">
-                      <Star className="w-3.5 h-3.5" />
-                      {repo.stargazers_count}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <GitFork className="w-3.5 h-3.5" />
-                      {repo.forks_count}
-                    </span>
-                  </div>
-                </Card>
-              </a>
-            ))}
+                  <p className="text-caption text-text-muted">
+                    View Full Profile
+                  </p>
+                </div>
+              </div>
+              <ExternalLink className="w-4 h-4 text-text-muted group-hover:text-accent transition-colors" />
+            </a>
           </div>
-        )}
 
-        <div className="mt-8 text-center sm:hidden">
-          <a
-            href={profile.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-surface border border-border text-text-primary text-label px-5 py-2.5 rounded-full font-medium"
-          >
-            <GithubIcon className="w-4 h-4" />
-            View Full Profile
-          </a>
+          {/* Right Column - Repositories Grid */}
+          <div>
+            <h3 className="text-h4 font-heading text-text-primary mb-8 flex items-center gap-2">
+              <BookOpen className="h-5 w-5 text-accent" />
+              Recent Engineering Work
+            </h3>
+
+            {loading ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {[1, 2, 3, 4].map((i) => (
+                  <Card key={i} className="p-8 h-48 flex flex-col justify-center animate-pulse bg-surface border-border-strong">
+                    <div className="h-4 bg-border-strong rounded w-1/2 mb-4" />
+                    <div className="h-3 bg-border-strong rounded w-full mb-2" />
+                    <div className="h-3 bg-border-strong rounded w-5/6" />
+                  </Card>
+                ))}
+              </div>
+            ) : error || repos.length === 0 ? (
+              <div className="p-8 border border-border-strong bg-surface text-center">
+                <p className="text-body text-text-secondary">Unable to load repositories.</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {repos.map((repo, index) => (
+                  <motion.a
+                    href={repo.html_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    key={repo.id}
+                    className="block group h-full"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-10%" }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                  >
+                    <Card className="p-8 h-full flex flex-col group-hover:-translate-y-1 transition-all duration-300 relative bg-bg-elevated border-border-strong rounded-lg">
+                      <div className="flex justify-between items-start mb-4">
+                        <h4 className="text-body font-bold font-mono text-text-primary truncate pr-4 group-hover:text-accent transition-colors">
+                          {repo.name}
+                        </h4>
+                        <ExternalLink className="h-4 w-4 text-text-muted opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                      </div>
+
+                      <p className="text-text-secondary text-sm mb-8 flex-grow line-clamp-2">
+                        {repo.description || "No description provided."}
+                      </p>
+
+                      <div className="flex items-center gap-4 text-xs font-mono text-text-muted border-t border-border pt-4">
+                        {repo.language && (
+                          <span className="flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 bg-accent" />
+                            {repo.language}
+                          </span>
+                        )}
+                        <span className="flex items-center gap-1">
+                          <Star className="w-3.5 h-3.5" />
+                          {repo.stargazers_count}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <GitFork className="w-3.5 h-3.5" />
+                          {repo.forks_count}
+                        </span>
+                      </div>
+                    </Card>
+                  </motion.a>
+                ))}
+              </div>
+            )}
+          </div>
+
         </div>
       </div>
     </section>

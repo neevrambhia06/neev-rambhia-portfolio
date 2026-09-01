@@ -21,99 +21,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/**
- * Case Study Section — renders content blocks as long-form article text.
- * Support for standard sections and distinctive 'callout' treatments.
- */
-function Section({
-  section,
-  isCallout = false,
-}: {
-  section: CaseStudySection;
-  isCallout?: boolean;
-}) {
-  if (section.body.length === 0 && !section.bullets?.length) return null;
-
-  if (isCallout) {
-    return (
-      <section
-        id={section.id}
-        aria-labelledby={`${section.id}-heading`}
-        className="my-16"
-      >
-        <div className="border-l-4 border-accent pl-6 py-4 bg-gradient-to-r from-accent-subtle/40 to-transparent rounded-r-2xl">
-          <h2
-            id={`${section.id}-heading`}
-            className="text-h3 font-heading text-text-primary mb-4"
-          >
-            {section.heading}
-          </h2>
-          <div className="space-y-4">
-            {section.body.map((paragraph, i) => (
-              <p
-                key={i}
-                className="text-body-lg text-text-primary font-medium leading-relaxed"
-              >
-                {paragraph}
-              </p>
-            ))}
-            {section.bullets && (
-              <ul className="mt-5 space-y-3">
-                {section.bullets.map((bullet, i) => (
-                  <li
-                    key={i}
-                    className="text-body-lg text-text-primary font-medium flex items-start gap-3"
-                  >
-                    <span
-                      className="text-accent mt-[6px] shrink-0 text-sm"
-                      aria-hidden="true"
-                    >
-                      ✦
-                    </span>
-                    <span className="leading-relaxed">{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </div>
-      </section>
-    );
-  }
-
+function SectionText({ section }: { section: CaseStudySection }) {
+  if (!section) return null;
   return (
-    <section
-      id={section.id}
-      aria-labelledby={`${section.id}-heading`}
-      className="my-14"
-    >
-      <h2
-        id={`${section.id}-heading`}
-        className="text-h2 font-heading text-text-primary mb-6"
-      >
-        {section.heading}
-      </h2>
-      <div className="text-body text-text-secondary">
-        {section.body.map((paragraph, i) => (
-          <p key={i} className="mb-6 leading-relaxed">
-            {paragraph}
-          </p>
-        ))}
-        {section.bullets && (
-          <ul className="space-y-3 mt-6">
-            {section.bullets.map((bullet, i) => (
-              <li key={i} className="flex items-start gap-3">
-                <span
-                  className="bg-border-strong mt-[10px] block h-1.5 w-1.5 shrink-0 rounded-full"
-                  aria-hidden="true"
-                />
-                <span className="leading-relaxed">{bullet}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </section>
+    <div className="flex flex-col gap-4">
+      {section.body.map((p, i) => (
+        <p key={i} className="text-body-lg text-text-secondary leading-relaxed">
+          {p}
+        </p>
+      ))}
+      {section.bullets && (
+        <ul className="mt-4 space-y-3">
+          {section.bullets.map((b, i) => (
+            <li key={i} className="flex items-start gap-3 text-body-lg text-text-secondary">
+              <span className="text-accent mt-1.5 shrink-0 text-sm">✦</span>
+              <span>{b}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 
@@ -124,62 +51,55 @@ export default async function ProjectPage({ params }: Props) {
 
   const { caseStudy } = project;
 
-  // Emphasize key metric sections with the callout treatment
-  const isCallout = (id: string) => id === "results" || id === "problem-statement";
-
-  // Filter out any sections that don't exist
-  const orderedSections = [
-    caseStudy.overview,
-    caseStudy.problemStatement,
-    caseStudy.research,
-    caseStudy.planning,
-    caseStudy.architecture,
-    caseStudy.features,
-    caseStudy.techStack,
-    caseStudy.developmentProcess,
-    caseStudy.challenges,
-    caseStudy.results,
-    caseStudy.futureImprovements,
-  ].filter(Boolean);
+  // Structured Data (SoftwareApplication/Project Schema)
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": project.title,
+    "description": project.summary,
+    "applicationCategory": "DeveloperApplication",
+    "author": {
+      "@type": "Person",
+      "name": "Neev Rambhia"
+    },
+    "url": project.links?.live || `https://neevrambhia.com/projects/${project.slug}`
+  };
 
   return (
     <main className="bg-bg min-h-svh pb-32">
-      {/* ── Header ── */}
-      <header className="pt-32 pb-16 px-6 sm:px-8 border-b border-border bg-bg-elevated">
-        <div className="mx-auto max-w-3xl">
-          <Link
-            href="/#projects"
-            className="text-label text-text-muted hover:text-text-primary inline-flex items-center mb-8 transition-colors"
-          >
-            ← Back to projects
-          </Link>
-          <h1 className="text-display font-heading text-text-primary mb-6 text-balance">
-            {project.title}
-          </h1>
-          <p className="text-body-lg text-text-secondary mb-10 text-balance leading-relaxed">
-            {project.summary}
-          </p>
-
-          <div className="flex flex-wrap gap-2 mb-10">
-            {project.tech.map((t) => (
-              <span
-                key={t}
-                className="bg-surface text-text-secondary text-label rounded-full px-4 py-1.5"
-              >
-                {t}
-              </span>
-            ))}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      {/* ── Architectural Header ── */}
+      <header className="pt-40 pb-24 px-6 sm:px-12 md:px-24 border-b border-border bg-surface relative overflow-hidden">
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000005_1px,transparent_1px),linear-gradient(to_bottom,#00000005_1px,transparent_1px)] bg-[size:4rem_4rem]" />
+        
+        <div className="w-full max-w-7xl mx-auto relative z-10 flex flex-col md:flex-row gap-12 justify-between items-start md:items-end">
+          <div className="max-w-3xl">
+            <Link
+              href="/#projects"
+              className="font-mono text-sm uppercase tracking-widest text-text-muted hover:text-accent transition-colors mb-12 inline-flex"
+            >
+              ← Back to Selected Work
+            </Link>
+            <h1 className="text-5xl md:text-7xl font-heading font-bold text-text-primary mb-6 leading-none tracking-tight">
+              {project.title}
+            </h1>
+            <p className="text-xl md:text-2xl text-text-secondary max-w-2xl leading-relaxed">
+              {project.summary}
+            </p>
           </div>
 
-          <div className="flex gap-4">
+          <div className="flex flex-col gap-4 shrink-0">
             {project.links?.live && (
               <a
                 href={project.links.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-primary hover:bg-primary-hover text-white text-label rounded-full px-6 py-2.5 transition-colors font-medium"
+                className="bg-primary hover:opacity-80 text-white font-mono text-sm uppercase tracking-widest px-8 py-4 transition-opacity flex items-center justify-center gap-2"
               >
-                View Live Site
+                Live Deployment ↗
               </a>
             )}
             {project.links?.github && (
@@ -187,45 +107,112 @@ export default async function ProjectPage({ params }: Props) {
                 href={project.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-border-strong text-text-primary hover:bg-surface text-label rounded-full px-6 py-2.5 transition-colors font-medium"
+                className="border border-border-strong text-text-primary hover:bg-border font-mono text-sm uppercase tracking-widest px-8 py-4 transition-colors flex items-center justify-center gap-2"
               >
-                View Source Code
+                Source Repository ↗
               </a>
             )}
           </div>
         </div>
       </header>
 
-      {/* ── Long-form Article Body ── */}
-      <article className="mx-auto max-w-3xl px-6 sm:px-8 mt-12">
-        {orderedSections.map((section) => (
-          <Section
-            key={section.id}
-            section={section}
-            isCallout={isCallout(section.id)}
-          />
-        ))}
+      <article className="w-full max-w-7xl mx-auto px-6 sm:px-12 md:px-24 mt-24">
+        
+        {/* ── Split View: Context & Tech ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
+          
+          <div className="lg:col-span-8 flex flex-col gap-24">
+            
+            {/* Problem & Solution */}
+            <div className="flex flex-col gap-16">
+              {caseStudy.problem && (
+                <section>
+                  <h2 className="text-3xl font-heading font-bold text-text-primary mb-6">The Problem</h2>
+                  <SectionText section={caseStudy.problem} />
+                </section>
+              )}
+              {caseStudy.solution && (
+                <section className="border-l-2 border-accent pl-8 py-2">
+                  <h2 className="text-2xl font-heading font-bold text-text-primary mb-6">The Solution</h2>
+                  <SectionText section={caseStudy.solution} />
+                </section>
+              )}
+            </div>
 
+            {/* Architecture Focus Banner */}
+            {caseStudy.architecture && (
+              <section className="bg-surface border border-border-strong p-8 md:p-12 relative overflow-hidden group rounded-lg">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-border-strong/10 rounded-bl-[100px] transition-transform group-hover:scale-110" />
+                <h2 className="text-3xl font-heading font-bold text-text-primary mb-6">System Architecture</h2>
+                <SectionText section={caseStudy.architecture} />
+              </section>
+            )}
+
+            {/* Development & Challenges */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+              {caseStudy.development && (
+                <section>
+                  <h2 className="text-2xl font-heading font-bold text-text-primary mb-6">Development</h2>
+                  <SectionText section={caseStudy.development} />
+                </section>
+              )}
+              {caseStudy.challenges && (
+                <section>
+                  <h2 className="text-2xl font-heading font-bold text-text-primary mb-6">Engineering Challenges</h2>
+                  <SectionText section={caseStudy.challenges} />
+                </section>
+              )}
+            </div>
+
+          </div>
+
+          {/* Sticky Sidebar: Tech Stack & Results */}
+          <aside className="lg:col-span-4 flex flex-col gap-12">
+            <div className="sticky top-32 flex flex-col gap-12">
+              
+              {/* Tech Stack Tags */}
+              <section className="flex flex-col gap-6">
+                <h3 className="font-mono text-sm uppercase tracking-widest text-text-primary">Technologies</h3>
+                <div className="flex flex-wrap gap-2">
+                  {project.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="bg-bg border border-border-strong text-text-secondary font-mono text-xs uppercase px-3 py-1.5 rounded-md"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </section>
+
+              {/* Business / Technical Results */}
+              {caseStudy.result && (
+                <section className="bg-accent-subtle border border-accent/20 p-8 rounded-lg">
+                  <h3 className="font-mono text-sm uppercase tracking-widest text-text-primary mb-6">Outcomes</h3>
+                  <div className="[&_p]:text-text-secondary [&_li]:text-text-secondary">
+                    <SectionText section={caseStudy.result} />
+                  </div>
+                </section>
+              )}
+
+            </div>
+          </aside>
+        </div>
+
+        {/* ── Full-Width Gallery ── */}
         {caseStudy.gallery && caseStudy.gallery.length > 0 && (
-          <section
-            id="case-gallery"
-            aria-labelledby="case-gallery-heading"
-            className="my-16"
-          >
-            <h2
-              id="case-gallery-heading"
-              className="text-h2 font-heading text-text-primary mb-8"
-            >
-              Gallery
+          <section className="mt-32">
+            <h2 className="text-2xl font-heading font-bold text-text-primary mb-12 border-b border-border-strong pb-4">
+              Visual Reference
             </h2>
-            <div className="grid gap-6">
+            <div className="flex flex-col gap-8">
               {caseStudy.gallery.map((image, i) => (
                 <div
                   key={i}
-                  className="aspect-[16/10] bg-surface rounded-2xl flex items-center justify-center border border-border overflow-hidden"
+                  className="w-full aspect-[21/9] bg-surface flex flex-col items-center justify-center border border-border-strong group"
                 >
-                  <span className="text-text-muted text-label">
-                    [{image.alt} — Asset coming soon]
+                  <span className="font-mono text-sm text-text-muted transition-colors group-hover:text-accent">
+                    [{image.alt}]
                   </span>
                 </div>
               ))}
