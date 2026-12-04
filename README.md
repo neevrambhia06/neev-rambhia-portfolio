@@ -1,60 +1,32 @@
-# Neev Rambhia — Portfolio v2
+# neevrdev.vercel.app
 
-A high-performance, minimalist personal portfolio built to showcase engineering projects, open source contributions, and UI/UX design work. 
+My personal site: selected projects with case studies, experience and contact.
 
-Designed and engineered with a focus on speed, typography, and graceful motion.
+**Live:** [neevrdev.vercel.app](https://neevrdev.vercel.app)
 
-## 🚀 Tech Stack
+<!-- Add a screenshot here -->
 
-- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **Animation**: [GSAP](https://gsap.com/) (Scroll-driven reveals) + [Framer Motion](https://www.framer.com/motion/) (Micro-interactions)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Typography**: Bricolage Grotesque (Headings) & Figtree (Body) via `next/font`
-- **Forms**: [Web3Forms](https://web3forms.com/) (Client-side email forwarding)
+## Stack
 
-## 📁 Project Structure
+`Next.js 15` (App Router) `React 19` `TypeScript` · `Tailwind v4` · `GSAP` (scroll-driven reveals) `Framer Motion` (micro-interactions) · `Web3Forms` · `Vercel`
 
-```text
-├── app/                  # Next.js App Router (pages, layout, routing, SEO)
-│   ├── (site)/           # Route group for main site pages
-│   └── globals.css       # Global design tokens and tailwind configuration
-├── components/           # React components
-│   ├── layout/           # Shared structural components (Nav, Footer)
-│   ├── sections/         # Major page sections (Hero, About, Projects)
-│   └── ui/               # Reusable primitive components (Cards, Badges)
-├── content/              # Raw data layer (projects, profile info)
-├── lib/                  # Utilities (GSAP setup, cn, metadata, fonts)
-└── public/               # Static assets (images, favicons)
+Type: Bricolage Grotesque for headings, Figtree for body, both via `next/font`.
+
+## Structure
+
+```
+app/          routes, layout, robots and sitemap
+components/   layout/ (nav, footer) · sections/ (hero, projects…) · ui/
+content/      all site copy and project data as typed TS
+lib/          GSAP setup, fonts, metadata, utilities
 ```
 
-## 🛠️ Local Development
+Content is kept apart from components, so updating a project means editing `content/projects.ts` and nothing else.
 
-1. **Install dependencies**
-   ```bash
-   npm install
-   ```
+## Run locally
 
-2. **Environment Variables**
-   Copy `.env.example` to `.env.local` and add your Web3Forms access key (required for the contact form to function).
-   ```bash
-   cp .env.example .env.local
-   ```
-
-3. **Run the development server**
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## 📈 Performance & SEO
-
-This project is built to score 90+ on Lighthouse out-of-the-box.
-- **Images**: Ensure all imagery added to `public/` is optimized (WebP/AVIF) and utilizes the `next/image` component to prevent Cumulative Layout Shift (CLS).
-- **Accessibility**: All interactive elements are fully keyboard navigable with visible `:focus-visible` states globally enforced in `globals.css`. Contrast ratios meet WCAG AA standards.
-- **SEO**: `robots.txt` and `sitemap.xml` are dynamically generated via `app/robots.ts` and `app/sitemap.ts`.
-
-## 🌐 Deployment
-
-Designed for seamless deployment on [Vercel](https://vercel.com).
-Simply connect your GitHub repository and Vercel will automatically configure the build settings for Next.js.
+```bash
+npm install
+echo "NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=..." > .env.local   # contact form
+npm run dev
+```
