@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Design System",
@@ -120,6 +121,9 @@ const tokenGroups: {
 ];
 
 export default function DesignPage() {
+  // Internal reference only: available in local dev, 404 in production.
+  if (process.env.NODE_ENV === "production") notFound();
+
   return (
     <main className="bg-bg text-text-primary">
       <h1>Design System — Light Theme</h1>

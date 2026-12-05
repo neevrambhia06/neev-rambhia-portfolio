@@ -32,6 +32,16 @@ export function Contact() {
     
     const form = e.target as HTMLFormElement;
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    const botcheck = (form.elements.namedItem("botcheck") as HTMLInputElement | null)?.checked ?? false;
+
+    // Honeypot ticked: almost certainly a bot. Skip the request and show the normal success state.
+    if (botcheck) {
+      setTimeout(() => {
+        setStatus("success");
+        setTimeout(() => { setStatus("idle"); form.reset(); }, 5000);
+      }, 1200);
+      return;
+    }
 
     if (!accessKey) {
       setTimeout(() => {
@@ -44,10 +54,14 @@ export function Contact() {
     try {
       const formData = new FormData(form);
       formData.append("access_key", accessKey);
+      // An unchecked checkbox is left out of FormData, so send the honeypot explicitly.
+      // JSON keeps it a real boolean (as in Web3Forms' docs) rather than the string "false".
+      const payload = { ...Object.fromEntries(formData), botcheck };
 
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        body: formData,
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
       });
 
       const data = await response.json();
@@ -149,6 +163,16 @@ export function Contact() {
             )}
             
             <form onSubmit={handleSubmit} className="flex flex-col space-y-6 relative z-10">
+              {/* Honeypot: hidden from people, filled by bots. Web3Forms rejects submissions where it is checked. */}
+              <input
+                type="checkbox"
+                name="botcheck"
+                className="hidden"
+                style={{ display: "none" }}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
               {status === "error" && (
                 <div className="bg-error/10 border border-error text-error px-4 py-3 rounded-md text-sm">
                   Transmission failed. Please check your connection or try emailing directly.
