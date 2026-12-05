@@ -4,11 +4,13 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { projects } from "@/content/projects";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Projects",
   description: "Case studies of the AI/ML and full-stack products Neev has built.",
-};
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

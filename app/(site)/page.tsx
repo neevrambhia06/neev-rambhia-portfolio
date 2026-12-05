@@ -2,7 +2,8 @@ import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
-import { jsonLdScript, personJsonLd } from "@/lib/metadata";
+import { jsonLdScript, pageMetadata, personJsonLd } from "@/lib/metadata";
+import { profile } from "@/content/profile";
 
 const FeaturedProjects = dynamic(() => import("@/components/sections/FeaturedProjects").then(mod => mod.FeaturedProjects));
 const ExperienceTimeline = dynamic(() => import("@/components/sections/ExperienceTimeline").then(mod => mod.ExperienceTimeline));
@@ -11,10 +12,11 @@ const TechStack = dynamic(() => import("@/components/sections/TechStack").then(m
 const GitHubOpenSource = dynamic(() => import("@/components/sections/GitHubOpenSource").then(mod => mod.GitHubOpenSource));
 const Contact = dynamic(() => import("@/components/sections/Contact").then(mod => mod.Contact));
 
-export const metadata: Metadata = {
-  title: "NEEV — Building from strong foundations",
-  description: "AI/ML Engineer, Full-Stack Developer, and Product Builder.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: { absolute: "Neev Rambhia — AI/ML engineer & full-stack developer" },
+  description: profile.tagline,
+  path: "/",
+});
 
 export default function HomePage() {
   return (

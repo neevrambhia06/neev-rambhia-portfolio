@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects, type CaseStudySection } from "@/content/projects";
-import { jsonLdScript, siteConfig } from "@/lib/metadata";
+import { jsonLdScript, pageMetadata, siteConfig } from "@/lib/metadata";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -17,10 +17,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
-  return {
+  return pageMetadata({
     title: `${project.title} — Case Study`,
     description: project.summary,
-  };
+    path: `/projects/${slug}`,
+    type: "article",
+    hasOwnOgImage: true,
+  });
 }
 
 function SectionText({ section }: { section: CaseStudySection }) {

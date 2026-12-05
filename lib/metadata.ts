@@ -7,7 +7,6 @@ export const siteConfig = {
   name: profile.name,
   url: (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, ""),
   description: `${profile.name} — ${profile.role}`,
-  ogImage: "/og-placeholder.png",
 };
 
 /** schema.org Person for the site owner, built from content/profile.ts. */
@@ -32,6 +31,7 @@ export function jsonLdScript(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
+// Preview images come from the opengraph-image.tsx files, not from here.
 export const defaultMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -44,12 +44,60 @@ export const defaultMetadata: Metadata = {
     siteName: siteConfig.name,
     title: siteConfig.name,
     description: siteConfig.description,
-    images: [{ url: siteConfig.ogImage, width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.description,
-    images: [siteConfig.ogImage],
   },
 };
+
+/** Served by app/opengraph-image.tsx. */
+const siteOgImage = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: "Neev Rambhia, AI/ML engineer and full-stack developer",
+};
+
+type PageMetadataInput = {
+  title: string | { absolute: string };
+  description: string;
+  /** Site-relative path, e.g. "/projects". Resolved against metadataBase. */
+  path: string;
+  type?: "website" | "article";
+  /** Set when the page's own segment has an opengraph-image file. */
+  hasOwnOgImage?: boolean;
+};
+
+/**
+ * Per-page metadata with a canonical URL and a full openGraph/twitter block.
+ * Next.js replaces openGraph per page instead of merging it, so the site
+ * defaults (type, siteName, card) are spread back in here. That replacement
+ * also drops the root opengraph-image, so the site image is set explicitly
+ * unless the segment provides its own (which Next adds only when the page's
+ * openGraph has no `images` key). Twitter images are filled from openGraph.
+ */
+export function pageMetadata({
+  title,
+  description,
+  path,
+  type = "website",
+  hasOwnOgImage = false,
+}: PageMetadataInput): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      ...defaultMetadata.openGraph,
+      type,
+      title,
+      description,
+      url: path,
+      ...(hasOwnOgImage ? {} : { images: [siteOgImage] }),
+    },
+    twitter: { ...defaultMetadata.twitter, title, description },
+  };
+}
