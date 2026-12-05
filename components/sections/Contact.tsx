@@ -44,10 +44,8 @@ export function Contact() {
     }
 
     if (!accessKey) {
-      setTimeout(() => {
-        setStatus("success");
-        setTimeout(() => { setStatus("idle"); form.reset(); }, 5000);
-      }, 1200);
+      console.error("NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY is not set; contact form is disabled.");
+      setStatus("error");
       return;
     }
 
@@ -175,7 +173,8 @@ export function Contact() {
               />
               {status === "error" && (
                 <div className="bg-error/10 border border-error text-error px-4 py-3 rounded-md text-sm">
-                  Transmission failed. Please check your connection or try emailing directly.
+                  Sorry, the message couldn&apos;t be sent. Please email me directly at{" "}
+                  <a href={`mailto:${profile.links.email}`} className="underline">{profile.links.email}</a>.
                 </div>
               )}
               <div className="flex flex-col space-y-2">
