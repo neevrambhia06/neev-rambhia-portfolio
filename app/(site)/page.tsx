@@ -2,6 +2,7 @@ import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
+import { jsonLdScript, personJsonLd } from "@/lib/metadata";
 
 const FeaturedProjects = dynamic(() => import("@/components/sections/FeaturedProjects").then(mod => mod.FeaturedProjects));
 const ExperienceTimeline = dynamic(() => import("@/components/sections/ExperienceTimeline").then(mod => mod.ExperienceTimeline));
@@ -16,24 +17,11 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  // Structured Data (Person Schema)
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Neev Rambhia",
-    "jobTitle": "AI/ML Engineer & Full-Stack Developer",
-    "url": "https://neevrambhia.com",
-    "sameAs": [
-      "https://github.com/neevrambhia06",
-      "https://linkedin.com/in/neev-rambhia" // Fallback if exact profile ID differs
-    ]
-  };
-
   return (
     <main>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(personJsonLd()) }}
       />
       <Hero />
       <About />

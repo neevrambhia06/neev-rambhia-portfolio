@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects, type CaseStudySection } from "@/content/projects";
+import { jsonLdScript, siteConfig } from "@/lib/metadata";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -65,14 +66,14 @@ export default async function ProjectPage({ params }: Props) {
       "@type": "Person",
       "name": "Neev Rambhia"
     },
-    "url": project.links?.live || `https://neevrambhia.com/projects/${project.slug}`
+    "url": project.links?.live || `${siteConfig.url}/projects/${project.slug}`
   };
 
   return (
     <main className="bg-bg min-h-svh pb-32">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }}
       />
       {/* ── Architectural Header ── */}
       <header className="pt-40 pb-24 px-6 sm:px-12 md:px-24 border-b border-border bg-surface relative overflow-hidden">
