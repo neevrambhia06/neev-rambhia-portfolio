@@ -19,7 +19,6 @@ export type Profile = {
     email: string;
     github: string;
     linkedin: string;
-    phone?: string;
   };
   education: Education[];
   certifications: string[];
@@ -48,7 +47,6 @@ export const profile: Profile = {
     "As Technical Head for a multi-day Jain Temple Exhibition, I led technical operations, media coverage, and team coordination. This experience reinforced my belief that successful execution requires clear communication, problem-solving under constraints, and a strong foundational plan.",
   links: {
     email: "neevrambhia06@gmail.com",
-    phone: "+91 9372266373", 
     github: "https://github.com/neevrambhia06",
     linkedin: "https://www.linkedin.com/in/neevrambhia",
   },
