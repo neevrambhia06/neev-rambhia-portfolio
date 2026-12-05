@@ -3,6 +3,7 @@ import { fontBody, fontHeading, fontMono } from "@/lib/fonts";
 import { defaultMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 import { WordsPreloader } from "@/components/ui/WordsPreloader";
 import { CookieConsent } from "@/components/ui/CookieConsent";
 import { Nav } from "@/components/layout/Nav";
@@ -22,14 +23,16 @@ export default function RootLayout({
       className={cn(fontHeading.variable, fontBody.variable, fontMono.variable, "font-sans")}
     >
       <body className="font-body antialiased overflow-x-hidden max-w-full">
-        <WordsPreloader />
-        <Nav />
-        <FoundationLine />
-        <SmoothScrollProvider>
-          {children}
-          <Footer />
-        </SmoothScrollProvider>
-        <CookieConsent />
+        <MotionProvider>
+          <WordsPreloader />
+          <Nav />
+          <FoundationLine />
+          <SmoothScrollProvider>
+            {children}
+            <Footer />
+          </SmoothScrollProvider>
+          <CookieConsent />
+        </MotionProvider>
       </body>
     </html>
   );

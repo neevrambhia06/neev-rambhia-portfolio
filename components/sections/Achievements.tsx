@@ -1,8 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { Award } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { achievements } from "@/content/achievements";
@@ -12,16 +11,19 @@ export function Achievements() {
 
   useGSAP(
     () => {
-      gsap.from(".achievement-card", {
-        scrollTrigger: {
-          trigger: container.current,
-          start: "top 85%",
-        },
-        y: 20,
-        opacity: 0,
-        duration: 0.5,
-        stagger: 0.1,
-        ease: "power2.out",
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".achievement-card", {
+          scrollTrigger: {
+            trigger: container.current,
+            start: "top 85%",
+          },
+          y: 20,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.1,
+          ease: "power2.out",
+        });
       });
     },
     { scope: container }
