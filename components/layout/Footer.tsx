@@ -94,6 +94,15 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/projects"
+                    className="text-sm font-medium text-text-secondary hover:text-accent transition-colors flex items-center gap-1 group w-max"
+                  >
+                    <span>All case studies</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity -translate-y-1 translate-x-1 group-hover:translate-x-0 group-hover:translate-y-0" />
+                  </Link>
+                </li>
               </ul>
             </div>
 
