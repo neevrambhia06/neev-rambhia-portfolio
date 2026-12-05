@@ -6,7 +6,6 @@ const isDev = process.env.NODE_ENV !== "production";
 // Fonts are self-hosted by next/font; there is no third-party script or analytics.
 const imgOrigins = ["https://ghchart.rshah.org"]; // GitHub contribution chart
 const apiOrigins = [
-  "https://api.github.com", // repo list
   "https://api.web3forms.com", // contact form (fetch POST, not a form action)
 ];
 
