@@ -3,7 +3,6 @@ import { About } from "@/components/sections/About";
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
 import { jsonLdScript, pageMetadata, personJsonLd } from "@/lib/metadata";
-import { profile } from "@/content/profile";
 
 const FeaturedProjects = dynamic(() => import("@/components/sections/FeaturedProjects").then(mod => mod.FeaturedProjects));
 const ExperienceTimeline = dynamic(() => import("@/components/sections/ExperienceTimeline").then(mod => mod.ExperienceTimeline));
@@ -14,7 +13,8 @@ const Contact = dynamic(() => import("@/components/sections/Contact").then(mod =
 
 export const metadata: Metadata = pageMetadata({
   title: { absolute: "Neev Rambhia — AI/ML engineer & full-stack developer" },
-  description: profile.tagline,
+  description:
+    "AI/ML engineering student building full-stack AI products, from machine learning models to backend systems and clean interfaces. Projects, case studies and contact.",
   path: "/",
 });
 
