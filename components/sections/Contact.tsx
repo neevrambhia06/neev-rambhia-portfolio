@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, ArrowRight, Mail } from "lucide-react";
 import { profile } from "@/content/profile";
 
@@ -25,6 +25,30 @@ function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
 
 export function Contact() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const formRef = useRef<HTMLFormElement>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const successHeadingRef = useRef<HTMLHeadingElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
+  // Set by "Send another message"; Name can only take focus once the form is no longer inert.
+  const focusNameOnIdle = useRef(false);
+
+  // Move focus to the result so keyboard and screen-reader users land on it.
+  useEffect(() => {
+    if (status === "success") {
+      successHeadingRef.current?.focus();
+    } else if (status === "error") {
+      errorRef.current?.focus();
+    } else if (status === "idle" && focusNameOnIdle.current) {
+      focusNameOnIdle.current = false;
+      nameInputRef.current?.focus();
+    }
+  }, [status]);
+
+  const handleSendAnother = () => {
+    formRef.current?.reset();
+    focusNameOnIdle.current = true;
+    setStatus("idle");
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -36,10 +60,7 @@ export function Contact() {
 
     // Honeypot ticked: almost certainly a bot. Skip the request and show the normal success state.
     if (botcheck) {
-      setTimeout(() => {
-        setStatus("success");
-        setTimeout(() => { setStatus("idle"); form.reset(); }, 5000);
-      }, 1200);
+      setTimeout(() => setStatus("success"), 1200);
       return;
     }
 
@@ -66,7 +87,6 @@ export function Contact() {
 
       if (data.success) {
         setStatus("success");
-        setTimeout(() => { setStatus("idle"); form.reset(); }, 5000);
       } else {
         setStatus("error");
       }
@@ -150,17 +170,44 @@ export function Contact() {
           </div>
 
           <div className="p-8 border border-border-strong rounded-lg bg-surface relative h-fit sticky top-32">
+            {/* Always rendered so screen readers pick up its text changes. */}
+            <p className="sr-only" role="status" aria-live="polite">
+              {status === "submitting"
+                ? "Sending your message…"
+                : status === "success"
+                  ? "Message sent. I'll reply shortly."
+                  : ""}
+            </p>
+
             {status === "success" && (
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-bg-elevated/95 backdrop-blur z-20">
                 <div className="w-16 h-16 border border-success text-success flex items-center justify-center mb-6">
-                  <CheckCircle2 className="w-8 h-8" />
+                  <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
                 </div>
-                <h3 className="text-h3 font-heading text-text-primary mb-2">Message Sent</h3>
+                <h3
+                  ref={successHeadingRef}
+                  tabIndex={-1}
+                  className="text-h3 font-heading text-text-primary mb-2 focus:outline-none"
+                >
+                  Message Sent
+                </h3>
                 <p className="text-text-secondary text-center max-w-xs">I&apos;ll review your message and reply shortly.</p>
+                <button
+                  type="button"
+                  onClick={handleSendAnother}
+                  className="mt-8 font-mono text-sm tracking-widest uppercase text-text-primary underline underline-offset-4 hover:text-accent transition-colors"
+                >
+                  Send another message
+                </button>
               </div>
             )}
-            
-            <form onSubmit={handleSubmit} className="flex flex-col space-y-6 relative z-10">
+
+            <form
+              ref={formRef}
+              onSubmit={handleSubmit}
+              inert={status === "success"}
+              className="flex flex-col space-y-6 relative z-10"
+            >
               {/* Honeypot: hidden from people, filled by bots. Web3Forms rejects submissions where it is checked. */}
               <input
                 type="checkbox"
@@ -172,7 +219,12 @@ export function Contact() {
                 aria-hidden="true"
               />
               {status === "error" && (
-                <div className="bg-error/10 border border-error text-error px-4 py-3 rounded-md text-sm">
+                <div
+                  ref={errorRef}
+                  role="alert"
+                  tabIndex={-1}
+                  className="bg-error/10 border border-error text-error px-4 py-3 rounded-md text-sm focus:outline-none"
+                >
                   Sorry, the message couldn&apos;t be sent. Please email me directly at{" "}
                   <a href={`mailto:${profile.links.email}`} className="underline">{profile.links.email}</a>.
                 </div>
@@ -180,6 +232,7 @@ export function Contact() {
               <div className="flex flex-col space-y-2">
                 <label htmlFor="name" className="text-caption font-mono text-text-secondary uppercase">Name</label>
                 <input
+                  ref={nameInputRef}
                   id="name" name="name" type="text" required
                   onInvalid={(e) => (e.target as HTMLInputElement).setCustomValidity("Please enter your name.")}
                   onInput={(e) => (e.target as HTMLInputElement).setCustomValidity("")}
