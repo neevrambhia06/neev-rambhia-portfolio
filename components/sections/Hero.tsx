@@ -46,10 +46,14 @@ export function Hero() {
     // Slight scroll down to indicate unlock
     if (lenis) {
       setTimeout(() => {
-        lenis.scrollTo(window.innerHeight * 0.2, { duration: 1.5, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+        if (prefersReducedMotion) {
+          lenis.scrollTo(window.innerHeight * 0.2, { immediate: true });
+        } else {
+          lenis.scrollTo(window.innerHeight * 0.2, { duration: 1.5, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+        }
       }, 100);
     } else {
-      window.scrollBy({ top: 150, behavior: "smooth" });
+      window.scrollBy({ top: 150, behavior: prefersReducedMotion ? "auto" : "smooth" });
     }
   };
 
