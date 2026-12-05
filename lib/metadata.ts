@@ -86,6 +86,8 @@ export function pageMetadata({
   type = "website",
   hasOwnOgImage = false,
 }: PageMetadataInput): Metadata {
+  // The layout's "%s | name" template only applies to <title>, so add it here.
+  const socialTitle = typeof title === "string" ? `${title} | ${siteConfig.name}` : title;
   return {
     title,
     description,
@@ -93,11 +95,11 @@ export function pageMetadata({
     openGraph: {
       ...defaultMetadata.openGraph,
       type,
-      title,
+      title: socialTitle,
       description,
       url: path,
       ...(hasOwnOgImage ? {} : { images: [siteOgImage] }),
     },
-    twitter: { ...defaultMetadata.twitter, title, description },
+    twitter: { ...defaultMetadata.twitter, title: socialTitle, description },
   };
 }
