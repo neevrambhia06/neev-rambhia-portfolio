@@ -178,6 +178,12 @@
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
+
+  /* tabIndex -1 elements only take focus from code (skip-link target, nav section targets,
+     the contact result heading), so a ring around them is noise. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
 }
 
 @utility glass {

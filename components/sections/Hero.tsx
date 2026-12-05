@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { motion, useScroll, useTransform, AnimatePresence, useReducedMotion } from "framer-motion";
+import { useState, useRef, useEffect, useCallback } from "react";
+import { motion, useScroll, useTransform, AnimatePresence, useReducedMotion, useIsPresent } from "framer-motion";
 import { useLenis } from "lenis/react";
 import { ArrowDown } from "lucide-react";
 import Link from "next/link";
@@ -41,8 +41,14 @@ export function Hero() {
   const yText = prefersReducedMotion ? "0%" : yTextRaw;
   const opacityText = prefersReducedMotion ? 1 : opacityTextRaw;
 
-  const handleUnlock = () => {
+  // nudge: the unlock button's slight scroll down. Other ways in (keyboard, skip link, menu) skip it.
+  const unlock = useCallback((nudge: boolean) => {
     setIsLocked(false);
+    // Release the lock now rather than in the effect: lenis.start() resets Lenis, which would
+    // cancel a scroll the caller (e.g. the nav menu) starts straight after this.
+    lenis?.start();
+    document.body.style.overflow = '';
+    if (!nudge) return;
     // Slight scroll down to indicate unlock
     if (lenis) {
       setTimeout(() => {
@@ -55,7 +61,28 @@ export function Hero() {
     } else {
       window.scrollBy({ top: 150, behavior: prefersReducedMotion ? "auto" : "smooth" });
     }
-  };
+  }, [lenis, prefersReducedMotion]);
+
+  // Release the lock when someone navigates another way: the nav menu ("hero:unlock")
+  // or keyboard focus moving outside the hero (Tab, skip link).
+  useEffect(() => {
+    if (!isLocked) return;
+    const handleUnlockEvent = () => unlock(false);
+    const handleFocusIn = (e: FocusEvent) => {
+      if (!containerRef.current?.contains(e.target as Node)) unlock(false);
+    };
+    window.addEventListener("hero:unlock", handleUnlockEvent);
+    document.addEventListener("focusin", handleFocusIn);
+    return () => {
+      window.removeEventListener("hero:unlock", handleUnlockEvent);
+      document.removeEventListener("focusin", handleFocusIn);
+    };
+  }, [isLocked, unlock]);
+
+  // Reduced-motion users never get the lock. isLocked still starts true so server and client markup match.
+  useEffect(() => {
+    if (prefersReducedMotion) unlock(false);
+  }, [prefersReducedMotion, unlock]);
 
   return (
     <section 
@@ -203,23 +230,34 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 1.5 }}
               className="absolute bottom-12 left-0 right-0 flex justify-center z-20"
             >
-              <button
-                onClick={handleUnlock}
-                className="group flex flex-col items-center gap-3 cursor-pointer"
-                aria-label="Tap to explore portfolio"
-              >
-                <div className="flex items-center justify-center w-12 h-12 rounded-full border border-border-strong bg-surface/50 backdrop-blur-md shadow-sm group-hover:scale-110 group-hover:border-accent transition-all duration-300">
-                  <ArrowDown className="w-5 h-5 text-text-primary group-hover:text-accent" />
-                </div>
-                <span className="font-mono text-xs uppercase tracking-widest text-text-secondary group-hover:text-accent transition-colors">
-                  Tap to explore
-                </span>
-              </button>
+              <UnlockButton onUnlock={() => unlock(true)} />
             </motion.div>
           )}
         </AnimatePresence>
 
       </div>
     </section>
+  );
+}
+
+// Rendered inside AnimatePresence, which keeps showing the old element during the exit fade.
+// useIsPresent turns false as soon as the exit starts, so the fading button leaves the tab
+// order and the accessibility tree straight away.
+function UnlockButton({ onUnlock }: { onUnlock: () => void }) {
+  const isPresent = useIsPresent();
+  return (
+    <button
+      onClick={onUnlock}
+      inert={!isPresent}
+      className="group flex flex-col items-center gap-3 cursor-pointer"
+      aria-label="Tap to explore portfolio"
+    >
+      <div className="flex items-center justify-center w-12 h-12 rounded-full border border-border-strong bg-surface/50 backdrop-blur-md shadow-sm group-hover:scale-110 group-hover:border-accent transition-all duration-300">
+        <ArrowDown className="w-5 h-5 text-text-primary group-hover:text-accent" />
+      </div>
+      <span className="font-mono text-xs uppercase tracking-widest text-text-secondary group-hover:text-accent transition-colors">
+        Tap to explore
+      </span>
+    </button>
   );
 }

@@ -49,13 +49,16 @@ export function Nav() {
       return;
     }
     
+    // Release the hero's scroll lock first. force: Lenis may still be stopped by the lock.
+    window.dispatchEvent(new Event("hero:unlock"));
+
     // If on home page, use smooth scroll
     const targetId = `#${id}`;
     if (lenis) {
       if (prefersReducedMotion) {
-        lenis.scrollTo(targetId, { offset: -100, immediate: true });
+        lenis.scrollTo(targetId, { offset: -100, immediate: true, force: true });
       } else {
-        lenis.scrollTo(targetId, { offset: -100, duration: 1.2 });
+        lenis.scrollTo(targetId, { offset: -100, duration: 1.2, force: true });
       }
     } else {
       document.querySelector(targetId)?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
