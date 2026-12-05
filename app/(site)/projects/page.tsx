@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ProjectsPage() {
   return (
-    <main className="bg-bg pt-28 pb-32">
+    <main id="main-content" tabIndex={-1} className="outline-none bg-bg pt-28 pb-32">
       <div className="mx-auto w-full max-w-6xl px-6 sm:px-8">
         <div className="mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between border-b border-border-strong pb-8">
           <div>

@@ -23,6 +23,12 @@ export default function RootLayout({
       className={cn(fontHeading.variable, fontBody.variable, fontMono.variable, "font-sans")}
     >
       <body className="font-body antialiased overflow-x-hidden max-w-full">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-md focus:bg-primary focus:px-4 focus:py-3 focus:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          Skip to content
+        </a>
         <MotionProvider>
           <WordsPreloader />
           <Nav />

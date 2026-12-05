@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }: Props) {
   };
 
   return (
-    <main className="bg-bg min-h-svh pb-32">
+    <main id="main-content" tabIndex={-1} className="outline-none bg-bg min-h-svh pb-32">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }}

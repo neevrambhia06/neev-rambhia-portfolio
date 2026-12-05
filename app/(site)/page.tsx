@@ -20,7 +20,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function HomePage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1} className="outline-none">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(personJsonLd()) }}

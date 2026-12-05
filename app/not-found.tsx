@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen bg-bg flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+    <main id="main-content" tabIndex={-1} className="outline-none min-h-screen bg-bg flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20 pointer-events-none" />
       
       <div className="relative z-10 flex flex-col items-center">
