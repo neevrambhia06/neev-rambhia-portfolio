@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects, type CaseStudySection } from "@/content/projects";
@@ -50,6 +51,8 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
 
   const { caseStudy } = project;
+  const images =
+    caseStudy.gallery?.filter((img): img is { alt: string; url: string } => Boolean(img.url)) ?? [];
 
   // Structured Data (SoftwareApplication/Project Schema)
   const jsonLd = {
@@ -200,20 +203,24 @@ export default async function ProjectPage({ params }: Props) {
         </div>
 
         {/* ── Full-Width Gallery ── */}
-        {caseStudy.gallery && caseStudy.gallery.length > 0 && (
+        {images.length > 0 && (
           <section className="mt-32">
             <h2 className="text-2xl font-heading font-bold text-text-primary mb-12 border-b border-border-strong pb-4">
               Visual Reference
             </h2>
             <div className="flex flex-col gap-8">
-              {caseStudy.gallery.map((image, i) => (
+              {images.map((img, i) => (
                 <div
                   key={i}
-                  className="w-full aspect-[21/9] bg-surface flex flex-col items-center justify-center border border-border-strong group"
+                  className="w-full aspect-[21/9] bg-surface border border-border-strong relative overflow-hidden"
                 >
-                  <span className="font-mono text-sm text-text-muted transition-colors group-hover:text-accent">
-                    [{image.alt}]
-                  </span>
+                  <Image
+                    src={img.url}
+                    alt={img.alt}
+                    fill
+                    sizes="(max-width: 1152px) 100vw, 1152px"
+                    className="object-cover"
+                  />
                 </div>
               ))}
             </div>
