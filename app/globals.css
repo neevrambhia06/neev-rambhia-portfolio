@@ -197,3 +197,23 @@
   .foundation-line { animation: none; transform: scaleX(1); }
   html { scroll-behavior: auto; }
 }
+
+/* Hero entrance: plain CSS so it starts at first paint, before hydration. */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(1.5rem); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero-rise {
+  animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise { animation: none; }
+}
+
+/* Set by the inline script in app/layout.tsx for return visitors and reduced-motion users,
+   so the server-rendered preloader never paints for them. */
+html[data-skip-preloader] [data-preloader] {
+  display: none;
+}

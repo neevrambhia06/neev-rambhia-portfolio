@@ -51,6 +51,7 @@ export function WordsPreloader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: "-10vh", filter: "blur(10px)" }}
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+          data-preloader
           className="fixed inset-0 z-[100] flex items-center justify-center bg-bg"
         >
           <div className="overflow-hidden h-24 md:h-32 flex items-center justify-center w-full relative">
@@ -58,7 +59,7 @@ export function WordsPreloader() {
               <motion.div
                 key={index}
                 // Curved path effect achieved by combining y translation, slight x translation, and rotation
-                initial={{ opacity: 0, y: 60, x: -20, rotateZ: -5, filter: "blur(4px)" }}
+                initial={index === 0 ? false : { opacity: 0, y: 60, x: -20, rotateZ: -5, filter: "blur(4px)" }}
                 animate={{ opacity: 1, y: 0, x: 0, rotateZ: 0, filter: "blur(0px)" }}
                 exit={{ opacity: 0, y: -60, x: 20, rotateZ: 5, filter: "blur(4px)" }}
                 transition={{ 

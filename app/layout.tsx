@@ -21,7 +21,15 @@ export default function RootLayout({
     <html
       lang="en"
       className={cn(fontHeading.variable, fontBody.variable, fontMono.variable, "font-sans")}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("neev_preloader_run")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.skipPreloader=""}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="font-body antialiased overflow-x-hidden max-w-full">
         <a
           href="#main-content"

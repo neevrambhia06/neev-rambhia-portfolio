@@ -177,22 +177,15 @@ export function Hero() {
           className="flex flex-col w-full z-10"
           style={{ y: yText, opacity: opacityText }}
         >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 50, filter: "blur(10px)" }}
-            animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-            className="w-full flex items-center justify-center max-w-[90vw] mx-auto md:max-w-none md:justify-start"
-          >
+          <div className="hero-rise w-full flex items-center justify-center max-w-[90vw] mx-auto md:max-w-none md:justify-start">
             <h1 className="text-[18vw] md:text-[14vw] font-heading font-bold text-text-primary leading-[0.8] tracking-tighter">
               NEEV
             </h1>
-          </motion.div>
+          </div>
 
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.6 }}
-            className="mt-6 md:mt-8 flex flex-col md:flex-row md:items-end justify-between gap-6 max-w-[90vw] mx-auto md:max-w-none w-full"
+          <div
+            className="hero-rise mt-6 md:mt-8 flex flex-col md:flex-row md:items-end justify-between gap-6 max-w-[90vw] mx-auto md:max-w-none w-full"
+            style={{ animationDelay: "0.2s" }}
           >
             <h2 className="text-xl md:text-3xl lg:text-4xl font-heading font-medium text-text-primary max-w-2xl leading-tight">
               Building from strong foundations.
@@ -203,13 +196,11 @@ export function Hero() {
               <span>Full-Stack Developer</span>
               <span>Product Builder</span>
             </div>
-          </motion.div>
+          </div>
           
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.8 }}
-            className="mt-12 flex justify-start w-full max-w-[90vw] mx-auto md:max-w-none"
+          <div
+            className="hero-rise mt-12 flex justify-start w-full max-w-[90vw] mx-auto md:max-w-none"
+            style={{ animationDelay: "0.35s" }}
           >
             <Link 
               href="#contact"
@@ -217,7 +208,7 @@ export function Hero() {
             >
               Contact
             </Link>
-          </motion.div>
+          </div>
         </motion.div>
 
         {/* Tap to Unlock Overlay */}
