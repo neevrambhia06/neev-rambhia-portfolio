@@ -65,18 +65,66 @@ export function Hero() {
     >
       <div className="sticky top-0 h-screen w-full flex flex-col justify-center px-4 md:px-12 lg:px-24">
         
-        {/* Cinematic Video Background */}
-        <div className="absolute inset-0 z-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="object-cover w-full h-full opacity-30 mix-blend-luminosity pointer-events-none"
-            poster="TODO(content): Add poster image URL"
-            src="TODO(content): Add cinematic hero video URL"
+        {/* Blueprint Architectural Background */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+          {/* Base Structural Grid */}
+          <div 
+            className="absolute inset-0 opacity-[0.05]"
+            style={{ 
+              backgroundImage: `
+                linear-gradient(to right, var(--border-strong) 1px, transparent 1px), 
+                linear-gradient(to bottom, var(--border-strong) 1px, transparent 1px)
+              `,
+              backgroundSize: '4rem 4rem'
+            }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/80 to-bg/40 pointer-events-none" />
+          
+          {/* Secondary Sub-grid (Animated Drift) */}
+          <motion.div 
+            className="absolute inset-0 opacity-[0.03]"
+            animate={prefersReducedMotion ? {} : {
+              backgroundPosition: ["0px 0px", "64px 64px"],
+            }}
+            transition={{
+              duration: 20,
+              repeat: Infinity,
+              ease: "linear"
+            }}
+            style={{ 
+              backgroundImage: `
+                linear-gradient(to right, var(--text-primary) 1px, transparent 1px), 
+                linear-gradient(to bottom, var(--text-primary) 1px, transparent 1px)
+              `,
+              backgroundSize: '4rem 4rem'
+            }}
+          />
+
+          {/* Coordinate System Markers */}
+          <div className="absolute top-0 left-0 right-0 h-6 border-b border-border/20 flex items-center justify-between px-8 font-mono text-[9px] tracking-widest text-text-muted opacity-40">
+            <span>SYS.X(0)</span>
+            <div className="flex-1 mx-8 border-b border-border-strong border-dashed opacity-20" />
+            <span>SYS.X(MAX)</span>
+          </div>
+          
+          <div className="absolute top-0 bottom-0 right-0 w-6 border-l border-border/20 flex flex-col items-center justify-between py-12 font-mono text-[9px] tracking-widest text-text-muted opacity-40">
+            <span className="rotate-90 whitespace-nowrap">SYS.Y(0)</span>
+            <div className="flex-1 my-8 border-l border-border-strong border-dashed opacity-20" />
+            <span className="rotate-90 whitespace-nowrap">SYS.Y(MAX)</span>
+          </div>
+
+          {/* Asymmetrical Foundation Line-drawings */}
+          {/* Beam 1: Diagonal cross-brace in top-right */}
+          <div className="absolute top-[10%] right-[10%] w-[40vw] h-px bg-border-strong opacity-[0.08] transform rotate-45 origin-right hidden md:block" />
+          
+          {/* Beam 2: Vertical structural strut with intersection node */}
+          <div className="absolute top-1/4 left-[15%] lg:left-[20%] w-px h-[40vh] bg-border-strong opacity-[0.08] hidden sm:flex items-center justify-center">
+            {/* Intersection Nodes */}
+            <div className="absolute top-0 w-2 h-2 rounded-full border border-border-strong -translate-y-1/2" />
+            <div className="absolute bottom-0 w-3 h-3 rounded-none border border-border-strong translate-y-1/2" />
+          </div>
+
+          {/* Fade mask at bottom to cleanly blend into the next section */}
+          <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/70 to-bg/10 pointer-events-none" />
         </div>
 
         {/* Status Chip */}
@@ -140,7 +188,7 @@ export function Hero() {
               href="#contact"
               className="bg-primary hover:bg-primary-hover text-white px-8 py-4 rounded-md font-mono text-sm tracking-widest uppercase transition-colors"
             >
-              TODO(content): Confirm CTA Destination
+              Contact
             </Link>
           </motion.div>
         </motion.div>
