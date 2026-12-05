@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X, ArrowUpRight, ArrowRight } from "lucide-react";
 import { primaryNav } from "@/lib/navigation";
 import { LogoWordmark } from "@/components/ui/Logo";
@@ -14,6 +14,23 @@ export function Nav() {
   const lenis = useLenis();
   const pathname = usePathname();
   const router = useRouter();
+  const prefersReducedMotion = useReducedMotion();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const firstItemRef = useRef<HTMLButtonElement>(null);
+
+  // While open: focus the first item, and let Escape close the menu and return focus to the toggle.
+  useEffect(() => {
+    if (!isOpen) return;
+    firstItemRef.current?.focus();
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,9 +52,20 @@ export function Nav() {
     // If on home page, use smooth scroll
     const targetId = `#${id}`;
     if (lenis) {
-      lenis.scrollTo(targetId, { offset: -100, duration: 1.2 });
+      if (prefersReducedMotion) {
+        lenis.scrollTo(targetId, { offset: -100, immediate: true });
+      } else {
+        lenis.scrollTo(targetId, { offset: -100, duration: 1.2 });
+      }
     } else {
-      document.querySelector(targetId)?.scrollIntoView({ behavior: "smooth" });
+      document.querySelector(targetId)?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    }
+
+    // Continue keyboard and screen-reader users from the section, not the top of the page.
+    const target = document.getElementById(id);
+    if (target) {
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
     }
   };
 
@@ -48,6 +76,7 @@ export function Nav() {
       </div>
 
       <motion.nav
+        aria-label="Main"
         layout
         initial={false}
         animate={{
@@ -66,9 +95,11 @@ export function Nav() {
         className="pointer-events-auto overflow-hidden border border-border-strong/20 shadow-[0_8px_32px_rgba(0,0,0,0.04)] backdrop-blur-xl flex flex-col"
       >
         <motion.button
+          ref={toggleRef}
           layout="position"
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
+          aria-controls="site-menu"
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
           className="w-full flex items-center justify-between px-6 h-12 text-[15px] font-medium text-text-primary hover:text-accent transition-colors shrink-0"
         >
@@ -88,6 +119,7 @@ export function Nav() {
         <AnimatePresence mode="popLayout">
           {isOpen && (
             <motion.div
+              id="site-menu"
               initial={{ opacity: 0, filter: "blur(4px)", y: -10, scale: 0.98 }}
               animate={{ opacity: 1, filter: "blur(0px)", y: 0, scale: 1 }}
               exit={{ opacity: 0, filter: "blur(4px)", y: -10, scale: 0.98 }}
@@ -100,6 +132,7 @@ export function Nav() {
                 {primaryNav.map((item, idx) => (
                   <button
                     key={item.id}
+                    ref={idx === 0 ? firstItemRef : undefined}
                     onClick={() => scrollTo(item.id)}
                     className="flex items-center justify-between text-left group py-2"
                   >
