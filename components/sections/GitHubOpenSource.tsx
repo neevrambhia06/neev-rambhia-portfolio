@@ -76,7 +76,7 @@ export async function GitHubOpenSource() {
           {/* Left Column - Graph & Profile CTA */}
           <div className="flex flex-col gap-8">
             <Card className="p-8 border-border-strong shadow-card flex flex-col items-start h-auto">
-              <h3 className="text-h4 font-heading text-text-primary mb-6 flex items-center gap-2">
+              <h3 className="text-h3 font-heading text-text-primary mb-6 flex items-center gap-2">
                 <Activity className="h-5 w-5 text-accent" />
                 Contributions
               </h3>
@@ -115,7 +115,7 @@ export async function GitHubOpenSource() {
 
           {/* Right Column - Repositories Grid */}
           <div>
-            <h3 className="text-h4 font-heading text-text-primary mb-8 flex items-center gap-2">
+            <h3 className="text-h3 font-heading text-text-primary mb-8 flex items-center gap-2">
               <BookOpen className="h-5 w-5 text-accent" />
               Selected Repositories
             </h3>

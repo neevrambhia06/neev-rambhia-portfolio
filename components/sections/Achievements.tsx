@@ -53,7 +53,7 @@ export function Achievements() {
                   <Award className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-h4 font-heading text-text-primary leading-snug">
+                  <h3 className="text-h3 font-heading text-text-primary leading-snug">
                     {achievement.title}
                   </h3>
                   {achievement.issuer && (
