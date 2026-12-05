@@ -7,7 +7,6 @@ export const sections = [
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
   { id: "tech-stack", label: "Tech Stack" },
-  { id: "achievements", label: "Achievements" },
   { id: "github", label: "GitHub" },
   { id: "contact", label: "Contact" },
 ] as const;
@@ -23,7 +22,6 @@ const primaryNavIds: SectionId[] = [
   "about",
   "projects",
   "experience",
-  "achievements",
 ];
 export const primaryNav = sections.filter((s) => primaryNavIds.includes(s.id));
 

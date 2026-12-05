@@ -42,7 +42,7 @@ export function TechStack() {
             return (
               <motion.div 
                 key={category.label} 
-                className="bg-bg-elevated border border-border shadow-card p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-center group hover:border-accent transition-colors"
+                className="bg-bg-elevated border border-border shadow-card p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-center"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-10%" }}
@@ -64,7 +64,7 @@ export function TechStack() {
                   {category.items.map((item) => (
                     <span 
                       key={item} 
-                      className="bg-surface px-3 py-1.5 text-sm font-medium text-text-secondary border border-border-strong group-hover:border-border-strong transition-colors"
+                      className="bg-surface px-3 py-1.5 text-sm font-medium text-text-secondary border border-border-strong"
                     >
                       {item}
                     </span>
