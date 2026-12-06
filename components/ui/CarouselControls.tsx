@@ -9,7 +9,7 @@ type CarouselControlsProps = {
 };
 
 const buttonClass =
-  "flex size-[2.75rem] items-center justify-center rounded-full border border-border-strong bg-bg-elevated text-text-primary shadow-sm transition-colors hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "flex size-[2.75rem] items-center justify-center rounded-full border border-border-strong bg-bg-elevated text-text-primary shadow-sm transition-colors hover:border-accent hover:text-accent aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:border-border-strong aria-disabled:hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 // Prev/next buttons for a scroll-snap track, for people who can't swipe.
 export function CarouselControls({ targetId, label }: CarouselControlsProps) {
@@ -42,10 +42,10 @@ export function CarouselControls({ targetId, label }: CarouselControlsProps) {
 
   return (
     <div role="group" aria-label={label} className="flex justify-end gap-3">
-      <button type="button" aria-label="Previous project" disabled={atStart} onClick={() => step(-1)} className={buttonClass}>
+      <button type="button" aria-label="Previous project" aria-disabled={atStart} onClick={() => { if (!atStart) step(-1); }} className={buttonClass}>
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
       </button>
-      <button type="button" aria-label="Next project" disabled={atEnd} onClick={() => step(1)} className={buttonClass}>
+      <button type="button" aria-label="Next project" aria-disabled={atEnd} onClick={() => { if (!atEnd) step(1); }} className={buttonClass}>
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </button>
     </div>
