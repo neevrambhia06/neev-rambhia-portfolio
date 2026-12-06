@@ -1,30 +1,14 @@
-"use client";
-
-import { useRef } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { achievements } from "@/content/achievements";
+import { Reveal } from "@/components/ui/Reveal";
+import { ParallaxY } from "@/components/ui/ParallaxY";
 
 export function Hackathon() {
-  const container = useRef<HTMLElement>(null);
-  
   const hackathon = achievements.find(a => a.category === "hackathon" && a.highlight);
   const certs = achievements.filter(a => a.category === "certification");
-
-  const { scrollYProgress } = useScroll({
-    target: container,
-    offset: ["start end", "end start"]
-  });
-  
-  const prefersReducedMotion = useReducedMotion();
-
-  // Subtle parallax on the giant "TOP 10" text
-  const yTop10Raw = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
-  const yTop10 = prefersReducedMotion ? "0%" : yTop10Raw;
 
   return (
     <section 
       id="hackathon" 
-      ref={container} 
       aria-labelledby="hackathon-heading" 
       className="bg-surface py-32 border-t border-border-strong relative overflow-hidden"
     >
@@ -49,13 +33,12 @@ export function Hackathon() {
               <div className="bg-bg border border-border-strong rounded-lg p-8 md:p-16 relative overflow-hidden flex flex-col justify-between min-h-[400px] md:min-h-[500px]">
                 
                 {/* Giant Typographic Focal Point */}
-                <motion.div 
-                  style={{ y: yTop10 }}
+                <ParallaxY
                   className="absolute -right-8 -top-12 md:-right-16 md:-top-24 select-none pointer-events-none opacity-[0.03] text-[180px] md:text-[300px] font-heading font-black leading-none tracking-tighter"
                   aria-hidden="true"
                 >
                   TOP 10
-                </motion.div>
+                </ParallaxY>
 
                 <div className="relative z-10 flex flex-col justify-between h-full">
                   <div className="flex items-center gap-4 mb-16">
@@ -87,13 +70,10 @@ export function Hackathon() {
 
           {/* Certifications List */}
           {certs.map((achievement, index) => (
-            <motion.div 
+            <Reveal
               key={achievement.title}
+              delay={index * 0.1}
               className="lg:col-span-6 bg-surface border-t border-b sm:border border-border-strong rounded-lg p-8 flex flex-col h-full hover:bg-bg transition-colors"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10%" }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
             >
               <div className="text-label font-mono text-accent mb-4 uppercase flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-accent" />
@@ -110,7 +90,7 @@ export function Hackathon() {
                   {achievement.description}
                 </p>
               )}
-            </motion.div>
+            </Reveal>
           ))}
 
         </div>

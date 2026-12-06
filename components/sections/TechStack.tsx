@@ -1,8 +1,6 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Database, Cpu, Wrench, BrainCircuit, Blocks } from "lucide-react";
 import { techstack } from "@/content/techstack";
+import { Reveal } from "@/components/ui/Reveal";
 
 const iconMap: Record<string, React.ElementType> = {
   "Intelligence (AI & ML)": BrainCircuit,
@@ -40,13 +38,10 @@ export function TechStack() {
             const Icon = iconMap[category.label] || Blocks;
 
             return (
-              <motion.div 
-                key={category.label} 
+              <Reveal
+                key={category.label}
+                delay={index * 0.1}
                 className="bg-bg-elevated border border-border shadow-card p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-center"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10%" }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
               >
                 <div className="flex-shrink-0 w-full md:w-64 flex flex-col gap-2">
                   <div className="flex items-center gap-3">
@@ -70,7 +65,7 @@ export function TechStack() {
                     </span>
                   ))}
                 </div>
-              </motion.div>
+              </Reveal>
             );
           })}
         </div>
