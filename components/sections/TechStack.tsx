@@ -1,13 +1,13 @@
-import { Database, Cpu, Wrench, BrainCircuit, Blocks } from "lucide-react";
+import { Database, Cpu, Wrench, Code2, Blocks } from "lucide-react";
 import { techstack } from "@/content/techstack";
 import { Reveal } from "@/components/ui/Reveal";
 
 const iconMap: Record<string, React.ElementType> = {
-  "Intelligence (AI & ML)": BrainCircuit,
-  "Systems (Frontend & Backend)": Blocks,
-  "Infrastructure (Databases & Cloud)": Database,
-  "Foundation (Programming & Tools)": Wrench,
-  "Hardware (IoT)": Cpu,
+  "Languages & OOP": Code2,
+  "Frameworks & Libraries": Blocks,
+  "Databases": Database,
+  "Hardware & IoT": Cpu,
+  "Tools": Wrench,
 };
 
 export function TechStack() {
@@ -50,9 +50,11 @@ export function TechStack() {
                       {category.label.split(' (')[0]}
                     </h3>
                   </div>
-                  <p className="text-caption text-text-muted font-mono">
-                    {category.label.includes('(') ? `[ ${category.label.split('(')[1].replace(')', '')} ]` : ''}
-                  </p>
+                  {category.label.includes('(') && (
+                    <p className="text-caption text-text-muted font-mono">
+                      {`[ ${category.label.split('(')[1].replace(')', '')} ]`}
+                    </p>
+                  )}
                 </div>
                 
                 <div className="flex-1 flex flex-wrap gap-3 border-l-0 md:border-l md:border-border-strong md:pl-8">
