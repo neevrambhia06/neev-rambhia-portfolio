@@ -10,7 +10,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   const prefersReduced = useReducedMotion();
 
   return (
-    <ReactLenis root options={{ lerp: 0.08, smoothWheel: !prefersReduced }}>
+    <ReactLenis root options={{ lerp: 0.1, smoothWheel: !prefersReduced }}>
       {children}
     </ReactLenis>
   );

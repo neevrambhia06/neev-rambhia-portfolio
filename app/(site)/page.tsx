@@ -1,15 +1,14 @@
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
-import dynamic from "next/dynamic";
 import type { Metadata } from "next";
 import { jsonLdScript, pageMetadata, personJsonLd } from "@/lib/metadata";
 
-const FeaturedProjects = dynamic(() => import("@/components/sections/FeaturedProjects").then(mod => mod.FeaturedProjects));
-const ExperienceTimeline = dynamic(() => import("@/components/sections/ExperienceTimeline").then(mod => mod.ExperienceTimeline));
-const Hackathon = dynamic(() => import("@/components/sections/Hackathon").then(mod => mod.Hackathon));
-const TechStack = dynamic(() => import("@/components/sections/TechStack").then(mod => mod.TechStack));
-const GitHubOpenSource = dynamic(() => import("@/components/sections/GitHubOpenSource").then(mod => mod.GitHubOpenSource));
-const Contact = dynamic(() => import("@/components/sections/Contact").then(mod => mod.Contact));
+import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
+import { ExperienceTimeline } from "@/components/sections/ExperienceTimeline";
+import { Hackathon } from "@/components/sections/Hackathon";
+import { TechStack } from "@/components/sections/TechStack";
+import { GitHubOpenSource } from "@/components/sections/GitHubOpenSource";
+import { Contact } from "@/components/sections/Contact";
 
 export const metadata: Metadata = pageMetadata({
   title: { absolute: "Neev Rambhia — AI/ML engineer & full-stack developer" },

@@ -30,7 +30,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-body antialiased overflow-x-hidden max-w-full">
+      <body className="font-body antialiased overflow-x-clip max-w-full">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-md focus:bg-primary focus:px-4 focus:py-3 focus:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
