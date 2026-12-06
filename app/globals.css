@@ -249,6 +249,56 @@
   }
 }
 
+/* Chapter 00 and the hero headline, keyed off html[data-intro], which the
+   head script (lib/intro.ts) sets before first paint: "play", "skip", then
+   "done" when the intro ends. Without JS there's no attribute, so no intro
+   and the headline simply stands. If the intro never runs (a script error),
+   the 4s fallbacks lift it and reveal the headline anyway. */
+.intro {
+  display: none;
+}
+
+html[data-intro="play"] .intro {
+  display: flex;
+  animation: intro-fallback 0s linear 4s forwards;
+}
+
+@keyframes intro-fallback {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Each headline line rises out of its own mask, staggered by --line. */
+@keyframes line-rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Same frames under a second name, so swapping from the fallback to the real
+   reveal restarts the animation. */
+@keyframes line-rise-fallback {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+html[data-intro="play"] .hero-line {
+  animation: line-rise-fallback 0.8s var(--ease-expo) 4s both;
+}
+
+html[data-intro="skip"] .hero-line,
+html[data-intro="done"] .hero-line {
+  animation: line-rise 0.8s var(--ease-expo) calc(var(--line, 0) * 90ms) both;
+}
+
 /* Featured projects: emphasise the centred card. Progressive enhancement, no JS. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {

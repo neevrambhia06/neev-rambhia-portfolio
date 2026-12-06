@@ -9,6 +9,7 @@ import { ChapterLink } from "@/components/layout/ChapterLink";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Magnetic } from "@/components/ui/Magnetic";
+import { ScrollDrift } from "@/components/ui/ScrollDrift";
 
 /** Read at build time: the placeholder panel shows until the photo is added. */
 const hasPortrait = existsSync(
@@ -40,9 +41,19 @@ export function Hero() {
           <h1 className="mt-5">
             <span className="sr-only">{profile.name}: </span>
             {sentences.map((sentence, i) => (
-              <span key={i} className="block">
+              // The mask: padding and a matching negative margin leave room
+              // for descenders without moving the line.
+              <span
+                key={i}
+                className="-mb-[0.12em] block overflow-hidden pb-[0.12em]"
+              >
                 {i > 0 && " "}
-                <Accented text={sentence} accent={headline.accent} />
+                <span
+                  className="hero-line block"
+                  style={{ "--line": i } as React.CSSProperties}
+                >
+                  <Accented text={sentence} accent={headline.accent} />
+                </span>
               </span>
             ))}
           </h1>
@@ -50,8 +61,6 @@ export function Hero() {
             {profile.role}
           </p>
         </div>
-
-        <Portrait />
 
         <div className="relative z-10 flex flex-wrap gap-3 lg:col-start-1 lg:row-start-2">
           <Magnetic>
@@ -63,6 +72,8 @@ export function Hero() {
             Resume
           </Button>
         </div>
+
+        <Portrait />
 
         <div className="relative z-10 flex flex-col gap-8 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:w-full lg:max-w-[20rem] lg:self-center lg:justify-self-end">
           {building && (
@@ -103,14 +114,16 @@ export function Hero() {
       </div>
 
       {/* The name is in the h1; this is its picture. */}
-      <div
+      <ScrollDrift
+        rate={-0.08}
+        limit={500}
         aria-hidden="true"
         className="font-heading text-hero leading-hero tracking-hero text-text/90 relative z-20 -mb-[0.2em] flex justify-between px-5 font-bold select-none md:px-8"
       >
         {Array.from("NEEV").map((letter, i) => (
           <span key={i}>{letter}</span>
         ))}
-      </div>
+      </ScrollDrift>
     </section>
   );
 }
@@ -130,12 +143,18 @@ function Accented({ text, accent }: { text: string; accent: string }) {
 
 /**
  * The portrait with a Flame Orange glow behind it, so the orange reads as rim
- * light. In flow on phones; from lg it stands behind the wordmark, anchored to
- * the section's bottom edge.
+ * light. On phones it follows the buttons, capped at 45svh so the headline,
+ * role and buttons fit the first screen. From lg it stands behind the
+ * wordmark, anchored to the section's bottom edge, and drifts at 0.85x the
+ * scroll speed.
  */
 function Portrait() {
   return (
-    <div className="relative mx-auto aspect-[4/5] w-[80%] max-w-[24rem] lg:absolute lg:top-[calc(var(--nav-height)+1.5rem)] lg:bottom-0 lg:left-1/2 lg:z-0 lg:aspect-auto lg:w-[34%] lg:max-w-[34rem] lg:-translate-x-1/2">
+    <ScrollDrift
+      rate={0.15}
+      media="(min-width: 64rem)"
+      className="relative mx-auto aspect-[4/5] h-[45svh] max-w-full lg:absolute lg:top-[calc(var(--nav-height)+1.5rem)] lg:bottom-0 lg:left-1/2 lg:z-0 lg:aspect-auto lg:h-auto lg:w-[34%] lg:max-w-[34rem] lg:-translate-x-1/2"
+    >
       <div
         aria-hidden="true"
         className="flame-glow absolute -inset-x-[18%] -top-[8%] bottom-[25%] opacity-80 blur-3xl"
@@ -146,7 +165,7 @@ function Portrait() {
           alt={profile.portrait.alt}
           fill
           priority
-          sizes="(min-width: 1024px) 34vw, (min-width: 480px) 24rem, 80vw"
+          sizes="(min-width: 1024px) 34vw, 36vh"
           className="portrait-fade object-cover object-top"
         />
       ) : (
@@ -155,6 +174,6 @@ function Portrait() {
           className="portrait-fade from-surface-2 to-surface absolute inset-0 rounded-t-[2rem] bg-linear-to-b"
         />
       )}
-    </div>
+    </ScrollDrift>
   );
 }

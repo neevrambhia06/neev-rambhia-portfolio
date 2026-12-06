@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Viewport } from "next";
 import { fontBody, fontHeading, fontMono } from "@/lib/fonts";
+import { introScript } from "@/lib/intro";
 import { defaultMetadata } from "@/lib/metadata";
 import { palette } from "@/lib/palette";
 import { cn } from "@/lib/utils";
@@ -26,6 +27,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      // The head script sets data-intro before React hydrates.
+      suppressHydrationWarning
       className={cn(
         fontHeading.variable,
         fontBody.variable,
@@ -33,6 +36,9 @@ export default function RootLayout({
         "font-sans"
       )}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
       <body className="font-body max-w-full overflow-x-clip antialiased">
         <a
           href="#main-content"

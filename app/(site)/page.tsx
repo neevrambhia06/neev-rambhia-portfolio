@@ -1,3 +1,4 @@
+import { Intro } from "@/components/sections/Intro";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import type { Metadata } from "next";
@@ -24,6 +25,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(personJsonLd()) }}
       />
+      <Intro />
       <Hero />
       <About />
       <FeaturedProjects />
