@@ -18,11 +18,7 @@ export type SectionId = (typeof sections)[number]["id"];
  * short so the pill stays compact. Labels stay synced with `sections` (the
  * filter derives from it). The mobile menu still lists every section.
  */
-const primaryNavIds: SectionId[] = [
-  "about",
-  "projects",
-  "experience",
-];
+const primaryNavIds: SectionId[] = ["about", "projects", "experience"];
 export const primaryNav = sections.filter((s) => primaryNavIds.includes(s.id));
 
 /** The single navbar CTA — the one action the pill promotes. */

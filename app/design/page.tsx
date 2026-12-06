@@ -125,7 +125,11 @@ export default function DesignPage() {
   if (process.env.NODE_ENV === "production") notFound();
 
   return (
-    <main id="main-content" tabIndex={-1} className="outline-none bg-bg text-text-primary">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="bg-bg text-text-primary outline-none"
+    >
       <h1>Design System — Light Theme</h1>
       <p className="text-text-secondary">
         Cool Porcelain / Slate / Cobalt. Token reference — hex values and

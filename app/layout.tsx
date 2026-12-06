@@ -20,7 +20,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn(fontHeading.variable, fontBody.variable, fontMono.variable, "font-sans")}
+      className={cn(
+        fontHeading.variable,
+        fontBody.variable,
+        fontMono.variable,
+        "font-sans"
+      )}
       suppressHydrationWarning
     >
       <head>
@@ -30,10 +35,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-body antialiased overflow-x-clip max-w-full">
+      <body className="font-body max-w-full overflow-x-clip antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-md focus:bg-primary focus:px-4 focus:py-3 focus:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="focus:bg-primary focus-visible:ring-accent sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[110] focus:rounded-md focus:px-4 focus:py-3 focus:text-white focus:outline-none focus-visible:ring-2"
         >
           Skip to content
         </a>

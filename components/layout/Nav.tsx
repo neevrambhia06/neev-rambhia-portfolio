@@ -49,13 +49,13 @@ export function Nav() {
 
   const scrollTo = (id: string) => {
     setIsOpen(false);
-    
+
     // If not on home page, navigate to home page with hash
     if (pathname !== "/") {
       router.push(`/#${id}`);
       return;
     }
-    
+
     // Release the hero's scroll lock first. force: Lenis may still be stopped by the lock.
     window.dispatchEvent(new Event("hero:unlock"));
 
@@ -63,26 +63,33 @@ export function Nav() {
     const targetId = `#${id}`;
     if (lenis) {
       if (prefersReducedMotion) {
-        lenis.scrollTo(targetId, { offset: -100, immediate: true, force: true });
+        lenis.scrollTo(targetId, {
+          offset: -100,
+          immediate: true,
+          force: true,
+        });
       } else {
         lenis.scrollTo(targetId, { offset: -100, duration: 1.2, force: true });
       }
     } else {
-      document.querySelector(targetId)?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+      document.querySelector(targetId)?.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
     }
 
     // Continue keyboard and screen-reader users from the section, not the top of the page.
     const target = document.getElementById(id);
     if (target) {
-      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      if (!target.hasAttribute("tabindex"))
+        target.setAttribute("tabindex", "-1");
       target.focus({ preventScroll: true });
     }
   };
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 flex justify-center pt-6 px-4 pointer-events-none">
-      <div className="absolute left-6 top-8 pointer-events-auto md:hidden">
-         <LogoWordmark className="text-text-primary h-6 w-auto" />
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex justify-center px-4 pt-6">
+      <div className="pointer-events-auto absolute top-8 left-6 md:hidden">
+        <LogoWordmark className="text-text-primary h-6 w-auto" />
       </div>
 
       <motion.nav
@@ -90,7 +97,9 @@ export function Nav() {
         layout
         initial={false}
         animate={{
-          backgroundColor: isOpen ? "rgba(255, 255, 255, 0.98)" : "rgba(255, 255, 255, 0.8)",
+          backgroundColor: isOpen
+            ? "rgba(255, 255, 255, 0.98)"
+            : "rgba(255, 255, 255, 0.8)",
           borderRadius: isOpen ? 24 : 9999,
         }}
         style={{
@@ -102,7 +111,7 @@ export function Nav() {
           damping: 35,
           mass: 1,
         }}
-        className="pointer-events-auto overflow-hidden border border-border-strong/20 shadow-[0_8px_32px_rgba(0,0,0,0.04)] backdrop-blur-xl flex flex-col"
+        className="border-border-strong/20 pointer-events-auto flex flex-col overflow-hidden border shadow-[0_8px_32px_rgba(0,0,0,0.04)] backdrop-blur-xl"
       >
         <motion.button
           ref={toggleRef}
@@ -111,7 +120,7 @@ export function Nav() {
           aria-expanded={isOpen}
           aria-controls="site-menu"
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="w-full flex items-center justify-between px-6 h-12 text-[15px] font-medium text-text-primary hover:text-accent transition-colors shrink-0"
+          className="text-text-primary hover:text-accent flex h-12 w-full shrink-0 items-center justify-between px-6 text-[15px] font-medium transition-colors"
         >
           <motion.span layout="position">
             {isOpen ? "Close" : "Menu"}
@@ -134,33 +143,39 @@ export function Nav() {
               animate={{ opacity: 1, filter: "blur(0px)", y: 0, scale: 1 }}
               exit={{ opacity: 0, filter: "blur(4px)", y: -10, scale: 0.98 }}
               transition={{ type: "spring", stiffness: 500, damping: 35 }}
-              className="px-6 pb-6 flex flex-col gap-2 origin-top w-full"
+              className="flex w-full origin-top flex-col gap-2 px-6 pb-6"
             >
-              <div className="h-px w-full bg-border-strong/20 my-2" />
-              
+              <div className="bg-border-strong/20 my-2 h-px w-full" />
+
               <div className="flex flex-col gap-1">
                 {primaryNav.map((item, idx) => (
                   <button
                     key={item.id}
                     ref={idx === 0 ? firstItemRef : undefined}
                     onClick={() => scrollTo(item.id)}
-                    className="flex items-center justify-between text-left group py-2"
+                    className="group flex items-center justify-between py-2 text-left"
                   >
-                    <span className="text-xl font-heading font-medium text-text-primary group-hover:text-accent transition-colors">
+                    <span className="font-heading text-text-primary group-hover:text-accent text-xl font-medium transition-colors">
                       {item.label}
                     </span>
-                    <ArrowRight size={16} className="opacity-0 group-hover:opacity-100 group-hover:text-accent transition-all -translate-x-4 group-hover:translate-x-0" />
+                    <ArrowRight
+                      size={16}
+                      className="group-hover:text-accent -translate-x-4 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
+                    />
                   </button>
                 ))}
-                
+
                 <button
                   onClick={() => scrollTo("contact")}
-                  className="flex items-center justify-between text-left group mt-4 pt-4 border-t border-border-strong/20"
+                  className="group border-border-strong/20 mt-4 flex items-center justify-between border-t pt-4 text-left"
                 >
-                  <span className="text-lg font-medium text-text-primary group-hover:text-accent transition-colors">
+                  <span className="text-text-primary group-hover:text-accent text-lg font-medium transition-colors">
                     Get in touch
                   </span>
-                  <ArrowUpRight size={16} className="text-text-secondary group-hover:text-accent transition-colors" />
+                  <ArrowUpRight
+                    size={16}
+                    className="text-text-secondary group-hover:text-accent transition-colors"
+                  />
                 </button>
               </div>
             </motion.div>

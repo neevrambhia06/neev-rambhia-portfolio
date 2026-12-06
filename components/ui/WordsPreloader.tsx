@@ -8,7 +8,7 @@ const words = [
   "Structure",
   "Intelligence",
   "Architecture",
-  "NEEV"
+  "NEEV",
 ];
 
 // Total duration ~2.5s. 5 words -> ~500ms per word
@@ -52,23 +52,45 @@ export function WordsPreloader() {
           exit={{ opacity: 0, y: "-10vh", filter: "blur(10px)" }}
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
           data-preloader
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-bg"
+          className="bg-bg fixed inset-0 z-[100] flex items-center justify-center"
         >
-          <div className="overflow-hidden h-24 md:h-32 flex items-center justify-center w-full relative">
+          <div className="relative flex h-24 w-full items-center justify-center overflow-hidden md:h-32">
             <AnimatePresence mode="popLayout">
               <motion.div
                 key={index}
                 // Curved path effect achieved by combining y translation, slight x translation, and rotation
-                initial={index === 0 ? false : { opacity: 0, y: 60, x: -20, rotateZ: -5, filter: "blur(4px)" }}
-                animate={{ opacity: 1, y: 0, x: 0, rotateZ: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: -60, x: 20, rotateZ: 5, filter: "blur(4px)" }}
-                transition={{ 
-                  duration: 0.6, 
-                  ease: [0.22, 1, 0.36, 1] // Custom spring-like bezier for the curve
+                initial={
+                  index === 0
+                    ? false
+                    : {
+                        opacity: 0,
+                        y: 60,
+                        x: -20,
+                        rotateZ: -5,
+                        filter: "blur(4px)",
+                      }
+                }
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                  x: 0,
+                  rotateZ: 0,
+                  filter: "blur(0px)",
+                }}
+                exit={{
+                  opacity: 0,
+                  y: -60,
+                  x: 20,
+                  rotateZ: 5,
+                  filter: "blur(4px)",
+                }}
+                transition={{
+                  duration: 0.6,
+                  ease: [0.22, 1, 0.36, 1], // Custom spring-like bezier for the curve
                 }}
                 className="absolute flex items-center justify-center"
               >
-                <span className="text-4xl md:text-7xl font-heading font-bold text-text-primary tracking-tight">
+                <span className="font-heading text-text-primary text-4xl font-bold tracking-tight md:text-7xl">
                   {words[index]}
                 </span>
               </motion.div>

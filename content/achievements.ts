@@ -12,7 +12,8 @@ export const achievements: Achievement[] = [
     title: "Top 10 Finalist",
     category: "hackathon",
     issuer: "Buildathon 2026",
-    description: "Developed 'CodeAtlas' and secured a Top 10 position in a highly competitive hackathon, validating the ability to architect and build robust AI software reasoning engines rapidly under strict time constraints.",
+    description:
+      "Developed 'CodeAtlas' and secured a Top 10 position in a highly competitive hackathon, validating the ability to architect and build robust AI software reasoning engines rapidly under strict time constraints.",
     highlight: true,
   },
   {

@@ -23,24 +23,26 @@ export const experience: Experience[] = [
     role: "Product Developer",
     organization: "Voltpark",
     period: "2023",
-    summary: "Owned product experience and UI for an EV charging booking platform built on React, Supabase, Tailwind CSS, and Razorpay.",
+    summary:
+      "Owned product experience and UI for an EV charging booking platform built on React, Supabase, Tailwind CSS, and Razorpay.",
     highlights: [
       "Designed the product experience and UI",
       "Architected database schema via Supabase supporting 100 concurrent users across 5 role-based access tiers and 7 relational tables",
       "Implemented authentication and authorization using Supabase Row-Level Security across 5 user roles",
       "Integrated Razorpay payments and barcode confirmation, cutting booking confirmation time to 15–20 seconds",
       "Implemented location-based slot discovery via geolocation search, reducing manual filter steps to a single query",
-      "Focused on responsive design and UX"
+      "Focused on responsive design and UX",
     ],
   },
   {
     role: "Virtual Internship Participant",
     organization: "Deloitte Australia (via Forage)",
     period: "2023",
-    summary: "Designed a data visualization dashboard proposal for a simulated client engagement.",
+    summary:
+      "Designed a data visualization dashboard proposal for a simulated client engagement.",
     highlights: [
       "Designed a data visualization dashboard proposal translating actionable metrics for stakeholder decision-making",
       "Delivered a client-ready technical proposal meeting Deloitte consulting delivery standards",
     ],
-  }
+  },
 ];

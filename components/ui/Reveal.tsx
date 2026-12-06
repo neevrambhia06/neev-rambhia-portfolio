@@ -11,7 +11,14 @@ type RevealProps = HTMLMotionProps<"div"> & {
 };
 
 // Scroll-in entrance that server components can use. Reduced motion is handled by MotionConfig.
-export function Reveal({ delay = 0, duration = 0.6, x = 0, y = 20, scale = 1, ...rest }: RevealProps) {
+export function Reveal({
+  delay = 0,
+  duration = 0.6,
+  x = 0,
+  y = 20,
+  scale = 1,
+  ...rest
+}: RevealProps) {
   return (
     <motion.div
       initial={{ opacity: 0, x, y, scale }}

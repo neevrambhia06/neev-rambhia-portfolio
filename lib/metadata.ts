@@ -5,7 +5,10 @@ const DEFAULT_SITE_URL = "https://neevrdev.vercel.app";
 
 export const siteConfig = {
   name: profile.name,
-  url: (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(
+    /\/+$/,
+    ""
+  ),
   description: `${profile.name} — ${profile.role}`,
 };
 
@@ -87,7 +90,8 @@ export function pageMetadata({
   hasOwnOgImage = false,
 }: PageMetadataInput): Metadata {
   // The layout's "%s | name" template only applies to <title>, so add it here.
-  const socialTitle = typeof title === "string" ? `${title} | ${siteConfig.name}` : title;
+  const socialTitle =
+    typeof title === "string" ? `${title} | ${siteConfig.name}` : title;
   return {
     title,
     description,

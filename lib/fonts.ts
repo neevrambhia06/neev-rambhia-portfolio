@@ -1,8 +1,4 @@
-import {
-  Space_Grotesk,
-  Manrope,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Space_Grotesk, Manrope, JetBrains_Mono } from "next/font/google";
 
 export const fontHeading = Space_Grotesk({
   subsets: ["latin"],

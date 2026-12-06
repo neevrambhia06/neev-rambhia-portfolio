@@ -12,7 +12,7 @@ export function Card({ className, children }: CardProps) {
   return (
     <div
       className={cn(
-        "border border-border-strong bg-bg-elevated p-6 transition-all",
+        "border-border-strong bg-bg-elevated border p-6 transition-all",
         className
       )}
     >

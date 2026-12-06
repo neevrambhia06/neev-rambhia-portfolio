@@ -36,16 +36,37 @@ export function CarouselControls({ targetId, label }: CarouselControlsProps) {
     const track = document.getElementById(targetId);
     const card = track?.firstElementChild as HTMLElement | null;
     if (!track || !card) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    track.scrollBy({ left: direction * (card.offsetWidth + 24), behavior: reduce ? "auto" : "smooth" });
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    track.scrollBy({
+      left: direction * (card.offsetWidth + 24),
+      behavior: reduce ? "auto" : "smooth",
+    });
   };
 
   return (
     <div role="group" aria-label={label} className="flex justify-end gap-3">
-      <button type="button" aria-label="Previous project" aria-disabled={atStart} onClick={() => { if (!atStart) step(-1); }} className={buttonClass}>
+      <button
+        type="button"
+        aria-label="Previous project"
+        aria-disabled={atStart}
+        onClick={() => {
+          if (!atStart) step(-1);
+        }}
+        className={buttonClass}
+      >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
       </button>
-      <button type="button" aria-label="Next project" aria-disabled={atEnd} onClick={() => { if (!atEnd) step(1); }} className={buttonClass}>
+      <button
+        type="button"
+        aria-label="Next project"
+        aria-disabled={atEnd}
+        onClick={() => {
+          if (!atEnd) step(1);
+        }}
+        className={buttonClass}
+      >
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </button>
     </div>

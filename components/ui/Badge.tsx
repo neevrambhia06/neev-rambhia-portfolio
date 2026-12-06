@@ -10,7 +10,7 @@ export function Badge({ className, children }: BadgeProps) {
   return (
     <span
       className={cn(
-        "bg-surface text-text-secondary border border-border-strong inline-block rounded-md px-2 py-0.5 text-xs font-mono transition-colors duration-200 hover:bg-accent hover:text-white hover:border-accent cursor-pointer",
+        "bg-surface text-text-secondary border-border-strong hover:bg-accent hover:border-accent inline-block cursor-pointer rounded-md border px-2 py-0.5 font-mono text-xs transition-colors duration-200 hover:text-white",
         className
       )}
     >
