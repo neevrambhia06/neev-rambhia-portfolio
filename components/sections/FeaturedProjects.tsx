@@ -7,7 +7,7 @@ import { TextLink } from "@/components/ui/TextLink";
 import { projects } from "@/content/projects";
 
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { EffectCoverflow, Pagination } from 'swiper/modules';
+import { EffectCoverflow, Pagination, Mousewheel } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
 import 'swiper/css/pagination';
@@ -47,6 +47,7 @@ export function FeaturedProjects() {
               .swiper-pagination-bullet-active { background: var(--accent); opacity: 1; }
               .swiper-3d .swiper-slide-shadow-left,
               .swiper-3d .swiper-slide-shadow-right { background-image: none !important; }
+              .swiper { touch-action: pan-y !important; }
             `
           }} />
 
@@ -66,8 +67,15 @@ export function FeaturedProjects() {
               modifier: 2,
               slideShadows: false,
             }}
+            mousewheel={{
+              forceToAxis: true,
+              releaseOnEdges: true,
+            }}
+            touchStartPreventDefault={false}
+            touchMoveStopPropagation={false}
+            passiveListeners={true}
             pagination={{ clickable: true, dynamicBullets: true }}
-            modules={[EffectCoverflow, Pagination]}
+            modules={[EffectCoverflow, Pagination, Mousewheel]}
             className="w-full pb-16 pt-8"
           >
             {featured.map((project, index) => (
