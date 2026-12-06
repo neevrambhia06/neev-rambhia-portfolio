@@ -1,5 +1,3 @@
-import { profile } from './profile';
-
 export type TechCategory = {
   label: string;
   items: string[];
@@ -9,9 +7,9 @@ export type TechCategory = {
  * Categorized technology system following the "NEEV = FOUNDATION" hierarchy.
  */
 export const techstack: TechCategory[] = [
-  { label: 'Intelligence (AI & ML)', items: ['Python', 'Machine Learning', 'Computer Vision', 'Data Processing', 'AI Systems'] },
-  { label: 'Systems (Frontend & Backend)', items: ['Next.js', 'React', 'Node.js', 'Express', 'Tailwind CSS', 'REST APIs', 'FastAPI'] },
-  { label: 'Infrastructure (Databases & Cloud)', items: ['PostgreSQL', 'MongoDB', 'Supabase', 'Firebase', 'NoSQL'] },
-  { label: 'Foundation (Programming & Tools)', items: ['JavaScript', 'TypeScript', 'Java', 'C++', 'Git', 'GitHub', 'Figma', 'Claude Code', 'Cursor'] },
-  { label: 'Hardware (IoT)', items: ['ESP32', 'Arduino', 'IoT Systems'] }
+  { label: 'Languages & OOP', items: ['Python', 'Java', 'JavaScript', 'TypeScript', 'C++', 'PHP'] },
+  { label: 'Frameworks & Libraries', items: ['React', 'Next.js', 'Node.js', 'Express', 'Tailwind CSS', 'Three.js', 'React Three Fiber', 'FastAPI'] },
+  { label: 'Databases', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'Firebase', 'Supabase', 'NoSQL'] },
+  { label: 'Hardware & IoT', items: ['ESP32', 'Arduino', 'GPS', 'DHT22', 'IoT Systems'] },
+  { label: 'Tools', items: ['Git', 'GitHub', 'VS Code', 'Colab', 'Figma', 'Claude Code', 'Codex', 'Cursor'] }
 ];

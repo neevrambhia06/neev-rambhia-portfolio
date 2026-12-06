@@ -92,11 +92,6 @@ export function About() {
                       {cert}
                     </li>
                   ))}
-                  {/* TODO(content): add any other hard technical certifications or specific ML courses */}
-                  <li className="text-accent text-sm font-mono mt-2 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-                    TODO(content): Verify additional certifications
-                  </li>
                 </ul>
               </div>
             </motion.div>

@@ -47,29 +47,37 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "LLMs"],
     links: {
       github: "https://github.com/neevrambhia06/CodeAtlas",
-      live: "TODO(content): Add live link if available",
     },
     featured: true,
     caseStudy: {
       problem: section("problem", "Problem", [
-        "Modern codebases often outgrow their documentation. Engineers onboarding to a new project spend weeks reverse-engineering architecture, state management, and critical logic paths. CodeAtlas was built to automate this cognitive heavy lifting."
+        "Developers onboarding onto unfamiliar codebases spend days reading thousands of lines of code to understand what a system actually does. There was no tool that could transform an existing repository into business-level insight — capabilities, user journeys, and logic gaps — with evidence to back every claim."
       ]),
       solution: section("solution", "Solution", [
-        "CodeAtlas acts as an intelligent reasoning engine for large-scale codebases. Instead of just wrapping an LLM over a file tree, it actively reconstructs the underlying architecture, maps user journeys, and identifies logical gaps in source code."
+        "CodeAtlas is an AI-powered Software Reasoning Engine designed to help developers understand unfamiliar codebases without manually reading thousands of lines of code. It parses repositories, builds a software knowledge graph, infers the application's business domain, reconstructs user journeys, detects implemented capabilities, and identifies potential logic gaps with explainable, evidence-backed reasoning.",
+        "Unlike AI coding assistants that generate code, CodeAtlas focuses on understanding existing software systems by transforming source code into actionable architectural and business insights."
       ]),
       architecture: section("architecture", "Architecture", [
-        "The system employs a phased inference model. It begins with a domain inference phase to establish the context of the repository. Rather than hallucinating capabilities, it utilizes a strict confidence/evidence model—every architectural claim it makes is backed by specific code evidence.",
-        "For state and relationship persistence, I made the decision to back the engine with Supabase, allowing for fast, relational queries over the extracted metadata."
+        "I designed the complete Software Reasoning architecture: an AST-based repository parsing pipeline feeds a software knowledge graph (Neo4j), which powers a Domain Inference Engine, Capability Intelligence modules with confidence scoring, Journey Reconstruction workflows, and Logic Gap Detection. A FastAPI backend serves the analysis to a Next.js dashboard, with PostgreSQL handling application data and JWT-based authentication."
       ]),
       development: section("development", "Development", [
-        "Next.js and TypeScript form the core application layer. Development centered around constraining the AI. Early prototypes suffered from hallucinated architecture diagrams. The solution was the confidence/evidence model, forcing the LLM to cite specific line numbers and files before establishing a capability node."
+        "The system employs a phased inference model. It begins with a domain inference phase to establish the context of the repository. Rather than hallucinating capabilities, it utilizes a strict confidence/evidence model—every architectural claim it makes is backed by specific code evidence."
+      ], [
+        "Repository upload via ZIP or Git URL with AST-based parsing.",
+        "Interactive Software Knowledge Graph visualized with React Flow.",
+        "Domain Inference Engine that identifies the application's business domain.",
+        "Capability Intelligence with confidence scoring for detected features.",
+        "User Journey Reconstruction from code-level evidence.",
+        "Logic Gap Detection surfacing missing or incomplete flows.",
+        "Evidence-backed AI explanations for every insight.",
+        "Interactive analysis dashboard with report generation."
       ]),
       challenges: section("challenges", "Challenges", [
         "Preventing the LLM from hallucinating architectures that sounded plausible but didn't exist in the actual code.",
         "Parsing massive repositories without exceeding context windows or API rate limits."
       ]),
       result: section("result", "Result", [
-        "TODO(content): Add specific outcomes, metrics, or hackathon placement context for CodeAtlas."
+        "Transforms raw source code into business insight: repositories are parsed into a knowledge graph, then reasoned over to produce domains, capabilities, journeys, and logic gaps — each backed by explainable evidence and confidence scores."
       ]),
       gallery: [
         { alt: "TODO(content): Add CodeAtlas knowledge graph visualization screenshot" },
@@ -90,26 +98,107 @@ export const projects: Project[] = [
     featured: true,
     caseStudy: {
       problem: section("problem", "Problem", [
-        "TODO(content): Add verified problem details."
+        "EV drivers needed a fast, reliable way to discover and book charging slots without manual filtering, while station owners needed a secure system to manage tiers of access and payments."
       ]),
       solution: section("solution", "Solution", [
-        "TODO(content): Add verified solution details."
+        "Voltpark is a smart parking and EV charging platform designed to simplify the booking and management experience. I worked as a Product Developer, taking ownership of the product's UI and architecting core full-stack workflows from the ground up."
       ]),
       architecture: section("architecture", "Architecture", [
-        "TODO(content): Add verified architecture details."
+        "I architected the database schema and system design using Supabase to support 100 concurrent users across 5 role-based access tiers and 7 relational tables. The architecture securely separates the owner dashboard from the admin dashboard and user booking flows."
       ]),
       development: section("development", "Development", [
-        "TODO(content): Add verified development details."
+        "The platform covers the entire lifecycle of EV charging:"
+      ], [
+        "Location-based slot discovery via geolocation search, reducing manual filter steps to a single query.",
+        "Authentication and authorization using Supabase Row-Level Security across 5 user roles, preventing cross-role data access.",
+        "Integrated Razorpay payments and barcode confirmation.",
+        "Distinct dashboards for end-users, station owners, and global admins.",
+        "Responsive, mobile-first booking flow."
       ]),
       challenges: section("challenges", "Challenges", [
-        "TODO(content): Add verified challenges details."
+        "Future iterations will include deeper map integrations and expanded payment gateway options."
       ]),
       result: section("result", "Result", [
-        "TODO(content): Add verified results details."
+        "15–20 second bookings: By replacing manual verification with Razorpay payments and barcode confirmation, we cut the booking confirmation time drastically (validated across 15 simulated transactions)."
       ]),
       gallery: [
         { alt: "TODO(content): Add Voltpark dashboard screenshot" },
         { alt: "TODO(content): Add Voltpark booking flow screenshot" },
+      ],
+    },
+  },
+  {
+    slug: "employee-payroll-system",
+    title: "Employee Payroll Management System",
+    summary:
+      "Automated payroll calculation for 1,000 employee records, replacing manual computation with a single MVC-driven workflow.",
+    tech: ["Java", "Servlets", "JSP", "JDBC", "SQLite", "HTML/CSS"],
+    links: {
+      github: "https://github.com/neevrambhia06/Employee-Payroll-System",
+    },
+    featured: true,
+    caseStudy: {
+      problem: section("problem", "Problem Statement", [
+        "Manual payroll processing for large workforces required 10–15 steps per employee. The process was heavily error-prone, time-consuming, and failed to scale for a 1,000+ employee headcount."
+      ]),
+      solution: section("solution", "Overview", [
+        "An enterprise-grade payroll management system built in Java. The system automates the calculation of base pay, deductions, and tax, providing a streamlined workflow for HR administrators."
+      ]),
+      architecture: section("architecture", "Architecture", [
+        "The system is built on a robust MVC (Model-View-Controller) architecture. Java Servlets handle the core business logic, a JSP-based dynamic UI serves the presentation layer, and JDBC connects to an SQLite database for persistent storage."
+      ]),
+      development: section("development", "Key Features", [
+        "CRUD-based employee management module.",
+        "Automated payroll calculation handling base pay, deductions, and tax brackets.",
+        "Dedicated report generation module.",
+        "JSP-based dynamic UI that simplifies the user experience."
+      ]),
+      challenges: section("challenges", "Challenges", [
+        "Scaling calculations accurately across a large dataset while keeping the UI responsive."
+      ]),
+      result: section("result", "Result", [
+        "1,000 employee records automated successfully.",
+        "Streamlined payroll processing from 10–15 manual steps down to just 3–4 system-driven steps via the new dynamic UI."
+      ]),
+      gallery: [
+        { alt: "Payroll system dashboard screenshot" },
+      ],
+    },
+  },
+  {
+    slug: "flex-gym-management",
+    title: "Flex Gym Management System",
+    summary:
+      "Membership and payment management system supporting 4 membership tiers, tracking 500 active member records via MySQL.",
+    tech: ["HTML", "CSS", "PHP", "MySQL"],
+    links: {
+      github: "https://github.com/neevrambhia06/Flex-Gym-Management-System",
+    },
+    featured: false,
+    caseStudy: {
+      problem: section("problem", "Problem Statement", [
+        "Manual membership tracking and physical class scheduling led to frequent double-booking conflicts, lost records, and unreliable revenue reporting."
+      ]),
+      solution: section("solution", "Overview", [
+        "A complete membership and payment management system designed for gym administrators to track active members, class schedules, and revenue in real time."
+      ]),
+      architecture: section("architecture", "Architecture", [
+        "A classic LAMP-stack approach: a PHP backend serving an HTML/CSS frontend, with MySQL handling all relational data including members, payments, schedules, and reports."
+      ]),
+      development: section("development", "Key Features", [
+        "Database-driven class scheduling system.",
+        "Admin dashboard surfacing real-time reports on revenue, active members, and expiring memberships.",
+        "Support for 4 distinct membership tiers with integrated payment tracking."
+      ]),
+      challenges: section("challenges", "Challenges", [
+        "Migrating historical paper-based member records into a normalized relational database."
+      ]),
+      result: section("result", "Result", [
+        "Zero double-bookings: Replaced manual class scheduling with a database-driven system, completely eliminating conflicts.",
+        "Successfully tracked 500 active member records via the MySQL database."
+      ]),
+      gallery: [
+        { alt: "Gym management dashboard screenshot" },
       ],
     },
   }
