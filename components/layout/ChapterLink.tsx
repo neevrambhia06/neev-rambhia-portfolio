@@ -2,21 +2,22 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type ChapterId, chapterHref } from "@/lib/chapters";
+import { type EnabledChapterId, chapterHref } from "@/lib/chapters";
 import { scrollToChapter } from "@/components/providers/SmoothScrollProvider";
 
 type ChapterLinkProps = Omit<
   React.ComponentPropsWithRef<typeof Link>,
   "href"
 > & {
-  chapter: ChapterId;
+  /** Enabled chapters only: a disabled one has nothing to land on. */
+  chapter: EnabledChapterId;
 };
 
 /**
  * A real link to a home-page chapter ("/#work"). On the home page a plain
  * click scrolls there with Lenis instead; elsewhere it navigates. Modified
  * clicks (new tab, new window) keep the browser's default; a plain click from
- * another page finishes in useHashChapterFocus. Run any `onClick`
+ * another page finishes in useChapterHash. Run any `onClick`
  * work that must finish before the scroll (closing the menu) synchronously.
  */
 export function ChapterLink({ chapter, onClick, ...props }: ChapterLinkProps) {
@@ -37,7 +38,7 @@ export function ChapterLink({ chapter, onClick, ...props }: ChapterLinkProps) {
           event.altKey
         )
           return;
-        if (pathname !== "/") return; // useHashChapterFocus takes it from here.
+        if (pathname !== "/") return; // useChapterHash takes it from here.
         event.preventDefault();
         scrollToChapter(chapter);
       }}

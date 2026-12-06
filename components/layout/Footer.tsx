@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { profile } from "@/content/profile";
-import { type ChapterId, getChapter } from "@/lib/chapters";
+import { type ChapterId, getChapter, isEnabledChapter } from "@/lib/chapters";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PlainLink } from "@/components/ui/PlainLink";
 import { ChapterLink } from "@/components/layout/ChapterLink";
@@ -11,7 +12,7 @@ import {
 
 const FOOTER: ChapterId = "footer";
 
-const pageLinks: ChapterId[] = ["work", "journey", "writing"];
+const chapterLinks = ["work", "journey", "writing"].filter(isEnabledChapter);
 
 const socials = [
   { label: "github", href: profile.links.github },
@@ -46,7 +47,7 @@ export function Footer() {
           <nav aria-label="Pages">
             <p className={columnLabel}>pages</p>
             <ul className="text-button mt-3 font-mono">
-              {pageLinks.map((id) => (
+              {chapterLinks.map((id) => (
                 <li key={id}>
                   <ChapterLink chapter={id} className={link}>
                     ./{id}
@@ -54,6 +55,12 @@ export function Footer() {
                   </ChapterLink>
                 </li>
               ))}
+              <li>
+                <Link href="/projects" className={link}>
+                  ./projects
+                  <span className="sr-only"> (all case studies)</span>
+                </Link>
+              </li>
               <li>
                 <PlainLink href={profile.links.resume} className={link}>
                   ./resume

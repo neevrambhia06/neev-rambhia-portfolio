@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { profile } from "@/content/profile";
-import { type ChapterId, chapters, getChapter } from "@/lib/chapters";
+import { type ChapterId, enabledChapters, getChapter } from "@/lib/chapters";
 import { duration, ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
@@ -13,7 +13,7 @@ import { Menu, MENU_ID } from "@/components/layout/Menu";
 import { Wordmark } from "@/components/layout/Wordmark";
 import {
   lockScroll,
-  useHashChapterFocus,
+  useChapterHash,
 } from "@/components/providers/SmoothScrollProvider";
 
 /**
@@ -27,7 +27,7 @@ function useActiveChapter(pathname: string) {
   useEffect(() => {
     const elements =
       pathname === "/"
-        ? chapters.flatMap((chapter) => {
+        ? enabledChapters.flatMap((chapter) => {
             const element = document.getElementById(chapter.id);
             return element ? [element] : [];
           })
@@ -56,7 +56,7 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const activeChapter = useActiveChapter(pathname);
-  useHashChapterFocus(pathname);
+  useChapterHash(pathname);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const releaseScroll = useRef<(() => void) | null>(null);
 

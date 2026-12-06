@@ -8,7 +8,7 @@ import {
   type Transition,
 } from "framer-motion";
 import { profile } from "@/content/profile";
-import { type ChapterId, chapters, padChapter } from "@/lib/chapters";
+import { type ChapterId, enabledChapters, padChapter } from "@/lib/chapters";
 import { ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
@@ -119,7 +119,7 @@ export function Menu({ activeChapter, onClose }: MenuProps) {
         className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-5 py-[min(4svh,2.5rem)] md:px-8"
       >
         <ol className="group/list my-auto flex flex-col">
-          {chapters.map((chapter, index) => {
+          {enabledChapters.map((chapter, index) => {
             const current = chapter.id === activeChapter;
             return (
               <li

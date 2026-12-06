@@ -4,7 +4,12 @@ import { useEffect } from "react";
 import type Lenis from "lenis";
 import { ReactLenis, useLenis } from "lenis/react";
 import { useReducedMotion } from "framer-motion";
-import { type ChapterId, chapters, firstChapter } from "@/lib/chapters";
+import {
+  type ChapterId,
+  chapterForAlias,
+  firstChapter,
+  isChapterId,
+} from "@/lib/chapters";
 import { prefersReducedMotion } from "@/lib/motion";
 
 export function SmoothScrollProvider({
@@ -49,9 +54,12 @@ const releaseHero = () => window.dispatchEvent(new Event("hero:unlock"));
  * Scroll the home page to a chapter, clearing the fixed nav, then move focus
  * there so keyboard and screen-reader users carry on from the chapter.
  * Chapter 00 is the top of the page. Does nothing for a chapter that isn't on
- * the page.
+ * the page. `instant` jumps, as a native anchor link does.
  */
-export function scrollToChapter(id: ChapterId) {
+export function scrollToChapter(
+  id: ChapterId,
+  { instant = false }: { instant?: boolean } = {}
+) {
   releaseHero();
 
   const element = document.getElementById(id);
@@ -68,9 +76,13 @@ export function scrollToChapter(id: ChapterId) {
     element && !isTop
       ? element.getBoundingClientRect().top + window.scrollY - navHeight
       : 0;
-  const immediate = prefersReducedMotion();
+  const immediate = instant || prefersReducedMotion();
 
   if (rootLenis) {
+    // Lenis caches the page size (re-measured on a 250ms debounce) and clamps
+    // scrollTo to it; right after a route change it is still the previous
+    // page's, which would cut the scroll short. Measure only: no reset.
+    rootLenis.dimensions.resize();
     rootLenis.scrollTo(top, {
       immediate,
       duration: 1.2,
@@ -117,19 +129,45 @@ export function lockScroll() {
   };
 }
 
+/** The URL hash without "#", decoded; "" when it's malformed ("#%E0"). */
+function readHash() {
+  try {
+    return decodeURIComponent(window.location.hash.slice(1));
+  } catch {
+    return "";
+  }
+}
+
 /**
- * Arriving on the home page at "/#chapter" (a link from another page, Back),
- * the router scrolls to the hash itself: html's scroll-padding-top clears the
- * nav. This moves focus there too, as a chapter link on the home page does.
- * Mount once, in a component that outlives routes.
+ * Arriving at a hash on the home page: by route change (a link from another
+ * page, Back), on load, or by a hash change on the page.
+ * - "/#chapter": the browser or router has already scrolled there (html's
+ *   scroll-padding-top clears the nav); this moves focus there too, as a
+ *   chapter link on the home page does.
+ * - An old anchor ("/#projects"): rewritten to its chapter ("/#work") and
+ *   jumped to, as a native anchor would.
+ * Mount once, in a component that outlives routes (the nav).
  */
-export function useHashChapterFocus(pathname: string) {
+export function useChapterHash(pathname: string) {
   useEffect(() => {
     if (pathname !== "/") return;
-    const id = decodeURIComponent(window.location.hash.slice(1));
-    const chapter = chapters.find((c) => c.id === id);
-    if (!chapter) return;
-    const frame = requestAnimationFrame(() => focusChapter(chapter.id));
-    return () => cancelAnimationFrame(frame);
+    const arrive = () => {
+      const hash = readHash();
+      const moved = chapterForAlias(hash);
+      if (moved) {
+        window.history.replaceState(window.history.state, "", `#${moved}`);
+        scrollToChapter(moved, { instant: true });
+      } else if (isChapterId(hash)) {
+        focusChapter(hash);
+      }
+    };
+    // A frame late: the page's mount effects run after the nav's, among them
+    // the hero's lock, which would undo a scroll made before it listens.
+    const frame = requestAnimationFrame(arrive);
+    window.addEventListener("hashchange", arrive);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", arrive);
+    };
   }, [pathname]);
 }

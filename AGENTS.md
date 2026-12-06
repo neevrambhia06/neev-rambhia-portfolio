@@ -7,6 +7,8 @@ Rules for any coding agent in this repo: a Next.js 15 (App Router) + Tailwind v4
 - Colours, 85/10/5: Jet Black #0B0B0B (surfaces #141414, #1C1C1C) for backgrounds; Soft White #F2F0EB for text, primary buttons and 10%-opacity hairlines (muted text = Soft White at 64%); Flame Orange #FF5A1F as the only accent (one word per headline, active states, CTA hover, glows; glow stop #8A2A08). No other hues. Use the tokens from `app/globals.css`, never raw hex in components.
 - Type: Outfit (display/headings), Inter (body), JetBrains Mono (chapter counters, labels). Headings lowercase where the design says so.
 - Structure: the home page is numbered chapters 00–09; every section has an id, an eyebrow `0N / 09 <name>` in mono, and a lowercase h2.
+  - Chapters live in `lib/chapters.ts`. A chapter with `enabled: false` (writing, until R8 has posts) is hidden from the nav counter, menu and footer, but keeps its number.
+  - Temporary: the GitHub section (`components/sections/GitHubOpenSource.tsx`) carries the id `numbers`. R4's Numbers chapter takes that id over, and the GitHub section is removed in R10.
 - Glass: one recipe only (the `glass` utility in `globals.css`).
 - Motion: Framer Motion + Lenis only. Do not add GSAP, anime.js or other animation libraries. Every animation has a still fallback under prefers-reduced-motion (use `useReducedMotion`), and nothing hides content from screen readers or keyboard users. No scroll-jacking beyond the one pinned carousel.
 - UI components copied from reactbits.dev, 21st.dev, skiper-ui.com, reui.io or ui.watermelon.sh go in `components/ui` as single files, restyled to these tokens, with their dependencies checked first. Never install a whole kit.

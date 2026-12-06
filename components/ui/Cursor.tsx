@@ -18,10 +18,12 @@ const INTERACTIVE =
 const follow = { stiffness: 600, damping: 40, mass: 0.4 };
 
 /**
- * A small Soft White dot that trails a mouse pointer: a 3rem ring over links
- * and buttons, a filled "view" disc over project cards. Decoration only: the
- * system cursor stays, and so does every focus style. Not rendered for
- * touch or pen (no fine pointer) or under reduced motion.
+ * A small Soft White dot that trails a mouse pointer: a 3rem Flame Orange
+ * ring over links and buttons, a filled "view" disc over project cards. A
+ * 1px Jet Black edge keeps each visible on Soft White and Flame Orange
+ * surfaces. Decoration only: the system cursor stays, and so does every
+ * focus style. Not rendered for touch or pen (no fine pointer) or under
+ * reduced motion.
  */
 export function Cursor() {
   const reduceMotion = useReducedMotion();
@@ -92,18 +94,16 @@ function CursorDot() {
       style={{ x, y }}
       className={cn(
         "pointer-events-none fixed top-0 left-0 z-[60] transition-opacity duration-200",
-        // Difference keeps the dot and ring visible on Soft White and Jet Black
-        // alike; the "view" disc is solid so its label reads.
-        mode !== "view" && "mix-blend-difference",
         visible ? "opacity-100" : "opacity-0"
       )}
     >
       <div
         className={cn(
           "ease-expo flex -translate-1/2 items-center justify-center rounded-full border transition-[width,height,background-color,border-color] duration-300",
-          mode === "dot" && "bg-text size-2 border-transparent",
-          mode === "ring" && "border-text size-12 bg-transparent",
-          mode === "view" && "bg-text size-20 border-transparent"
+          mode === "dot" && "bg-text border-bg size-2",
+          mode === "ring" &&
+            "border-accent size-12 bg-transparent shadow-[0_0_0_1px_var(--bg)]",
+          mode === "view" && "bg-text border-bg size-20"
         )}
       >
         <span
