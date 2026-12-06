@@ -8,6 +8,7 @@ import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvide
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
+import { Cursor } from "@/components/ui/Cursor";
 
 export const metadata = defaultMetadata;
 
@@ -35,15 +36,17 @@ export default function RootLayout({
       <body className="font-body max-w-full overflow-x-clip antialiased">
         <a
           href="#main-content"
-          className="focus:bg-text focus:text-bg sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:px-4 focus:py-3"
+          // not-sr-only resets padding, so the padding is set again under focus:.
+          className="bg-text text-bg text-button sr-only z-[70] items-center rounded-full font-medium focus:not-sr-only focus:fixed focus:top-3.5 focus:left-5 focus:inline-flex focus:min-h-11 focus:px-[1.25em] focus:py-[0.75em] md:focus:left-8"
         >
           Skip to content
         </a>
         <MotionProvider>
-          <Nav />
           <SmoothScrollProvider>
+            <Nav />
             {children}
             <Footer />
+            <Cursor />
           </SmoothScrollProvider>
         </MotionProvider>
       </body>

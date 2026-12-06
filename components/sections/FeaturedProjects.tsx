@@ -10,7 +10,7 @@ export function FeaturedProjects() {
 
   return (
     <section
-      id="projects"
+      id="work"
       aria-labelledby="projects-heading"
       className="bg-bg relative overflow-hidden py-24 md:py-32"
     >
@@ -47,7 +47,10 @@ export function FeaturedProjects() {
                 key={project.slug}
                 className="project-slide w-[74cqw] shrink-0 snap-center sm:w-[66cqw] lg:w-[50cqw]"
               >
-                <article className="group border-hairline bg-surface relative flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-500">
+                <article
+                  data-cursor="view"
+                  className="group border-hairline bg-surface relative flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-500"
+                >
                   {/* Media / Placeholder Area */}
                   <div className="bg-surface-2 border-hairline relative flex min-h-[16.25rem] items-center justify-center overflow-hidden border-b lg:min-h-[20rem]">
                     <div className="flex flex-col items-center gap-4 px-8 text-center transition-transform duration-700 group-hover:scale-105">

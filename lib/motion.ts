@@ -34,3 +34,10 @@ export const reveal: Variants = {
     transition: { duration: duration.slow, ease, delay },
   }),
 };
+
+/**
+ * The reduced-motion preference, read at call time. For event handlers;
+ * components use Framer Motion's useReducedMotion.
+ */
+export const prefersReducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;

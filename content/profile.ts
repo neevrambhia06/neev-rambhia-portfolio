@@ -19,6 +19,18 @@ export type Profile = {
     email: string;
     github: string;
     linkedin: string;
+    /** Site-relative path to the résumé PDF in public/. */
+    resume: string;
+  };
+  /** Where Neev is, for the footer's local time. */
+  location: {
+    city: string;
+    /** ISO 3166 country code. */
+    country: string;
+    /** IANA time zone. */
+    timeZone: string;
+    /** Short zone name shown after the time. */
+    zoneLabel: string;
   };
   education: Education[];
   certifications: string[];
@@ -49,6 +61,13 @@ export const profile: Profile = {
     email: "neevrambhia06@gmail.com",
     github: "https://github.com/neevrambhia06",
     linkedin: "https://www.linkedin.com/in/neevrambhia",
+    resume: "/resume.pdf",
+  },
+  location: {
+    city: "Thane",
+    country: "IN",
+    timeZone: "Asia/Kolkata",
+    zoneLabel: "IST",
   },
   education: [
     {

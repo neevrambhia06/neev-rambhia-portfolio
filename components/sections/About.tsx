@@ -15,7 +15,7 @@ export function About() {
 
   return (
     <section
-      id="about"
+      id="dossier"
       ref={ref}
       className="bg-surface relative w-full overflow-hidden py-32 md:py-48"
     >

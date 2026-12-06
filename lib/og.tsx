@@ -3,7 +3,7 @@ import { palette } from "@/lib/palette";
 /**
  * The N mark for next/og images: the favicon, the Apple touch icon and the
  * social cards. ImageResponse can't read CSS classes or variables, so it
- * fills from lib/palette.ts. components/ui/Logo.tsx draws the same N.
+ * fills from lib/palette.ts.
  */
 export function LogoMark({ size }: { size: number }) {
   return (

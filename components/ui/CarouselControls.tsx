@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { prefersReducedMotion } from "@/lib/motion";
 
 type CarouselControlsProps = {
   targetId: string;
@@ -36,12 +37,9 @@ export function CarouselControls({ targetId, label }: CarouselControlsProps) {
     const track = document.getElementById(targetId);
     const card = track?.firstElementChild as HTMLElement | null;
     if (!track || !card) return;
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
     track.scrollBy({
       left: direction * (card.offsetWidth + 24),
-      behavior: reduce ? "auto" : "smooth",
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
     });
   };
 

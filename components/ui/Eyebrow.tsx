@@ -1,53 +1,64 @@
 import { cn } from "@/lib/utils";
+import {
+  type ChapterId,
+  getChapter,
+  lastChapterNumber,
+  padChapter,
+} from "@/lib/chapters";
 
-type EyebrowProps = {
-  /** Chapter number, 0–9. */
-  index: number;
-  /** Chapter name in lowercase, e.g. "selected work". */
-  label: string;
-  /** Last chapter number, shown after the slash. The home page runs 00–09. */
-  total?: number;
+type EyebrowProps = (
+  | {
+      /** A home-page chapter from lib/chapters: number and name come from there. */
+      chapter: ChapterId;
+      index?: never;
+      label?: never;
+    }
+  | {
+      /** For pages outside the home chapters (the design page): 0–9. */
+      index: number;
+      /** Lowercase name, e.g. "design system". */
+      label: string;
+      chapter?: never;
+    }
+) & {
   /** Marks the chapter in view with a Flame Orange dot. */
   active?: boolean;
   className?: string;
 };
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 /**
  * Chapter eyebrow above a chapter's h2: "03 / 09 selected work" in mono.
- * The dot keeps its space when inactive, so eyebrows line up either way.
+ * The dot hangs in the margin, so the text lines up with the content below
+ * whether or not the dot shows.
  * Screen readers hear "Chapter 3 of 9: selected work".
  */
-export function Eyebrow({
-  index,
-  label,
-  total = 9,
-  active = false,
-  className,
-}: EyebrowProps) {
+export function Eyebrow({ active = false, className, ...props }: EyebrowProps) {
+  const { number, title } = props.chapter
+    ? getChapter(props.chapter)
+    : { number: props.index, title: props.label };
+
   return (
     <div
       className={cn(
-        "text-label tracking-eyebrow text-text-muted flex items-center gap-2.5 font-mono",
+        "text-label tracking-eyebrow text-text-muted relative flex items-center font-mono",
         className
       )}
     >
       <span
         aria-hidden="true"
         className={cn(
-          "ease-expo size-1.5 shrink-0 rounded-full transition-colors duration-200",
+          "ease-expo absolute right-full mr-2.5 size-1.5 rounded-full transition-colors duration-200",
           active && "bg-accent"
         )}
       />
-      <span>
+      <span className="whitespace-nowrap">
         <span aria-hidden="true">
-          {pad(index)} / {pad(total)}
+          {padChapter(number)} / {padChapter(lastChapterNumber)}
         </span>
         <span className="sr-only">
-          Chapter {index} of {total}:
+          Chapter {number} of {lastChapterNumber}:
         </span>{" "}
-        {label}
+        {title}
       </span>
     </div>
   );

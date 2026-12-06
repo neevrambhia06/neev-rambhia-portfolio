@@ -1,188 +1,189 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Menu, X, ArrowUpRight, ArrowRight } from "lucide-react";
-import { navCta, primaryNav } from "@/lib/navigation";
-import { LogoWordmark } from "@/components/ui/Logo";
-import { useLenis } from "lenis/react";
-import { usePathname, useRouter } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { profile } from "@/content/profile";
+import { type ChapterId, chapters, getChapter } from "@/lib/chapters";
+import { duration, ease } from "@/lib/motion";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/Button";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Menu, MENU_ID } from "@/components/layout/Menu";
+import { Wordmark } from "@/components/layout/Wordmark";
+import {
+  lockScroll,
+  useHashChapterFocus,
+} from "@/components/providers/SmoothScrollProvider";
 
-export function Nav() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [hasScrolled, setHasScrolled] = useState(false);
-  const lenis = useLenis();
-  const pathname = usePathname();
-  const router = useRouter();
-  const prefersReducedMotion = useReducedMotion();
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  const firstItemRef = useRef<HTMLButtonElement>(null);
-
-  // While open: focus the first item, and let Escape close the menu and return focus to the toggle.
-  useEffect(() => {
-    if (!isOpen) return;
-    firstItemRef.current?.focus();
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setIsOpen(false);
-        toggleRef.current?.focus();
-      }
-    };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
-
-  // Last value passed to setHasScrolled, so scroll events only re-render when it flips.
-  const hasScrolledRef = useRef(false);
+/**
+ * The home-page chapter whose element crosses the middle of the viewport.
+ * Keeps the last one while a section between chapters passes; null on other
+ * pages.
+ */
+function useActiveChapter(pathname: string) {
+  const [active, setActive] = useState<ChapterId | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const next = window.scrollY > 20;
-      if (next === hasScrolledRef.current) return;
-      hasScrolledRef.current = next;
-      setHasScrolled(next);
-    };
-    handleScroll(); // A page loaded mid-scroll starts in the right state.
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollTo = (id: string) => {
-    setIsOpen(false);
-
-    // If not on home page, navigate to home page with hash
-    if (pathname !== "/") {
-      router.push(`/#${id}`);
+    const elements =
+      pathname === "/"
+        ? chapters.flatMap((chapter) => {
+            const element = document.getElementById(chapter.id);
+            return element ? [element] : [];
+          })
+        : [];
+    if (elements.length === 0) {
+      setActive(null);
       return;
     }
+    // A zero-height band across the middle of the viewport.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting) setActive(entry.target.id as ChapterId);
+      },
+      { rootMargin: "-50% 0px -50% 0px" }
+    );
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [pathname]);
 
-    // Release the hero's scroll lock first. force: Lenis may still be stopped by the lock.
-    window.dispatchEvent(new Event("hero:unlock"));
+  return active;
+}
 
-    // If on home page, use smooth scroll
-    const targetId = `#${id}`;
-    if (lenis) {
-      if (prefersReducedMotion) {
-        lenis.scrollTo(targetId, {
-          offset: -100,
-          immediate: true,
-          force: true,
-        });
-      } else {
-        lenis.scrollTo(targetId, { offset: -100, duration: 1.2, force: true });
-      }
-    } else {
-      document.querySelector(targetId)?.scrollIntoView({
-        behavior: prefersReducedMotion ? "auto" : "smooth",
-      });
-    }
+export function Nav() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const activeChapter = useActiveChapter(pathname);
+  useHashChapterFocus(pathname);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const releaseScroll = useRef<(() => void) | null>(null);
 
-    // Continue keyboard and screen-reader users from the section, not the top of the page.
-    const target = document.getElementById(id);
-    if (target) {
-      if (!target.hasAttribute("tabindex"))
-        target.setAttribute("tabindex", "-1");
-      target.focus({ preventScroll: true });
-    }
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll(); // A page loaded mid-scroll starts in the right state.
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Never leave the page locked if the nav unmounts with the menu open.
+  useEffect(() => () => releaseScroll.current?.(), []);
+
+  const openMenu = () => {
+    releaseScroll.current ??= lockScroll();
+    setMenuOpen(true);
   };
 
+  // Release scrolling synchronously: a menu link scrolls straight after this,
+  // and Lenis's start() would cancel a scroll begun before it.
+  const closeMenu = useCallback((returnFocus: boolean) => {
+    releaseScroll.current?.();
+    releaseScroll.current = null;
+    setMenuOpen(false);
+    if (returnFocus) menuButtonRef.current?.focus();
+  }, []);
+
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex justify-center px-4 pt-6">
-      <div className="pointer-events-auto absolute top-8 left-6 md:hidden">
-        <LogoWordmark className="text-text h-6 w-auto" />
+    <header className="fixed inset-x-0 top-0 z-40 h-(--nav-height)">
+      {/* Backing: a Jet Black fade always, so the bar reads over bright
+          content such as the hero glow; glass once the page has scrolled. */}
+      <div
+        aria-hidden="true"
+        className="from-bg/85 via-bg/45 pointer-events-none absolute inset-x-0 top-0 h-[160%] bg-linear-to-b to-transparent"
+      />
+      {/* The recipe's top and side borders sit just outside the viewport;
+          only its bottom hairline shows. */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "glass ease-expo pointer-events-none absolute -inset-x-px -top-px bottom-0 transition-opacity duration-300",
+          scrolled ? "opacity-100" : "opacity-0"
+        )}
+      />
+
+      <div className="relative grid h-full grid-cols-[1fr_auto] items-center gap-4 px-5 md:grid-cols-[1fr_auto_1fr] md:px-8">
+        <div>
+          <Wordmark />
+        </div>
+
+        <ChapterCounter chapter={activeChapter} />
+
+        <div className="flex items-center justify-end gap-2">
+          {/* Hidden on the wrapper: a magnetic Button sits inside its own
+              wrapper, which would otherwise keep a gap. */}
+          <div className="hidden min-[22.5rem]:block">
+            <Button
+              href={profile.links.resume}
+              variant="ghost"
+              magnetic
+              className="px-[1.25em] py-[0.625em]"
+            >
+              Resume
+            </Button>
+          </div>
+          <Button
+            ref={menuButtonRef}
+            variant="primary"
+            magnetic
+            onClick={openMenu}
+            aria-haspopup="dialog"
+            aria-expanded={menuOpen}
+            aria-controls={menuOpen ? MENU_ID : undefined}
+            className="px-[1.25em] py-[0.625em]"
+          >
+            Menu
+          </Button>
+        </div>
       </div>
 
-      <motion.nav
-        aria-label="Main"
-        data-open={isOpen ? "" : undefined}
-        layout
-        initial={false}
-        animate={{
-          borderRadius: isOpen ? 24 : 9999,
-        }}
-        style={{
-          width: isOpen ? 320 : hasScrolled ? 140 : 180,
-        }}
-        transition={{
-          type: "spring",
-          stiffness: 500,
-          damping: 35,
-          mass: 1,
-        }}
-        // Closed: the glass pill. Open: a solid surface (no blur to compute under it),
-        // so the menu reads over any content.
-        className="glass data-open:bg-surface ease-expo pointer-events-auto flex flex-col overflow-hidden transition-[background-color,backdrop-filter] duration-200 data-open:backdrop-filter-none"
-      >
-        <motion.button
-          ref={toggleRef}
-          layout="position"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-expanded={isOpen}
-          aria-controls="site-menu"
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          // Inset focus ring: the pill's overflow-hidden would clip an outside one.
-          className="text-text hover:text-accent text-button flex h-12 w-full shrink-0 items-center justify-between rounded-full px-6 font-medium transition-colors focus-visible:-outline-offset-2"
-        >
-          <motion.span layout="position">
-            {isOpen ? "Close" : "Menu"}
-          </motion.span>
-          <motion.div
-            layout="position"
-            animate={{ rotate: isOpen ? 90 : 0 }}
-            transition={{ type: "spring", stiffness: 500, damping: 30 }}
-            className="text-text-muted"
-          >
-            {isOpen ? <X size={18} /> : <Menu size={18} />}
-          </motion.div>
-        </motion.button>
-
-        <AnimatePresence mode="popLayout">
-          {isOpen && (
-            <motion.div
-              id="site-menu"
-              initial={{ opacity: 0, filter: "blur(4px)", y: -10, scale: 0.98 }}
-              animate={{ opacity: 1, filter: "blur(0px)", y: 0, scale: 1 }}
-              exit={{ opacity: 0, filter: "blur(4px)", y: -10, scale: 0.98 }}
-              transition={{ type: "spring", stiffness: 500, damping: 35 }}
-              className="flex w-full origin-top flex-col gap-2 px-6 pb-6"
-            >
-              <div className="bg-hairline my-2 h-px w-full" />
-
-              <div className="flex flex-col gap-1">
-                {primaryNav.map((item, idx) => (
-                  <button
-                    key={item.id}
-                    ref={idx === 0 ? firstItemRef : undefined}
-                    onClick={() => scrollTo(item.id)}
-                    className="group flex items-center justify-between py-2 text-left"
-                  >
-                    <span className="font-heading text-text group-hover:text-accent text-xl font-medium transition-colors">
-                      {item.label}
-                    </span>
-                    <ArrowRight
-                      size={16}
-                      className="group-hover:text-accent -translate-x-4 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
-                    />
-                  </button>
-                ))}
-
-                <button
-                  onClick={() => scrollTo(navCta.id)}
-                  className="group border-hairline mt-4 flex items-center justify-between border-t pt-4 text-left"
-                >
-                  <span className="text-text group-hover:text-accent text-lg font-medium transition-colors">
-                    {navCta.label}
-                  </span>
-                  <ArrowUpRight
-                    size={16}
-                    className="text-text-muted group-hover:text-accent transition-colors"
-                  />
-                </button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.nav>
+      <AnimatePresence>
+        {menuOpen && <Menu activeChapter={activeChapter} onClose={closeMenu} />}
+      </AnimatePresence>
     </header>
+  );
+}
+
+/**
+ * "03 / 09 selected work", centred in the bar from md up. Decorative: the
+ * chapter's own eyebrow and heading say the same to assistive tech. The new
+ * chapter slides in from the direction of travel.
+ */
+function ChapterCounter({ chapter }: { chapter: ChapterId | null }) {
+  const [previous, setPrevious] = useState(chapter);
+  const [direction, setDirection] = useState(1);
+  if (chapter !== previous) {
+    if (chapter && previous)
+      setDirection(
+        getChapter(chapter).number > getChapter(previous).number ? 1 : -1
+      );
+    setPrevious(chapter);
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className="relative hidden h-6 min-w-[16rem] items-center justify-center overflow-hidden md:flex"
+    >
+      <AnimatePresence initial={false} mode="popLayout" custom={direction}>
+        {chapter && (
+          <motion.div
+            key={chapter}
+            custom={direction}
+            variants={{
+              enter: (d: number) => ({ y: `${d * 100}%`, opacity: 0 }),
+              center: { y: "0%", opacity: 1 },
+              exit: (d: number) => ({ y: `${d * -100}%`, opacity: 0 }),
+            }}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ duration: duration.base, ease }}
+          >
+            <Eyebrow chapter={chapter} active />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

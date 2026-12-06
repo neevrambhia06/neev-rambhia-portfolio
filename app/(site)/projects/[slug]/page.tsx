@@ -91,7 +91,7 @@ export default async function ProjectPage({ params }: Props) {
         <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-12 md:flex-row md:items-end">
           <div className="max-w-3xl">
             <Link
-              href="/#projects"
+              href="/#work"
               className="text-text-muted hover:text-accent mb-12 inline-flex font-mono text-sm tracking-widest uppercase transition-colors"
             >
               ← Back to Selected Work

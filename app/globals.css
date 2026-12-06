@@ -54,6 +54,9 @@
   --accent: #ff5a1f; /* Flame Orange (6.3:1); Jet Black text on it, never Soft White */
   --accent-deep: #8a2a08; /* glow stop only, never text */
 
+  /* The fixed nav bar (components/layout/Nav). */
+  --nav-height: 4.5rem;
+
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
@@ -111,7 +114,11 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 8rem;
+    /* Anchor jumps clear the fixed nav. */
+    scroll-padding-top: var(--nav-height);
+    /* Locking scroll (the menu, the hero) hides the scrollbar; keep its
+       space so the page doesn't jump sideways. */
+    scrollbar-gutter: stable;
     @apply font-sans;
   }
 
@@ -151,16 +158,6 @@
   p {
     font-size: var(--text-body);
     line-height: var(--leading-body);
-  }
-
-  * + p {
-    margin-top: 1.5rem;
-  }
-  * + h2 {
-    margin-top: 4rem;
-  }
-  * + h3 {
-    margin-top: 2rem;
   }
 
   /* Jet Black on Flame Orange: 6.3:1. */

@@ -1,160 +1,100 @@
-import Link from "next/link";
-import { Mail, ArrowUpRight } from "lucide-react";
 import { profile } from "@/content/profile";
-import { sections } from "@/lib/navigation";
-import { projects } from "@/content/projects";
-import { LogoWordmark } from "@/components/ui/Logo";
-import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
+import { type ChapterId, getChapter } from "@/lib/chapters";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { PlainLink } from "@/components/ui/PlainLink";
+import { ChapterLink } from "@/components/layout/ChapterLink";
+import {
+  BackToTop,
+  FooterWordmark,
+  LocalTime,
+} from "@/components/layout/FooterParts";
 
+const FOOTER: ChapterId = "footer";
+
+const pageLinks: ChapterId[] = ["work", "journey", "writing"];
+
+const socials = [
+  { label: "github", href: profile.links.github },
+  { label: "linkedin", href: profile.links.linkedin },
+  { label: "email", href: `mailto:${profile.links.email}` },
+];
+
+const columnLabel = "text-label tracking-eyebrow text-text-muted font-mono";
+const link =
+  "text-text hover:text-accent ease-expo inline-flex min-h-11 items-center transition-colors duration-200";
+
+/**
+ * Chapter 09: page links, socials and local time, then the name, large.
+ * Server-rendered; the clock, the wordmark and "back to top" are client parts.
+ */
 export function Footer() {
+  const headingId = `${FOOTER}-heading`;
+
   return (
-    <footer className="bg-surface border-hairline relative z-20 mt-[-2rem] w-full overflow-hidden rounded-t-[2.5rem] border-t">
-      {/* Large Call to Action Section */}
-      <div className="border-hairline mx-auto flex w-full max-w-7xl flex-col items-center border-b px-6 pt-24 pb-16 text-center sm:px-8 md:pt-32 md:pb-24">
-        <h2 className="font-heading text-text mb-6 max-w-4xl text-4xl font-bold tracking-tight md:text-6xl lg:text-7xl">
-          Have an idea? <br />
-          <span className="text-text-muted">Let&apos;s build it together.</span>
+    <footer
+      id={FOOTER}
+      aria-labelledby={headingId}
+      className="bg-bg border-hairline relative w-full overflow-hidden border-t"
+    >
+      <div className="mx-auto w-full max-w-7xl px-5 pt-16 md:px-8 md:pt-24">
+        <Eyebrow chapter={FOOTER} />
+        <h2 id={headingId} className="sr-only">
+          {getChapter(FOOTER).title}
         </h2>
-        <a
-          href={`mailto:${profile.links.email}`}
-          className="group bg-accent hover:bg-accent/90 shadow-accent/20 text-bg mt-8 inline-flex items-center gap-3 rounded-full px-8 py-4 text-lg font-medium shadow-lg transition-all hover:scale-105 active:scale-95"
-        >
-          <Mail className="h-5 w-5" />
-          Get in touch
-          <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-        </a>
-      </div>
 
-      {/* Directory Section */}
-      <div className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-8 md:py-20">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12 lg:gap-8">
-          {/* Brand Info */}
-          <div className="flex flex-col items-start md:col-span-4">
-            <LogoWordmark className="text-text mb-6 h-8 w-auto" />
-            <p className="text-text-muted max-w-xs font-mono text-sm leading-relaxed">
-              Engineering solutions that scale. <br />
-              Based in India. Available globally.
-            </p>
+        <div className="mt-10 grid grid-cols-2 gap-x-8 gap-y-10 md:mt-14 md:grid-cols-3">
+          <nav aria-label="Pages">
+            <p className={columnLabel}>pages</p>
+            <ul className="text-button mt-3 font-mono">
+              {pageLinks.map((id) => (
+                <li key={id}>
+                  <ChapterLink chapter={id} className={link}>
+                    ./{id}
+                    <span className="sr-only"> ({getChapter(id).title})</span>
+                  </ChapterLink>
+                </li>
+              ))}
+              <li>
+                <PlainLink href={profile.links.resume} className={link}>
+                  ./resume
+                </PlainLink>
+              </li>
+            </ul>
+          </nav>
+
+          <div>
+            <p className={columnLabel}>elsewhere</p>
+            <ul className="text-button mt-3 font-mono">
+              {socials.map((social) => (
+                <li key={social.label}>
+                  <PlainLink href={social.href} className={link}>
+                    {social.label}
+                  </PlainLink>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Navigation Columns */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8">
-            {/* Navigation */}
-            <div className="flex flex-col">
-              <h3 className="font-heading text-text mb-6 text-sm font-semibold">
-                Navigation
-              </h3>
-              <ul className="flex flex-col gap-4">
-                {sections.map((section) => (
-                  <li key={section.id}>
-                    <Link
-                      href={`/#${section.id}`}
-                      className="text-text-muted hover:text-accent text-sm font-medium transition-colors"
-                    >
-                      {section.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Case Studies */}
-            <div className="flex flex-col">
-              <h3 className="font-heading text-text mb-6 text-sm font-semibold">
-                Case Studies
-              </h3>
-              <ul className="flex flex-col gap-4">
-                {projects.slice(0, 3).map((project) => (
-                  <li key={project.slug}>
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      className="text-text-muted hover:text-accent group flex w-max items-center gap-1 text-sm font-medium transition-colors"
-                    >
-                      <span>{project.title}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 translate-x-1 -translate-y-1 opacity-0 transition-opacity group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100" />
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <Link
-                    href="/projects"
-                    className="text-text-muted hover:text-accent group flex w-max items-center gap-1 text-sm font-medium transition-colors"
-                  >
-                    <span>All case studies</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 translate-x-1 -translate-y-1 opacity-0 transition-opacity group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100" />
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Connect */}
-            <div className="flex flex-col">
-              <h3 className="font-heading text-text mb-6 text-sm font-semibold">
-                Connect
-              </h3>
-              <ul className="flex flex-col gap-4">
-                <li>
-                  <a
-                    href={`mailto:${profile.links.email}`}
-                    className="text-text-muted hover:text-accent text-sm font-medium transition-colors"
-                  >
-                    Email
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={profile.links.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-text-muted hover:text-accent text-sm font-medium transition-colors"
-                  >
-                    LinkedIn
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={profile.links.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-text-muted hover:text-accent text-sm font-medium transition-colors"
-                  >
-                    GitHub
-                  </a>
-                </li>
-              </ul>
+          <div className="col-span-2 md:col-span-1">
+            <p className={columnLabel}>local time</p>
+            <div className="text-text text-button mt-3 flex min-h-11 items-center font-mono">
+              <LocalTime />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="border-hairline mx-auto w-full max-w-7xl border-t px-6 py-8 sm:px-8">
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <p className="text-text-muted font-mono text-xs">
-            &copy; {new Date().getFullYear()} {profile.name}. All rights
-            reserved.
-          </p>
-          <div className="flex items-center gap-4">
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-text-muted hover:text-accent transition-colors"
-              aria-label="GitHub"
-            >
-              <GithubIcon className="h-5 w-5" />
-            </a>
-            <a
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-text-muted hover:text-accent transition-colors"
-              aria-label="LinkedIn"
-            >
-              <LinkedinIcon className="h-5 w-5" />
-            </a>
-          </div>
-        </div>
+      <div className="mx-auto mt-16 w-full max-w-7xl px-5 pb-4 md:mt-24 md:px-8 md:pb-6">
+        <FooterWordmark />
+      </div>
+
+      <div className="border-hairline mx-auto flex w-full max-w-7xl items-center justify-between gap-4 border-t px-5 py-4 md:px-8">
+        <p className={columnLabel}>
+          © {new Date().getFullYear()} {profile.name.toLowerCase()}
+        </p>
+        <BackToTop
+          className={`${columnLabel} hover:text-text ease-expo min-h-11 transition-colors duration-200`}
+        />
       </div>
     </footer>
   );

@@ -1,24 +1,25 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 type Variant = "primary" | "ghost" | "accent";
 
 type CommonProps = {
   /** primary: Soft White fill. ghost: hairline outline. accent: Flame Orange fill. */
   variant?: Variant;
-  /** Pull toward the pointer. Accepted now so call sites can opt in; wired in R2. */
+  /** Pull up to 0.5rem toward a mouse pointer over it (components/ui/Magnetic). */
   magnetic?: boolean;
   className?: string;
   children: React.ReactNode;
 };
 
 type LinkButtonProps = CommonProps &
-  Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, keyof CommonProps> & {
+  Omit<React.ComponentPropsWithRef<"a">, keyof CommonProps> & {
     href: string;
   };
 
 type NativeButtonProps = CommonProps &
-  Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, keyof CommonProps> & {
+  Omit<React.ComponentPropsWithRef<"button">, keyof CommonProps> & {
     href?: undefined;
   };
 
@@ -36,9 +37,14 @@ const variants: Record<Variant, string> = {
   accent: "border-transparent bg-accent text-bg hover:bg-text",
 };
 
-/** Site-relative paths go through next/link; anything else is a plain anchor. */
-const isInternal = (href: string) =>
-  href.startsWith("/") && !href.startsWith("//");
+/**
+ * Site pages go through next/link. Other sites, and files in public/ such as
+ * /resume.pdf (next/link would try to route them), are plain anchors.
+ */
+const isPage = (href: string) =>
+  href.startsWith("/") &&
+  !href.startsWith("//") &&
+  !/\.[a-z0-9]+$/i.test(href.split(/[?#]/)[0]);
 
 /** A button, or a link styled as one when `href` is set. */
 export function Button({
@@ -47,16 +53,14 @@ export function Button({
   className,
   ...props
 }: ButtonProps) {
-  const shared = {
-    className: cn(base, variants[variant], className),
-    "data-magnetic": magnetic ? "" : undefined,
-  };
-  if (props.href === undefined) {
-    return <button {...shared} {...props} type={props.type ?? "button"} />;
-  }
-  return isInternal(props.href) ? (
-    <Link {...shared} {...props} />
-  ) : (
-    <a {...shared} {...props} />
-  );
+  const classes = cn(base, variants[variant], className);
+  const element =
+    props.href === undefined ? (
+      <button className={classes} {...props} type={props.type ?? "button"} />
+    ) : isPage(props.href) ? (
+      <Link className={classes} {...props} />
+    ) : (
+      <a className={classes} {...props} />
+    );
+  return magnetic ? <Magnetic>{element}</Magnetic> : element;
 }

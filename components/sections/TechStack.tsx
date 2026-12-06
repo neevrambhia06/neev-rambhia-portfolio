@@ -13,7 +13,7 @@ const iconMap: Record<string, React.ElementType> = {
 export function TechStack() {
   return (
     <section
-      id="tech-stack"
+      id="toolkit"
       aria-labelledby="tech-stack-heading"
       className="bg-bg border-hairline relative border-t py-32"
     >

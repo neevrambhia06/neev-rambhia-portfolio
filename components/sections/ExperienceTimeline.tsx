@@ -14,7 +14,7 @@ import {
 export function ExperienceTimeline() {
   return (
     <section
-      id="experience"
+      id="journey"
       aria-labelledby="experience-heading"
       className="bg-bg border-hairline relative border-t py-32"
     >
