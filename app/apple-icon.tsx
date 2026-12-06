@@ -1,4 +1,6 @@
 import { ImageResponse } from "next/og";
+import { LogoMark } from "@/lib/og";
+import { palette } from "@/lib/palette";
 
 // Image metadata
 export const size = {
@@ -17,25 +19,10 @@ export default function AppleIcon() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: "#F2F0ED", // bg
+        backgroundColor: palette.bg,
       }}
     >
-      <svg
-        width={112}
-        height={112}
-        viewBox="0 0 32 32"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {/* Left Pillar */}
-        <rect x="4" y="4" width="6" height="24" fill="#0A0A0A" />
-
-        {/* Right Pillar */}
-        <rect x="22" y="4" width="6" height="24" fill="#0A0A0A" />
-
-        {/* Diagonal Plane - Accent */}
-        <path d="M4 4 L10 4 L28 28 L22 28 Z" fill="#D34B36" />
-      </svg>
+      <LogoMark size={112} />
     </div>,
     {
       ...size,

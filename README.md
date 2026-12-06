@@ -10,7 +10,7 @@ My personal site: selected projects with case studies, experience and contact.
 
 `Next.js 15` (App Router) `React 19` `TypeScript` · `Tailwind v4` · `Framer Motion` (animation) · `Lenis` (smooth scroll) · `Lucide` (icons) · `Web3Forms` · `Vercel`
 
-Type: Space Grotesk for headings, Manrope for body, both via `next/font`.
+Type: Outfit for headings, Inter for body, JetBrains Mono for labels, all via `next/font`.
 
 ## Structure
 

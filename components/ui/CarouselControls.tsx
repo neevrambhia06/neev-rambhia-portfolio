@@ -9,7 +9,7 @@ type CarouselControlsProps = {
 };
 
 const buttonClass =
-  "flex size-[2.75rem] items-center justify-center rounded-full border border-border-strong bg-bg-elevated text-text-primary shadow-sm transition-colors hover:border-accent hover:text-accent aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:border-border-strong aria-disabled:hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "flex size-[2.75rem] items-center justify-center rounded-full border border-hairline bg-surface text-text transition-colors hover:border-accent hover:text-accent aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:border-hairline aria-disabled:hover:text-text";
 
 // Prev/next buttons for a scroll-snap track, for people who can't swipe.
 export function CarouselControls({ targetId, label }: CarouselControlsProps) {

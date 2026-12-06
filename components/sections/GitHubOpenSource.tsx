@@ -8,6 +8,7 @@ import {
   type Repo,
 } from "@/components/sections/GitHubRepoGrid";
 import { GithubIcon } from "@/components/ui/icons";
+import { palette } from "@/lib/palette";
 
 export async function GitHubOpenSource() {
   const username = profile.links.github.split("/").pop() || "neevrambhia06";
@@ -47,15 +48,12 @@ export async function GitHubOpenSource() {
     <section
       id="github"
       aria-labelledby="github-heading"
-      className="bg-bg border-border-strong relative border-t py-32"
+      className="bg-bg border-hairline relative border-t py-32"
     >
       <div className="mx-auto w-full max-w-6xl px-6 sm:px-8">
-        <div className="border-border-strong mb-16 flex flex-col justify-between border-b pb-8 md:mb-24 md:flex-row md:items-end">
+        <div className="border-hairline mb-16 flex flex-col justify-between border-b pb-8 md:mb-24 md:flex-row md:items-end">
           <div>
-            <h2
-              id="github-heading"
-              className="text-h2 font-heading text-text-primary"
-            >
+            <h2 id="github-heading" className="text-h2 font-heading text-text">
               Open Source
             </h2>
           </div>
@@ -67,14 +65,14 @@ export async function GitHubOpenSource() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_2fr] lg:gap-16">
           {/* Left Column - Graph & Profile CTA */}
           <div className="flex flex-col gap-8">
-            <Card className="border-border-strong shadow-card flex h-auto flex-col items-start p-8">
-              <h3 className="text-h3 font-heading text-text-primary mb-6 flex items-center gap-2">
+            <Card className="flex h-auto flex-col items-start p-8">
+              <h3 className="text-h3 font-heading text-text mb-6 flex items-center gap-2">
                 <Activity className="text-accent h-5 w-5" />
                 Contributions
               </h3>
               <div className="w-full overflow-hidden">
                 <Image
-                  src={`https://ghchart.rshah.org/2563eb/${username}`}
+                  src={`https://ghchart.rshah.org/${palette.accent.slice(1)}/${username}`}
                   alt="GitHub Contribution Graph"
                   width={800}
                   height={150}
@@ -88,12 +86,12 @@ export async function GitHubOpenSource() {
               href={profile.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="border-border-strong bg-surface hover:bg-surface-hover group inline-flex items-center justify-between border p-6 transition-colors"
+              className="border-hairline bg-surface hover:bg-surface-2 group inline-flex items-center justify-between border p-6 transition-colors"
             >
               <div className="flex items-center gap-4">
-                <GithubIcon className="text-text-primary h-6 w-6" />
+                <GithubIcon className="text-text h-6 w-6" />
                 <div>
-                  <p className="text-label text-text-primary font-mono font-bold tracking-widest uppercase">
+                  <p className="text-label text-text font-mono font-bold tracking-widest uppercase">
                     @{username}
                   </p>
                   <p className="text-caption text-text-muted">
@@ -107,14 +105,14 @@ export async function GitHubOpenSource() {
 
           {/* Right Column - Repositories Grid */}
           <div>
-            <h3 className="text-h3 font-heading text-text-primary mb-8 flex items-center gap-2">
+            <h3 className="text-h3 font-heading text-text mb-8 flex items-center gap-2">
               <BookOpen className="text-accent h-5 w-5" />
               Selected Repositories
             </h3>
 
             {repos.length === 0 ? (
-              <div className="border-border-strong bg-surface border p-8 text-center">
-                <p className="text-body text-text-secondary">
+              <div className="border-hairline bg-surface border p-8 text-center">
+                <p className="text-body text-text-muted">
                   Unable to load repositories.
                 </p>
               </div>

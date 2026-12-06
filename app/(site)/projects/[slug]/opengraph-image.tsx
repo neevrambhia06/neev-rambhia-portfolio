@@ -1,4 +1,6 @@
 import { ImageResponse } from "next/og";
+import { LogoMark } from "@/lib/og";
+import { palette } from "@/lib/palette";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/projects";
 
@@ -6,10 +8,6 @@ export const alt = "Case study by Neev Rambhia";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BG = "#F2F0ED";
-const INK = "#0A0A0A";
-const MUTED = "#4A4845";
-const ACCENT = "#D34B36";
 const SUMMARY_MAX = 140;
 
 export function generateStaticParams() {
@@ -22,22 +20,6 @@ function clamp(text: string, max: number) {
   const cut = text.slice(0, max);
   const lastSpace = cut.lastIndexOf(" ");
   return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[\s,.;:—-]+$/, "")}…`;
-}
-
-function LogoMark({ size }: { size: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <rect x="4" y="4" width="6" height="24" fill={INK} />
-      <rect x="22" y="4" width="6" height="24" fill={INK} />
-      <path d="M4 4 L10 4 L28 28 L22 28 Z" fill={ACCENT} />
-    </svg>
-  );
 }
 
 export default function ProjectOpengraphImage({
@@ -58,8 +40,8 @@ export default function ProjectOpengraphImage({
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        backgroundColor: BG,
-        color: INK,
+        backgroundColor: palette.bg,
+        color: palette.text,
         padding: "72px 80px 64px",
       }}
     >
@@ -70,7 +52,7 @@ export default function ProjectOpengraphImage({
             display: "flex",
             width: 2,
             height: 40,
-            backgroundColor: INK,
+            backgroundColor: palette.text,
             margin: "0 28px",
             opacity: 0.25,
           }}
@@ -80,7 +62,7 @@ export default function ProjectOpengraphImage({
             display: "flex",
             fontSize: 24,
             letterSpacing: 6,
-            color: MUTED,
+            color: palette.textMuted,
           }}
         >
           CASE STUDY
@@ -105,7 +87,7 @@ export default function ProjectOpengraphImage({
             marginTop: 24,
             fontSize: 30,
             lineHeight: 1.35,
-            color: MUTED,
+            color: palette.textMuted,
             maxWidth: 1000,
           }}
         >
@@ -118,10 +100,10 @@ export default function ProjectOpengraphImage({
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          borderTop: `2px solid ${INK}`,
+          borderTop: `2px solid ${palette.text}`,
           paddingTop: 24,
           fontSize: 26,
-          color: MUTED,
+          color: palette.textMuted,
           letterSpacing: 1,
         }}
       >
@@ -131,7 +113,7 @@ export default function ProjectOpengraphImage({
               display: "flex",
               width: 10,
               height: 10,
-              backgroundColor: ACCENT,
+              backgroundColor: palette.accent,
               marginRight: 16,
             }}
           />

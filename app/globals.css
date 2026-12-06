@@ -2,42 +2,30 @@
 @config "../tailwind.config.ts";
 
 /*
- * NEEV = FOUNDATION
- * Premium, engineered, architectural aesthetic.
+ * Dark, cinematic, chaptered.
+ *
+ * Colour runs 85/10/5: Jet Black for surfaces, Soft White for text, primary
+ * buttons and hairlines, Flame Orange as the only accent. No other hues.
+ * Values live in :root; the @theme block below (and tailwind.config.ts) map
+ * them to utilities: bg-bg, bg-surface, bg-surface-2, text-text,
+ * text-text-muted, border-hairline, bg-accent, bg-accent/10 …
  */
 
-@theme {
+/* Aliases of variables defined elsewhere (next/font on <html>, :root below).
+   `inline` makes utilities use the source variable directly. */
+@theme inline {
   --font-heading: var(--font-heading);
   --font-sans: var(--font-body);
   --font-mono: var(--font-mono);
 
   --color-bg: var(--bg);
-  --color-bg-elevated: var(--bg-elevated);
   --color-surface: var(--surface);
-  --color-surface-hover: var(--surface-hover);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
   --color-text-muted: var(--text-muted);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-primary: var(--primary);
-  --color-primary-hover: var(--primary-hover);
+  --color-hairline: var(--hairline);
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-subtle: var(--accent-subtle);
-  --color-success: var(--success);
-  --color-error: var(--error);
-
-  /* Shadcn compat overrides - mapped to our foundation colors */
-  --color-background: var(--bg);
-  --color-foreground: var(--text-primary);
-  --color-card: var(--bg-elevated);
-  --color-card-foreground: var(--text-primary);
-  --color-popover: var(--bg-elevated);
-  --color-popover-foreground: var(--text-primary);
-  --color-muted: var(--surface);
-  --color-muted-foreground: var(--text-secondary);
-  --color-input: var(--border);
+  --color-accent-deep: var(--accent-deep);
 
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
@@ -48,39 +36,23 @@
   --radius-4xl: var(--radius-4xl);
 }
 
+@theme {
+  /* Expo-out: fast start, long settle. The same curve as `ease` in lib/motion.ts. */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 :root {
-  /* COLOR PALETTE - Architectural / Structural */
-  /* Stone/Concrete neutrals */
-  --bg: #fafbfc;
-  --bg-elevated: #ffffff;
-  --surface: #f3f4f6;
-  --surface-hover: #e5e7eb;
+  color-scheme: dark;
 
-  /* Ink */
-  --text-primary: #111827;
-  --text-secondary: #374151;
-  --text-muted: #6b7280;
-
-  /* Structural Borders */
-  --border: #e5e7eb;
-  --border-strong: #9ca3af;
-
-  /* Primary Action */
-  --primary: #111827;
-  --primary-hover: #1f2937;
-
-  /* The Single Confident Accent - Precision Blue */
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-subtle: #eff6ff;
-
-  --success: #059669;
-  --error: #dc2626;
-
-  /* Soft elevated shadows */
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-card-hover:
-    0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  /* COLOUR. Contrast figures are against --bg. */
+  --bg: #0b0b0b; /* Jet Black: the page */
+  --surface: #141414; /* cards, panels */
+  --surface-2: #1c1c1c; /* raised: hover fills, wells inside cards */
+  --text: #f2f0eb; /* Soft White: text, primary buttons (17.3:1) */
+  --text-muted: rgb(242 240 235 / 0.64); /* supporting text (7.3:1) */
+  --hairline: rgb(242 240 235 / 0.1); /* 1px borders and rules */
+  --accent: #ff5a1f; /* Flame Orange (6.3:1); Jet Black text on it, never Soft White */
+  --accent-deep: #8a2a08; /* glow stop only, never text */
 
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
@@ -90,7 +62,15 @@
   --radius-3xl: 1.5rem;
   --radius-4xl: 2rem;
 
-  /* MODULAR TYPE SCALE (Base 16px, 1.25 ratio) */
+  /* TYPE SCALE. Fluid sizes are clamp() with rem bounds and a rem + vw middle. */
+  --text-hero: clamp(4rem, 1rem + 16vw, 18rem); /* the giant wordmark */
+  --leading-hero: 0.85;
+  --tracking-hero: -0.04em;
+
+  --text-stat: clamp(3rem, 2rem + 4vw, 6rem); /* big numbers */
+  --leading-stat: 1;
+  --tracking-stat: -0.02em;
+
   --text-display: clamp(3rem, 2rem + 5vw, 5.96rem);
   --leading-display: 1;
   --tracking-display: -0.04em;
@@ -122,17 +102,10 @@
   --text-label: 0.8rem;
   --leading-label: 1.5;
   --tracking-label: 0.05em;
+  --tracking-eyebrow: 0.02em; /* lowercase mono chapter eyebrows */
 
-  --text-button: 0.875rem;
-  --leading-button: 1;
-  --tracking-button: 0.02em;
-
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.9);
-  --glass-blur: 24px;
-  --glass-saturate: 150%;
-  --glass-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 12px rgba(0, 0, 0, 0.04);
+  --text-button: 0.9375rem; /* components/ui/Button and the nav toggle */
+  --leading-button: 1.25;
 }
 
 @layer base {
@@ -144,13 +117,7 @@
 
   body {
     background-color: var(--bg);
-    /* Implied baseline grid: a subtle 24px vertical and horizontal grid overlay */
-    background-image:
-      linear-gradient(to right, var(--border) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-    background-size: 24px 24px;
-    background-position: center top;
-    color: var(--text-primary);
+    color: var(--text);
     font-family: var(--font-body);
   }
 
@@ -162,7 +129,7 @@
   h6 {
     font-family: var(--font-heading);
     font-weight: 700;
-    color: var(--text-primary);
+    color: var(--text);
     text-wrap: balance;
   }
 
@@ -196,9 +163,10 @@
     margin-top: 2rem;
   }
 
+  /* Jet Black on Flame Orange: 6.3:1. */
   ::selection {
     background: var(--accent);
-    color: #fff;
+    color: var(--bg);
   }
 
   :focus-visible {
@@ -213,20 +181,67 @@
   }
 }
 
+/* The one glass recipe: --bg at 40% over a blurred backdrop, a hairline
+   border and a Soft White top highlight at 6%. */
 @utility glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  background-color: rgb(11 11 11 / 0.4);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--hairline);
+  box-shadow: inset 0 1px 0 rgb(242 240 235 / 0.06);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .foundation-line {
-    animation: none;
-    transform: scaleX(1);
+/* Film grain laid over the host as an ::after layer. The host needs a
+   position (relative, absolute, fixed or sticky). Overlay blending leaves
+   flat Jet Black almost untouched and textures the mid-tones, such as glows. */
+@utility grain {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 10rem;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
   }
+}
+
+/* Flame glow for an empty, aria-hidden layer behind content. */
+@utility flame-glow {
+  background-image: radial-gradient(
+    60% 60% at 50% 40%,
+    var(--accent) 0%,
+    var(--accent-deep) 35%,
+    transparent 70%
+  );
+}
+
+/* Reduced motion, for everything CSS animates: no smooth scrolling, and every
+   transition and keyframe animation jumps straight to its end state. Framer
+   Motion is handled in code (MotionConfig and useReducedMotion). */
+@media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Reveal (components/ui/Reveal.tsx) hides content that starts below the fold
+   until it scrolls in. Print and save-as-PDF get all of it. */
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -243,40 +258,7 @@
 }
 
 .hero-rise {
-  animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-rise {
-    animation: none;
-  }
-}
-
-/* Set by the inline script in app/layout.tsx for return visitors and reduced-motion users,
-   so the server-rendered preloader never paints for them. */
-html[data-skip-preloader] [data-preloader] {
-  display: none;
-}
-
-/* Hero sub-grid drift: one 4rem tile per loop, on the compositor. */
-@keyframes hero-grid-drift {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(4rem, 4rem, 0);
-  }
-}
-
-.hero-grid-drift {
-  animation: hero-grid-drift 20s linear infinite;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-grid-drift {
-    animation: none;
-  }
+  animation: hero-rise 0.8s var(--ease-expo) both;
 }
 
 /* Featured projects: emphasise the centred card. Progressive enhancement, no JS. */

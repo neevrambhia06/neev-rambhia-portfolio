@@ -15,15 +15,15 @@ export function FeaturedProjects() {
       className="bg-bg relative overflow-hidden py-24 md:py-32"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="border-border-strong mb-12 flex flex-col justify-between border-b px-2 pb-8 md:mb-20 md:flex-row md:items-end md:px-8">
+        <div className="border-hairline mb-12 flex flex-col justify-between border-b px-2 pb-8 md:mb-20 md:flex-row md:items-end md:px-8">
           <div>
             <h2
               id="projects-heading"
-              className="text-h2 font-heading text-text-primary"
+              className="text-h2 font-heading text-text"
             >
               Selected Work
             </h2>
-            <p className="text-text-secondary mt-4 max-w-xl">
+            <p className="text-text-muted mt-4 max-w-xl">
               A curated collection of products, systems, and tools I have
               engineered.
             </p>
@@ -33,11 +33,7 @@ export function FeaturedProjects() {
           </p>
         </div>
 
-        <Reveal
-          y={40}
-          duration={0.7}
-          className="@container relative w-full px-0 md:px-8"
-        >
+        <Reveal className="@container relative w-full px-0 md:px-8">
           <div
             id="projects-track"
             role="region"
@@ -51,13 +47,12 @@ export function FeaturedProjects() {
                 key={project.slug}
                 className="project-slide w-[74cqw] shrink-0 snap-center sm:w-[66cqw] lg:w-[50cqw]"
               >
-                <article className="group border-border bg-bg-elevated shadow-card hover:shadow-card-hover relative flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-500">
+                <article className="group border-hairline bg-surface relative flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-500">
                   {/* Media / Placeholder Area */}
-                  <div className="bg-surface border-border relative flex min-h-[260px] items-center justify-center overflow-hidden border-b lg:min-h-[320px]">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,var(--accent-subtle)_1px,transparent_1px)] bg-[size:24px_24px] opacity-40" />
-                    <div className="relative z-10 flex flex-col items-center gap-4 px-8 text-center transition-transform duration-700 group-hover:scale-105">
+                  <div className="bg-surface-2 border-hairline relative flex min-h-[16.25rem] items-center justify-center overflow-hidden border-b lg:min-h-[20rem]">
+                    <div className="flex flex-col items-center gap-4 px-8 text-center transition-transform duration-700 group-hover:scale-105">
                       <span
-                        className="font-heading text-text-primary/[0.03] text-[6rem] leading-none font-bold select-none md:text-[8rem]"
+                        className="font-heading text-text/[0.03] text-[6rem] leading-none font-bold select-none md:text-[8rem]"
                         aria-hidden="true"
                       >
                         {String(index + 1).padStart(2, "0")}
@@ -84,11 +79,11 @@ export function FeaturedProjects() {
                         )}
                       </div>
 
-                      <h3 className="font-heading text-text-primary mb-3 text-xl font-bold md:text-2xl">
+                      <h3 className="font-heading text-text mb-3 text-xl font-bold md:text-2xl">
                         {project.title}
                       </h3>
 
-                      <p className="text-text-secondary mb-6 line-clamp-3 text-sm leading-relaxed md:text-base">
+                      <p className="text-text-muted mb-6 line-clamp-3 text-sm leading-relaxed md:text-base">
                         {project.summary}
                       </p>
                     </div>
@@ -96,7 +91,7 @@ export function FeaturedProjects() {
                     <div className="mt-auto flex items-center gap-6">
                       <TextLink
                         href={`/projects/${project.slug}`}
-                        className="text-primary hover:text-accent inline-flex items-center gap-2 font-mono text-sm font-medium tracking-wide no-underline transition-colors hover:no-underline"
+                        className="text-text hover:text-accent inline-flex items-center gap-2 font-mono text-sm font-medium tracking-wide no-underline transition-colors hover:no-underline"
                       >
                         View Case Study
                         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

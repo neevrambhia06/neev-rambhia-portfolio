@@ -107,60 +107,6 @@ export function Hero() {
       className="bg-bg relative h-[150vh] w-full overflow-clip"
     >
       <div className="sticky top-0 flex h-screen w-full flex-col justify-center px-4 md:px-12 lg:px-24">
-        {/* Blueprint Architectural Background */}
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          {/* Base Structural Grid */}
-          <div
-            className="absolute inset-0 opacity-[0.05]"
-            style={{
-              backgroundImage: `
-                linear-gradient(to right, var(--border-strong) 1px, transparent 1px), 
-                linear-gradient(to bottom, var(--border-strong) 1px, transparent 1px)
-              `,
-              backgroundSize: "4rem 4rem",
-            }}
-          />
-
-          {/* Secondary Sub-grid (Animated Drift) */}
-          <div
-            className="hero-grid-drift absolute -top-16 right-0 bottom-0 -left-16 opacity-[0.03]"
-            style={{
-              backgroundImage: `
-                linear-gradient(to right, var(--text-primary) 1px, transparent 1px), 
-                linear-gradient(to bottom, var(--text-primary) 1px, transparent 1px)
-              `,
-              backgroundSize: "4rem 4rem",
-            }}
-          />
-
-          {/* Coordinate System Markers */}
-          <div className="border-border/20 text-text-muted absolute top-0 right-0 left-0 flex h-6 items-center justify-between border-b px-8 font-mono text-[9px] tracking-widest opacity-40">
-            <span>SYS.X(0)</span>
-            <div className="border-border-strong mx-8 flex-1 border-b border-dashed opacity-20" />
-            <span>SYS.X(MAX)</span>
-          </div>
-
-          <div className="border-border/20 text-text-muted absolute top-0 right-0 bottom-0 flex w-6 flex-col items-center justify-between border-l py-12 font-mono text-[9px] tracking-widest opacity-40">
-            <span className="rotate-90 whitespace-nowrap">SYS.Y(0)</span>
-            <div className="border-border-strong my-8 flex-1 border-l border-dashed opacity-20" />
-            <span className="rotate-90 whitespace-nowrap">SYS.Y(MAX)</span>
-          </div>
-
-          {/* Asymmetrical Foundation Line-drawings */}
-          {/* Beam 1: Diagonal cross-brace in top-right */}
-          <div className="bg-border-strong absolute top-[10%] right-[10%] hidden h-px w-[40vw] origin-right rotate-45 transform opacity-[0.08] md:block" />
-
-          {/* Beam 2: Vertical structural strut with intersection node */}
-          <div className="bg-border-strong absolute top-1/4 left-[15%] hidden h-[40vh] w-px items-center justify-center opacity-[0.08] sm:flex lg:left-[20%]">
-            {/* Intersection Nodes */}
-            <div className="border-border-strong absolute top-0 h-2 w-2 -translate-y-1/2 rounded-full border" />
-            <div className="border-border-strong absolute bottom-0 h-3 w-3 translate-y-1/2 rounded-none border" />
-          </div>
-
-          {/* Fade mask at bottom to cleanly blend into the next section */}
-          <div className="from-bg via-bg/70 to-bg/10 pointer-events-none absolute inset-0 bg-gradient-to-t" />
-        </div>
-
         {/* Status Chip */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -168,12 +114,12 @@ export function Hero() {
           transition={{ delay: 1, duration: 0.8 }}
           className="absolute top-32 left-4 z-10 md:left-12 lg:left-24"
         >
-          <div className="bg-surface/50 border-border-strong flex items-center gap-2 rounded-lg border px-3 py-1.5 shadow-sm backdrop-blur-md">
+          <div className="border-hairline flex items-center gap-2 rounded-lg border px-3 py-1.5">
             <span className="relative flex h-2 w-2">
               <span className="bg-accent absolute inline-flex h-full w-full animate-ping rounded-full opacity-75"></span>
               <span className="bg-accent relative inline-flex h-2 w-2 rounded-full"></span>
             </span>
-            <span className="text-text-secondary font-mono text-[10px] font-medium tracking-widest uppercase sm:text-xs">
+            <span className="text-text-muted font-mono text-[0.625rem] font-medium tracking-widest uppercase sm:text-xs">
               Available for new roles
             </span>
           </div>
@@ -185,7 +131,7 @@ export function Hero() {
           style={{ y: yText, opacity: opacityText }}
         >
           <div className="hero-rise mx-auto flex w-full max-w-[90vw] items-center justify-center md:max-w-none md:justify-start">
-            <h1 className="font-heading text-text-primary text-[18vw] leading-[0.8] font-bold tracking-tighter md:text-[14vw]">
+            <h1 className="font-heading text-text text-[18vw] leading-[0.8] font-bold tracking-tighter md:text-[14vw]">
               NEEV
             </h1>
           </div>
@@ -194,11 +140,11 @@ export function Hero() {
             className="hero-rise mx-auto mt-6 flex w-full max-w-[90vw] flex-col justify-between gap-6 md:mt-8 md:max-w-none md:flex-row md:items-end"
             style={{ animationDelay: "0.2s" }}
           >
-            <h2 className="font-heading text-text-primary max-w-2xl text-xl leading-tight font-medium md:text-3xl lg:text-4xl">
+            <h2 className="font-heading text-text max-w-2xl text-xl leading-tight font-medium md:text-3xl lg:text-4xl">
               Building from strong foundations.
             </h2>
 
-            <div className="text-text-secondary flex flex-col gap-1 font-mono text-xs tracking-widest uppercase md:text-right md:text-sm">
+            <div className="text-text-muted flex flex-col gap-1 font-mono text-xs tracking-widest uppercase md:text-right md:text-sm">
               <span>AI/ML Engineer</span>
               <span>Full-Stack Developer</span>
               <span>Product Builder</span>
@@ -211,7 +157,7 @@ export function Hero() {
           >
             <Link
               href="#contact"
-              className="bg-primary hover:bg-primary-hover rounded-md px-8 py-4 font-mono text-sm tracking-widest text-white uppercase transition-colors"
+              className="bg-text hover:bg-accent text-bg rounded-md px-8 py-4 font-mono text-sm tracking-widest uppercase transition-colors"
             >
               Contact
             </Link>
@@ -249,10 +195,10 @@ function UnlockButton({ onUnlock }: { onUnlock: () => void }) {
       className="group flex cursor-pointer flex-col items-center gap-3"
       aria-label="Tap to explore portfolio"
     >
-      <div className="border-border-strong bg-surface/50 group-hover:border-accent flex h-12 w-12 items-center justify-center rounded-full border shadow-sm backdrop-blur-md transition-all duration-300 group-hover:scale-110">
-        <ArrowDown className="text-text-primary group-hover:text-accent h-5 w-5" />
+      <div className="border-hairline group-hover:border-accent flex h-12 w-12 items-center justify-center rounded-full border transition-all duration-300 group-hover:scale-110">
+        <ArrowDown className="text-text group-hover:text-accent h-5 w-5" />
       </div>
-      <span className="text-text-secondary group-hover:text-accent font-mono text-xs tracking-widest uppercase transition-colors">
+      <span className="text-text-muted group-hover:text-accent font-mono text-xs tracking-widest uppercase transition-colors">
         Tap to explore
       </span>
     </button>

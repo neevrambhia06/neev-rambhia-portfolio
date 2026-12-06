@@ -16,14 +16,14 @@ export function ExperienceTimeline() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="bg-bg border-border-strong relative border-t py-32"
+      className="bg-bg border-hairline relative border-t py-32"
     >
       <div className="mx-auto w-full max-w-5xl px-6 sm:px-8">
-        <div className="border-border-strong mb-16 flex flex-col justify-between border-b pb-8 md:mb-24 md:flex-row md:items-end">
+        <div className="border-hairline mb-16 flex flex-col justify-between border-b pb-8 md:mb-24 md:flex-row md:items-end">
           <div>
             <h2
               id="experience-heading"
-              className="text-h2 font-heading text-text-primary"
+              className="text-h2 font-heading text-text"
             >
               Experience
             </h2>
@@ -42,14 +42,9 @@ export function ExperienceTimeline() {
                 className="mb-16 group-data-[orientation=vertical]/timeline:ms-12 last:mb-0"
               >
                 <TimelineHeader>
-                  <TimelineSeparator className="bg-border group-data-[orientation=vertical]/timeline:top-2 group-data-[orientation=vertical]/timeline:-left-[2.1rem] group-data-[orientation=vertical]/timeline:h-[calc(100%+3rem)] group-data-[orientation=vertical]/timeline:translate-y-6" />
-                  <TimelineIndicator className="border-border bg-bg-elevated flex size-10 items-center justify-center overflow-hidden rounded-none border group-data-[orientation=vertical]/timeline:-left-[3.35rem]">
-                    <Reveal
-                      scale={0}
-                      y={0}
-                      duration={0.5}
-                      className="bg-surface text-text-primary border-border-strong flex size-10 items-center justify-center border text-sm font-bold"
-                    >
+                  <TimelineSeparator className="bg-hairline group-data-[orientation=vertical]/timeline:top-2 group-data-[orientation=vertical]/timeline:-left-[2.1rem] group-data-[orientation=vertical]/timeline:h-[calc(100%+3rem)] group-data-[orientation=vertical]/timeline:translate-y-6" />
+                  <TimelineIndicator className="border-hairline bg-surface flex size-10 items-center justify-center overflow-hidden rounded-none border group-data-[orientation=vertical]/timeline:-left-[3.35rem]">
+                    <Reveal className="text-text flex size-full items-center justify-center text-sm font-bold">
                       {entry.organization
                         .split(" ")
                         .map((n) => n[0])
@@ -62,7 +57,7 @@ export function ExperienceTimeline() {
                   <Reveal delay={0.2}>
                     <div className="mb-4 flex flex-col md:flex-row md:items-baseline md:justify-between">
                       <div>
-                        <h3 className="text-h3 font-heading text-text-primary">
+                        <h3 className="text-h3 font-heading text-text">
                           {entry.role}
                         </h3>
                         <p className="text-body-lg text-accent mt-1 font-medium">
@@ -74,8 +69,8 @@ export function ExperienceTimeline() {
                       </TimelineDate>
                     </div>
 
-                    <div className="border-border-strong bg-bg-elevated shadow-card mt-6 border p-6 md:p-8">
-                      <p className="text-body text-text-secondary mb-6">
+                    <div className="border-hairline bg-surface mt-6 border p-6 md:p-8">
+                      <p className="text-body text-text-muted mb-6">
                         {entry.summary}
                       </p>
 
@@ -84,9 +79,9 @@ export function ExperienceTimeline() {
                           {entry.highlights.map((highlight, hIdx) => (
                             <li
                               key={hIdx}
-                              className="text-text-secondary flex items-start text-sm"
+                              className="text-text-muted flex items-start text-sm"
                             >
-                              <span className="bg-border-strong mt-2 mr-3 h-1.5 w-1.5 shrink-0" />
+                              <span className="bg-hairline mt-2 mr-3 h-1.5 w-1.5 shrink-0" />
                               <span>{highlight}</span>
                             </li>
                           ))}

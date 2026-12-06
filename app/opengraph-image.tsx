@@ -1,30 +1,11 @@
 import { ImageResponse } from "next/og";
+import { LogoMark } from "@/lib/og";
+import { palette } from "@/lib/palette";
 import { profile } from "@/content/profile";
 
 export const alt = "Neev Rambhia, AI/ML engineer and full-stack developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-
-const BG = "#F2F0ED";
-const INK = "#0A0A0A";
-const MUTED = "#4A4845";
-const ACCENT = "#D34B36";
-
-function LogoMark({ size }: { size: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <rect x="4" y="4" width="6" height="24" fill={INK} />
-      <rect x="22" y="4" width="6" height="24" fill={INK} />
-      <path d="M4 4 L10 4 L28 28 L22 28 Z" fill={ACCENT} />
-    </svg>
-  );
-}
 
 export default function OpengraphImage() {
   const roles = profile.role
@@ -40,8 +21,8 @@ export default function OpengraphImage() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        backgroundColor: BG,
-        color: INK,
+        backgroundColor: palette.bg,
+        color: palette.text,
         padding: "72px 80px 64px",
       }}
     >
@@ -68,7 +49,7 @@ export default function OpengraphImage() {
             flexWrap: "wrap",
             marginTop: 32,
             fontSize: 36,
-            color: MUTED,
+            color: palette.textMuted,
           }}
         >
           {roles.map((role, i) => (
@@ -78,7 +59,7 @@ export default function OpengraphImage() {
                   style={{
                     width: 10,
                     height: 10,
-                    backgroundColor: ACCENT,
+                    backgroundColor: palette.accent,
                     margin: "0 22px",
                   }}
                 />
@@ -94,10 +75,10 @@ export default function OpengraphImage() {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          borderTop: `2px solid ${INK}`,
+          borderTop: `2px solid ${palette.text}`,
           paddingTop: 24,
           fontSize: 26,
-          color: MUTED,
+          color: palette.textMuted,
           letterSpacing: 1,
         }}
       >
@@ -107,7 +88,7 @@ export default function OpengraphImage() {
             display: "flex",
             width: 48,
             height: 6,
-            backgroundColor: ACCENT,
+            backgroundColor: palette.accent,
           }}
         />
       </div>

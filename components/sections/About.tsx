@@ -33,7 +33,7 @@ export function About() {
                 01 / ABOUT
               </h2>
               {/* Optional structural visual here */}
-              <div className="bg-accent h-[1px] w-12" />
+              <div className="bg-accent h-px w-12" />
             </motion.div>
           </div>
 
@@ -41,9 +41,9 @@ export function About() {
           <div className="flex flex-col gap-12 md:w-3/4">
             <motion.div
               style={{ y }}
-              className="text-text-secondary font-body flex flex-col gap-8 text-lg leading-relaxed md:text-xl"
+              className="text-text-muted font-body flex flex-col gap-8 text-lg leading-relaxed md:text-xl"
             >
-              <h3 className="font-heading text-text-primary mb-4 text-3xl leading-tight font-medium md:text-4xl">
+              <h3 className="font-heading text-text mb-4 text-3xl leading-tight font-medium md:text-4xl">
                 I engineer intelligent systems and robust software products from
                 first principles.
               </h3>
@@ -75,19 +75,19 @@ export function About() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-10%" }}
-              className="border-border-strong mt-8 grid grid-cols-1 gap-12 border-t pt-8 md:grid-cols-2"
+              className="border-hairline mt-8 grid grid-cols-1 gap-12 border-t pt-8 md:grid-cols-2"
             >
               <div>
-                <h4 className="text-text-primary mb-6 font-mono text-sm tracking-widest uppercase">
+                <h4 className="text-text mb-6 font-mono text-sm tracking-widest uppercase">
                   Current Focus
                 </h4>
                 <ul className="flex flex-col gap-4">
                   {profile.education.map((edu, i) => (
                     <li key={i} className="flex flex-col gap-1">
-                      <span className="font-heading text-text-primary font-medium">
+                      <span className="font-heading text-text font-medium">
                         {edu.degree}
                       </span>
-                      <span className="text-text-secondary text-sm">
+                      <span className="text-text-muted text-sm">
                         {edu.institution}
                       </span>
                       <span className="text-text-muted font-mono text-xs">
@@ -99,12 +99,12 @@ export function About() {
               </div>
 
               <div>
-                <h4 className="text-text-primary mb-6 font-mono text-sm tracking-widest uppercase">
+                <h4 className="text-text mb-6 font-mono text-sm tracking-widest uppercase">
                   Certifications
                 </h4>
                 <ul className="flex flex-col gap-4">
                   {profile.certifications.map((cert, i) => (
-                    <li key={i} className="text-text-secondary">
+                    <li key={i} className="text-text-muted">
                       {cert}
                     </li>
                   ))}

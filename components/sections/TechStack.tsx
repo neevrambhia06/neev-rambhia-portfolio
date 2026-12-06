@@ -15,18 +15,18 @@ export function TechStack() {
     <section
       id="tech-stack"
       aria-labelledby="tech-stack-heading"
-      className="bg-bg border-border-strong relative border-t py-32"
+      className="bg-bg border-hairline relative border-t py-32"
     >
       <div className="mx-auto w-full max-w-6xl px-6 sm:px-8">
-        <div className="border-border-strong mb-16 flex flex-col justify-between border-b pb-8 md:mb-24 md:flex-row md:items-end">
+        <div className="border-hairline mb-16 flex flex-col justify-between border-b pb-8 md:mb-24 md:flex-row md:items-end">
           <div>
             <h2
               id="tech-stack-heading"
-              className="text-h2 font-heading text-text-primary"
+              className="text-h2 font-heading text-text"
             >
               Engineering Stack
             </h2>
-            <p className="text-text-secondary mt-4 max-w-xl">
+            <p className="text-text-muted mt-4 max-w-xl">
               A structured overview of the technologies I use to build systems
               from the ground up.
             </p>
@@ -44,12 +44,12 @@ export function TechStack() {
               <Reveal
                 key={category.label}
                 delay={index * 0.1}
-                className="bg-bg-elevated border-border shadow-card flex flex-col gap-6 border p-6 md:flex-row md:items-center md:p-8"
+                className="bg-surface border-hairline flex flex-col gap-6 border p-6 md:flex-row md:items-center md:p-8"
               >
                 <div className="flex w-full flex-shrink-0 flex-col gap-2 md:w-64">
                   <div className="flex items-center gap-3">
                     <Icon className="text-accent h-5 w-5" />
-                    <h3 className="text-label text-text-primary font-mono font-bold tracking-widest uppercase">
+                    <h3 className="text-label text-text font-mono font-bold tracking-widest uppercase">
                       {category.label.split(" (")[0]}
                     </h3>
                   </div>
@@ -60,11 +60,11 @@ export function TechStack() {
                   )}
                 </div>
 
-                <div className="md:border-border-strong flex flex-1 flex-wrap gap-3 border-l-0 md:border-l md:pl-8">
+                <div className="md:border-hairline flex flex-1 flex-wrap gap-3 border-l-0 md:border-l md:pl-8">
                   {category.items.map((item) => (
                     <span
                       key={item}
-                      className="bg-surface text-text-secondary border-border-strong border px-3 py-1.5 text-sm font-medium"
+                      className="bg-surface text-text-muted border-hairline border px-3 py-1.5 text-sm font-medium"
                     >
                       {item}
                     </span>

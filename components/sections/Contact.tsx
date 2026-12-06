@@ -90,15 +90,12 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="bg-bg border-border-strong relative border-t py-32"
+      className="bg-bg border-hairline relative border-t py-32"
     >
       <div className="mx-auto w-full max-w-6xl px-6 sm:px-8">
-        <div className="border-border-strong mb-16 flex flex-col justify-between border-b pb-8 md:mb-24 md:flex-row md:items-end">
+        <div className="border-hairline mb-16 flex flex-col justify-between border-b pb-8 md:mb-24 md:flex-row md:items-end">
           <div>
-            <h2
-              id="contact-heading"
-              className="text-h2 font-heading text-text-primary"
-            >
+            <h2 id="contact-heading" className="text-h2 font-heading text-text">
               Connect
             </h2>
           </div>
@@ -109,10 +106,10 @@ export function Contact() {
 
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-24">
           <div className="flex flex-col justify-start pt-4">
-            <h3 className="text-h3 font-heading text-text-primary mb-6">
+            <h3 className="text-h3 font-heading text-text mb-6">
               Ready to build?
             </h3>
-            <p className="text-text-secondary mb-12 max-w-md text-lg">
+            <p className="text-text-muted mb-12 max-w-md text-lg">
               Whether you have a technical challenge, a product idea, or an
               engineering role, my inbox is open.
             </p>
@@ -122,14 +119,14 @@ export function Contact() {
                 href={`mailto:${profile.links.email}`}
                 className="group flex items-center gap-6"
               >
-                <div className="border-border-strong bg-surface group-hover:bg-accent group-hover:border-accent flex h-12 w-12 items-center justify-center rounded-md border transition-colors">
-                  <Mail className="text-text-primary group-hover:text-bg h-5 w-5 transition-colors" />
+                <div className="border-hairline bg-surface group-hover:bg-accent group-hover:border-accent flex h-12 w-12 items-center justify-center rounded-md border transition-colors">
+                  <Mail className="text-text group-hover:text-bg h-5 w-5 transition-colors" />
                 </div>
                 <div>
                   <p className="text-caption text-text-muted mb-1 font-mono">
                     EMAIL
                   </p>
-                  <p className="text-body text-text-primary group-hover:text-accent font-medium transition-colors">
+                  <p className="text-body text-text group-hover:text-accent font-medium transition-colors">
                     {profile.links.email}
                   </p>
                 </div>
@@ -140,14 +137,14 @@ export function Contact() {
                 rel="noopener noreferrer"
                 className="group flex items-center gap-6"
               >
-                <div className="border-border-strong bg-surface group-hover:bg-accent group-hover:border-accent flex h-12 w-12 items-center justify-center rounded-md border transition-colors">
-                  <LinkedinIcon className="text-text-primary group-hover:text-bg h-5 w-5 transition-colors" />
+                <div className="border-hairline bg-surface group-hover:bg-accent group-hover:border-accent flex h-12 w-12 items-center justify-center rounded-md border transition-colors">
+                  <LinkedinIcon className="text-text group-hover:text-bg h-5 w-5 transition-colors" />
                 </div>
                 <div>
                   <p className="text-caption text-text-muted mb-1 font-mono">
                     LINKEDIN
                   </p>
-                  <p className="text-body text-text-primary group-hover:text-accent font-medium transition-colors">
+                  <p className="text-body text-text group-hover:text-accent font-medium transition-colors">
                     Neev Rambhia
                   </p>
                 </div>
@@ -158,22 +155,22 @@ export function Contact() {
                 rel="noopener noreferrer"
                 className="group flex items-center gap-6"
               >
-                <div className="border-border-strong bg-surface group-hover:bg-accent group-hover:border-accent flex h-12 w-12 items-center justify-center rounded-md border transition-colors">
-                  <GithubIcon className="text-text-primary group-hover:text-bg h-5 w-5 transition-colors" />
+                <div className="border-hairline bg-surface group-hover:bg-accent group-hover:border-accent flex h-12 w-12 items-center justify-center rounded-md border transition-colors">
+                  <GithubIcon className="text-text group-hover:text-bg h-5 w-5 transition-colors" />
                 </div>
                 <div>
                   <p className="text-caption text-text-muted mb-1 font-mono">
                     GITHUB
                   </p>
-                  <p className="text-body text-text-primary group-hover:text-accent font-medium transition-colors">
+                  <p className="text-body text-text group-hover:text-accent font-medium transition-colors">
                     @neevrambhia06
                   </p>
                 </div>
               </a>
             </div>
 
-            <div className="border-border-strong mt-8 border-t pt-12">
-              <h4 className="font-heading text-text-primary mb-8 text-lg font-bold">
+            <div className="border-hairline mt-8 border-t pt-12">
+              <h4 className="font-heading text-text mb-8 text-lg font-bold">
                 Frequently Asked Questions
               </h4>
               <div className="flex flex-col gap-6">
@@ -200,10 +197,10 @@ export function Contact() {
                   },
                 ].map((faq, i) => (
                   <div key={i}>
-                    <p className="font-heading text-text-primary mb-1 font-medium">
+                    <p className="font-heading text-text mb-1 font-medium">
                       {faq.q}
                     </p>
-                    <p className="text-text-secondary text-sm leading-relaxed">
+                    <p className="text-text-muted text-sm leading-relaxed">
                       {faq.a}
                     </p>
                   </div>
@@ -212,7 +209,7 @@ export function Contact() {
             </div>
           </div>
 
-          <div className="border-border-strong bg-surface relative sticky top-32 h-fit rounded-lg border p-8">
+          <div className="border-hairline bg-surface relative sticky top-32 h-fit rounded-lg border p-8">
             {/* Always rendered so screen readers pick up its text changes. */}
             <p className="sr-only" role="status" aria-live="polite">
               {status === "submitting"
@@ -223,24 +220,24 @@ export function Contact() {
             </p>
 
             {status === "success" && (
-              <div className="bg-bg-elevated/95 absolute inset-0 z-20 flex flex-col items-center justify-center backdrop-blur">
-                <div className="border-success text-success mb-6 flex h-16 w-16 items-center justify-center border">
+              <div className="bg-surface absolute inset-0 z-20 flex flex-col items-center justify-center">
+                <div className="border-text text-text mb-6 flex h-16 w-16 items-center justify-center border">
                   <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
                 </div>
                 <h3
                   ref={successHeadingRef}
                   tabIndex={-1}
-                  className="text-h3 font-heading text-text-primary mb-2 focus:outline-none"
+                  className="text-h3 font-heading text-text mb-2 focus:outline-none"
                 >
                   Message Sent
                 </h3>
-                <p className="text-text-secondary max-w-xs text-center">
+                <p className="text-text-muted max-w-xs text-center">
                   I&apos;ll review your message and reply shortly.
                 </p>
                 <button
                   type="button"
                   onClick={handleSendAnother}
-                  className="text-text-primary hover:text-accent mt-8 font-mono text-sm tracking-widest uppercase underline underline-offset-4 transition-colors"
+                  className="text-text hover:text-accent mt-8 font-mono text-sm tracking-widest uppercase underline underline-offset-4 transition-colors"
                 >
                   Send another message
                 </button>
@@ -268,7 +265,7 @@ export function Contact() {
                   ref={errorRef}
                   role="alert"
                   tabIndex={-1}
-                  className="bg-error/10 border-error text-error rounded-md border px-4 py-3 text-sm focus:outline-none"
+                  className="bg-accent/10 border-accent text-accent rounded-md border px-4 py-3 text-sm focus:outline-none"
                 >
                   Sorry, the message couldn&apos;t be sent. Please email me
                   directly at{" "}
@@ -284,7 +281,7 @@ export function Contact() {
               <div className="flex flex-col space-y-2">
                 <label
                   htmlFor="name"
-                  className="text-caption text-text-secondary font-mono uppercase"
+                  className="text-caption text-text-muted font-mono uppercase"
                 >
                   Name
                 </label>
@@ -302,13 +299,13 @@ export function Contact() {
                   onInput={(e) =>
                     (e.target as HTMLInputElement).setCustomValidity("")
                   }
-                  className="bg-bg border-border-strong focus:border-accent focus:ring-accent text-text-primary invalid:focus:border-error invalid:focus:ring-error rounded-md border px-4 py-3 transition-all outline-none focus:ring-1"
+                  className="bg-bg border-hairline text-text rounded-md border px-4 py-3"
                 />
               </div>
               <div className="flex flex-col space-y-2">
                 <label
                   htmlFor="email"
-                  className="text-caption text-text-secondary font-mono uppercase"
+                  className="text-caption text-text-muted font-mono uppercase"
                 >
                   Email
                 </label>
@@ -325,13 +322,13 @@ export function Contact() {
                   onInput={(e) =>
                     (e.target as HTMLInputElement).setCustomValidity("")
                   }
-                  className="bg-bg border-border-strong focus:border-accent focus:ring-accent text-text-primary invalid:focus:border-error invalid:focus:ring-error rounded-md border px-4 py-3 transition-all outline-none focus:ring-1"
+                  className="bg-bg border-hairline text-text rounded-md border px-4 py-3"
                 />
               </div>
               <div className="flex flex-col space-y-2">
                 <label
                   htmlFor="message"
-                  className="text-caption text-text-secondary font-mono uppercase"
+                  className="text-caption text-text-muted font-mono uppercase"
                 >
                   Message
                 </label>
@@ -348,14 +345,14 @@ export function Contact() {
                   onInput={(e) =>
                     (e.target as HTMLTextAreaElement).setCustomValidity("")
                   }
-                  className="bg-bg border-border-strong focus:border-accent focus:ring-accent text-text-primary invalid:focus:border-error invalid:focus:ring-error resize-none rounded-md border px-4 py-3 transition-all outline-none focus:ring-1"
+                  className="bg-bg border-hairline text-text resize-none rounded-md border px-4 py-3"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="bg-primary hover:bg-primary-hover group mt-4 flex w-full items-center justify-center gap-3 rounded-md px-6 py-4 font-mono font-bold tracking-widest text-white uppercase transition-colors disabled:opacity-50"
+                className="bg-text hover:bg-accent group text-bg mt-4 flex w-full items-center justify-center gap-3 rounded-md px-6 py-4 font-mono font-bold tracking-widest uppercase transition-colors disabled:opacity-50"
               >
                 {status === "submitting"
                   ? "Transmitting..."

@@ -6,13 +6,13 @@ type CardProps = {
 };
 
 /**
- * Foundation Card — Sharp, engineered edges. Solid borders, subtle shadows.
+ * Surface panel with a hairline border and square corners.
  */
 export function Card({ className, children }: CardProps) {
   return (
     <div
       className={cn(
-        "border-border-strong bg-bg-elevated border p-6 transition-all",
+        "border-hairline bg-surface border p-6 transition-all",
         className
       )}
     >

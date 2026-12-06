@@ -8,17 +8,14 @@ type TextLinkProps = {
   children: React.ReactNode;
 };
 
-/** Cobalt accent link — the palette's signal color for interactivity. */
+/** Flame Orange link, underlined on hover. */
 export function TextLink({
   href,
   external = false,
   className,
   children,
 }: TextLinkProps) {
-  const styles = cn(
-    "text-accent transition-colors hover:text-accent-hover hover:underline",
-    className
-  );
+  const styles = cn("text-accent transition-colors hover:underline", className);
 
   if (external) {
     return (

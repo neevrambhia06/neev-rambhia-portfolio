@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X, ArrowUpRight, ArrowRight } from "lucide-react";
-import { primaryNav } from "@/lib/navigation";
+import { navCta, primaryNav } from "@/lib/navigation";
 import { LogoWordmark } from "@/components/ui/Logo";
 import { useLenis } from "lenis/react";
 import { usePathname, useRouter } from "next/navigation";
@@ -89,17 +89,15 @@ export function Nav() {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex justify-center px-4 pt-6">
       <div className="pointer-events-auto absolute top-8 left-6 md:hidden">
-        <LogoWordmark className="text-text-primary h-6 w-auto" />
+        <LogoWordmark className="text-text h-6 w-auto" />
       </div>
 
       <motion.nav
         aria-label="Main"
+        data-open={isOpen ? "" : undefined}
         layout
         initial={false}
         animate={{
-          backgroundColor: isOpen
-            ? "rgba(255, 255, 255, 0.98)"
-            : "rgba(255, 255, 255, 0.8)",
           borderRadius: isOpen ? 24 : 9999,
         }}
         style={{
@@ -111,7 +109,9 @@ export function Nav() {
           damping: 35,
           mass: 1,
         }}
-        className="border-border-strong/20 pointer-events-auto flex flex-col overflow-hidden border shadow-[0_8px_32px_rgba(0,0,0,0.04)] backdrop-blur-xl"
+        // Closed: the glass pill. Open: a solid surface (no blur to compute under it),
+        // so the menu reads over any content.
+        className="glass data-open:bg-surface ease-expo pointer-events-auto flex flex-col overflow-hidden transition-[background-color,backdrop-filter] duration-200 data-open:backdrop-filter-none"
       >
         <motion.button
           ref={toggleRef}
@@ -120,7 +120,8 @@ export function Nav() {
           aria-expanded={isOpen}
           aria-controls="site-menu"
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="text-text-primary hover:text-accent flex h-12 w-full shrink-0 items-center justify-between px-6 text-[15px] font-medium transition-colors"
+          // Inset focus ring: the pill's overflow-hidden would clip an outside one.
+          className="text-text hover:text-accent text-button flex h-12 w-full shrink-0 items-center justify-between rounded-full px-6 font-medium transition-colors focus-visible:-outline-offset-2"
         >
           <motion.span layout="position">
             {isOpen ? "Close" : "Menu"}
@@ -129,7 +130,7 @@ export function Nav() {
             layout="position"
             animate={{ rotate: isOpen ? 90 : 0 }}
             transition={{ type: "spring", stiffness: 500, damping: 30 }}
-            className="text-text-secondary"
+            className="text-text-muted"
           >
             {isOpen ? <X size={18} /> : <Menu size={18} />}
           </motion.div>
@@ -145,7 +146,7 @@ export function Nav() {
               transition={{ type: "spring", stiffness: 500, damping: 35 }}
               className="flex w-full origin-top flex-col gap-2 px-6 pb-6"
             >
-              <div className="bg-border-strong/20 my-2 h-px w-full" />
+              <div className="bg-hairline my-2 h-px w-full" />
 
               <div className="flex flex-col gap-1">
                 {primaryNav.map((item, idx) => (
@@ -155,7 +156,7 @@ export function Nav() {
                     onClick={() => scrollTo(item.id)}
                     className="group flex items-center justify-between py-2 text-left"
                   >
-                    <span className="font-heading text-text-primary group-hover:text-accent text-xl font-medium transition-colors">
+                    <span className="font-heading text-text group-hover:text-accent text-xl font-medium transition-colors">
                       {item.label}
                     </span>
                     <ArrowRight
@@ -166,15 +167,15 @@ export function Nav() {
                 ))}
 
                 <button
-                  onClick={() => scrollTo("contact")}
-                  className="group border-border-strong/20 mt-4 flex items-center justify-between border-t pt-4 text-left"
+                  onClick={() => scrollTo(navCta.id)}
+                  className="group border-hairline mt-4 flex items-center justify-between border-t pt-4 text-left"
                 >
-                  <span className="text-text-primary group-hover:text-accent text-lg font-medium transition-colors">
-                    Get in touch
+                  <span className="text-text group-hover:text-accent text-lg font-medium transition-colors">
+                    {navCta.label}
                   </span>
                   <ArrowUpRight
                     size={16}
-                    className="text-text-secondary group-hover:text-accent transition-colors"
+                    className="text-text-muted group-hover:text-accent transition-colors"
                   />
                 </button>
               </div>
