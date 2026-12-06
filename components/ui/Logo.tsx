@@ -64,4 +64,4 @@ export function LogoWordmark({ className }: { className?: string }) {
       </g>
     </svg>
   );
-}
+}
