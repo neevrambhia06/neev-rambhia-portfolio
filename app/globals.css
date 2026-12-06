@@ -114,11 +114,11 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* Anchor jumps clear the fixed nav. */
+    /* Anchor jumps clear the fixed nav. No scrollbar-gutter here: where
+       scrollbars overlay or are hidden, a reserved gutter shows as a bare
+       strip down the right edge. lockScroll keeps the space while the menu
+       is open instead. */
     scroll-padding-top: var(--nav-height);
-    /* Locking scroll (the menu) hides the scrollbar; keep its
-       space so the page doesn't jump sideways. */
-    scrollbar-gutter: stable;
     @apply font-sans;
   }
 
@@ -240,10 +240,25 @@
   }
 }
 
-/* Reveal (components/ui/Reveal.tsx) hides content that starts below the fold
-   until it scrolls in. Print and save-as-PDF get all of it. */
+/* LineReveal (components/ui/LineReveal.tsx): words wait 0.6em low and
+   transparent, then rise in a line at a time, 70ms apart. --line is set
+   on each word as the reveal starts. */
+[data-line-reveal="waiting"] [data-word] {
+  opacity: 0;
+  transform: translateY(0.6em);
+}
+[data-line-reveal="revealing"] [data-word] {
+  transition:
+    opacity 0.8s var(--ease-expo),
+    transform 0.8s var(--ease-expo);
+  transition-delay: calc(var(--line, 0) * 70ms);
+}
+
+/* Reveal and LineReveal hide content that starts below the fold until it
+   scrolls in. Print and save-as-PDF get all of it. */
 @media print {
-  [data-reveal] {
+  [data-reveal],
+  [data-word] {
     opacity: 1 !important;
     transform: none !important;
   }

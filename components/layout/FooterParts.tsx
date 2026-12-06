@@ -11,50 +11,15 @@ import {
 import { profile } from "@/content/profile";
 import { firstChapter } from "@/lib/chapters";
 import { scrollToChapter } from "@/components/providers/SmoothScrollProvider";
+import { LocalClock } from "@/components/ui/LocalClock";
 
-const { timeZone, city, country, zoneLabel } = profile.location;
+const { city, country, zoneLabel } = profile.location;
 
-const clock = new Intl.DateTimeFormat("en-GB", {
-  timeZone,
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-});
-
-/**
- * "thane, in · 12:37 ist", ticking on the minute. Client-only: the page is
- * static, so a server-rendered time would be the build's. Shows --:-- until
- * hydration.
- */
+/** "thane, in · 12:37 ist", ticking on the minute. */
 export function LocalTime() {
-  const [now, setNow] = useState<Date | null>(null);
-
-  useEffect(() => {
-    let interval: number | undefined;
-    const tick = () => setNow(new Date());
-    tick();
-    // Line up with the minute, then tick every 60 seconds.
-    const timeout = window.setTimeout(
-      () => {
-        tick();
-        interval = window.setInterval(tick, 60_000);
-      },
-      60_000 - (Date.now() % 60_000)
-    );
-    return () => {
-      window.clearTimeout(timeout);
-      window.clearInterval(interval);
-    };
-  }, []);
-
   return (
     <p>
-      {city.toLowerCase()}, {country.toLowerCase()} ·{" "}
-      {now ? (
-        <time dateTime={now.toISOString()}>{clock.format(now)}</time>
-      ) : (
-        "--:--"
-      )}{" "}
+      {city.toLowerCase()}, {country.toLowerCase()} · <LocalClock />{" "}
       {zoneLabel.toLowerCase()}
     </p>
   );

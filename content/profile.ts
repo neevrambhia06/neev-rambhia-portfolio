@@ -5,6 +5,8 @@ export type Education = {
   affiliation?: string;
   period: string;
   current?: boolean;
+  /** Compact forms for tight spots, such as the dossier card. */
+  short: { degree: string; institution: string; period: string };
 };
 
 export type HeroStat = {
@@ -28,6 +30,10 @@ export type Profile = {
   nowBuilding: string;
   /** The two figures under the hero's "now building" widget. */
   heroStats: HeroStat[];
+  /** The dossier card's "focus" row, joined with " · ". */
+  focus: string[];
+  /** The dossier card's "status" row. `open` lights the Flame Orange dot. */
+  availability: { open: boolean; label: string };
   tagline: string;
   aboutHeadline: string;
   bio: string[];
@@ -67,6 +73,8 @@ export const profile: Profile = {
     { value: "Top 10", label: "Buildathon 2026" },
     { value: "15–20 s", label: "Voltpark bookings" },
   ],
+  focus: ["AI systems", "full-stack products"],
+  availability: { open: true, label: "available for new roles" },
   tagline:
     "Engineering intelligent systems and robust software products from first principles.",
   aboutHeadline:
@@ -104,11 +112,21 @@ export const profile: Profile = {
       affiliation: "University of Mumbai",
       period: "Class of 2028",
       current: true,
+      short: {
+        degree: "B.E. AI & ML",
+        institution: "A.P. Shah Institute of Technology",
+        period: "class of 2028",
+      },
     },
     {
       degree: "Diploma in Computer Engineering",
       institution: "Shri Bhagubhai Mafatlal Polytechnic",
       period: "Sep 2022 – Jun 2025",
+      short: {
+        degree: "Diploma in Computer Engineering",
+        institution: "SBMP",
+        period: "2022–2025",
+      },
     },
   ],
   certifications: [

@@ -109,11 +109,18 @@ export function lockScroll() {
   const wasStopped = lenis?.isStopped ?? false;
   const root = document.documentElement;
   const previousOverflow = root.style.overflow;
+  const previousGutter = root.style.scrollbarGutter;
   lenis?.stop();
+  // A classic scrollbar takes up room: hold that room while it's hidden, so
+  // the page doesn't jump sideways. Overlay scrollbars take none.
+  if (window.innerWidth > root.clientWidth) {
+    root.style.scrollbarGutter = "stable";
+  }
   // Lenis only blocks wheel input; this blocks touch, keys and the scrollbar.
   root.style.overflow = "hidden";
   return () => {
     root.style.overflow = previousOverflow;
+    root.style.scrollbarGutter = previousGutter;
     if (!wasStopped) lenis?.start();
   };
 }

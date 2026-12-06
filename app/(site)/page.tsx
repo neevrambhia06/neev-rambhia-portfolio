@@ -1,6 +1,6 @@
 import { Intro } from "@/components/sections/Intro";
 import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
+import { Dossier } from "@/components/sections/Dossier";
 import type { Metadata } from "next";
 import { jsonLdScript, pageMetadata, personJsonLd } from "@/lib/metadata";
 
@@ -27,7 +27,7 @@ export default function HomePage() {
       />
       <Intro />
       <Hero />
-      <About />
+      <Dossier />
       <FeaturedProjects />
       <ExperienceTimeline />
       <Hackathon />
