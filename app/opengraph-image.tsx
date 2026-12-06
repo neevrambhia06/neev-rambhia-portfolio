@@ -8,11 +8,6 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
-  const roles = profile.role
-    .split("•")
-    .map((r) => r.trim())
-    .filter(Boolean);
-
   return new ImageResponse(
     <div
       style={{
@@ -52,21 +47,7 @@ export default function OpengraphImage() {
             color: palette.textMuted,
           }}
         >
-          {roles.map((role, i) => (
-            <div key={role} style={{ display: "flex", alignItems: "center" }}>
-              {i > 0 && (
-                <div
-                  style={{
-                    width: 10,
-                    height: 10,
-                    backgroundColor: palette.accent,
-                    margin: "0 22px",
-                  }}
-                />
-              )}
-              {role}
-            </div>
-          ))}
+          {profile.role}
         </div>
       </div>
 

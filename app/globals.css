@@ -116,7 +116,7 @@
     scroll-behavior: smooth;
     /* Anchor jumps clear the fixed nav. */
     scroll-padding-top: var(--nav-height);
-    /* Locking scroll (the menu, the hero) hides the scrollbar; keep its
+    /* Locking scroll (the menu) hides the scrollbar; keep its
        space so the page doesn't jump sideways. */
     scrollbar-gutter: stable;
     @apply font-sans;
@@ -205,6 +205,13 @@
   }
 }
 
+/* The hero portrait fades out from halfway down, into the wordmark. Only the
+   mask's alpha counts, so black here is not a colour on screen. */
+@utility portrait-fade {
+  -webkit-mask-image: linear-gradient(to bottom, black 45%, transparent 92%);
+  mask-image: linear-gradient(to bottom, black 45%, transparent 92%);
+}
+
 /* Flame glow for an empty, aria-hidden layer behind content. */
 @utility flame-glow {
   background-image: radial-gradient(
@@ -240,22 +247,6 @@
     opacity: 1 !important;
     transform: none !important;
   }
-}
-
-/* Hero entrance: plain CSS so it starts at first paint, before hydration. */
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(1.5rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.hero-rise {
-  animation: hero-rise 0.8s var(--ease-expo) both;
 }
 
 /* Featured projects: emphasise the centred card. Progressive enhancement, no JS. */

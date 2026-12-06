@@ -7,9 +7,27 @@ export type Education = {
   current?: boolean;
 };
 
+export type HeroStat = {
+  /** The figure, set large: "Top 10". */
+  value: string;
+  /** What it counts: "Buildathon 2026". */
+  label: string;
+};
+
 export type Profile = {
   name: string;
   role: string;
+  /** The hero's h1. `accent` is its last word or phrase, set in Flame Orange. */
+  headline: { text: string; accent: string };
+  /**
+   * Site-relative path to the hero portrait in public/. Until the file
+   * exists the hero shows a placeholder panel.
+   */
+  portrait: { src: string; alt: string };
+  /** Slug (content/projects.ts) of the project in the hero's "now building" widget. */
+  nowBuilding: string;
+  /** The two figures under the hero's "now building" widget. */
+  heroStats: HeroStat[];
   tagline: string;
   aboutHeadline: string;
   bio: string[];
@@ -38,7 +56,17 @@ export type Profile = {
 
 export const profile: Profile = {
   name: "Neev Rambhia",
-  role: "AI/ML Engineer • Full-Stack Developer • Product Builder",
+  role: "AI/ML engineer building full-stack AI products",
+  headline: { text: "clarity first. then the system.", accent: "system." },
+  portrait: {
+    src: "/portrait.jpg",
+    alt: "Neev Rambhia, lit from behind in orange, looking at the camera",
+  },
+  nowBuilding: "codeatlas",
+  heroStats: [
+    { value: "Top 10", label: "Buildathon 2026" },
+    { value: "15–20 s", label: "Voltpark bookings" },
+  ],
   tagline:
     "Engineering intelligent systems and robust software products from first principles.",
   aboutHeadline:

@@ -45,12 +45,6 @@ function LenisBridge() {
 }
 
 /**
- * The hero holds scrolling (Lenis stopped, body overflow hidden) until it's
- * released; navigating or locking for the menu releases it first.
- */
-const releaseHero = () => window.dispatchEvent(new Event("hero:unlock"));
-
-/**
  * Scroll the home page to a chapter, clearing the fixed nav, then move focus
  * there so keyboard and screen-reader users carry on from the chapter.
  * Chapter 00 is the top of the page. Does nothing for a chapter that isn't on
@@ -60,8 +54,6 @@ export function scrollToChapter(
   id: ChapterId,
   { instant = false }: { instant?: boolean } = {}
 ) {
-  releaseHero();
-
   const element = document.getElementById(id);
   const isTop = id === firstChapter.id;
   if (!element && !isTop) return;
@@ -113,9 +105,6 @@ export function focusChapter(id: ChapterId) {
  * puts back what it found.
  */
 export function lockScroll() {
-  // Otherwise focus moving into the menu releases the hero mid-lock, which
-  // restarts Lenis behind the menu.
-  releaseHero();
   const lenis = rootLenis;
   const wasStopped = lenis?.isStopped ?? false;
   const root = document.documentElement;
@@ -161,12 +150,9 @@ export function useChapterHash(pathname: string) {
         focusChapter(hash);
       }
     };
-    // A frame late: the page's mount effects run after the nav's, among them
-    // the hero's lock, which would undo a scroll made before it listens.
-    const frame = requestAnimationFrame(arrive);
+    arrive();
     window.addEventListener("hashchange", arrive);
     return () => {
-      cancelAnimationFrame(frame);
       window.removeEventListener("hashchange", arrive);
     };
   }, [pathname]);

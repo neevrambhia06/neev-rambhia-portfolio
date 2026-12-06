@@ -37,6 +37,12 @@ const variants: Record<Variant, string> = {
   accent: "border-transparent bg-accent text-bg hover:bg-text",
 };
 
+/** Button styles for a link component Button can't render (ChapterLink). */
+export const buttonClasses = (
+  variant: Variant = "primary",
+  className?: string
+) => cn(base, variants[variant], className);
+
 /**
  * Site pages go through next/link. Other sites, and files in public/ such as
  * /resume.pdf (next/link would try to route them), are plain anchors.
@@ -53,7 +59,7 @@ export function Button({
   className,
   ...props
 }: ButtonProps) {
-  const classes = cn(base, variants[variant], className);
+  const classes = buttonClasses(variant, className);
   const element =
     props.href === undefined ? (
       <button className={classes} {...props} type={props.type ?? "button"} />
