@@ -232,3 +232,11 @@ html[data-skip-preloader] [data-preloader] {
 @media (prefers-reduced-motion: reduce) {
   .hero-grid-drift { animation: none; }
 }
+
+/* Featured projects: emphasise the centred card. Progressive enhancement, no JS. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .project-slide { animation: slide-focus linear both; animation-timeline: view(inline); }
+    @keyframes slide-focus { 0%, 100% { transform: scale(0.92); opacity: 0.6; } 50% { transform: scale(1); opacity: 1; } }
+  }
+}

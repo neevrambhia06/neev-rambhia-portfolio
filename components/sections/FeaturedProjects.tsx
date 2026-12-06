@@ -1,16 +1,9 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { TextLink } from "@/components/ui/TextLink";
+import { Reveal } from "@/components/ui/Reveal";
+import { CarouselControls } from "@/components/ui/CarouselControls";
 import { projects } from "@/content/projects";
-
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { EffectCoverflow, Pagination, Mousewheel } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/effect-coverflow';
-import 'swiper/css/pagination';
 
 export function FeaturedProjects() {
   const featured = projects.filter((project) => project.featured);
@@ -33,53 +26,17 @@ export function FeaturedProjects() {
           </p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-10%" }}
-          transition={{ duration: 0.7 }}
-          className="w-full relative px-0 md:px-8"
-        >
-          {/* Swiper Custom Styles via Tailwind arbitrary values in globals or inline */}
-          <style dangerouslySetInnerHTML={{
-            __html: `
-              .swiper-pagination-bullet { background: var(--text-muted); opacity: 0.5; }
-              .swiper-pagination-bullet-active { background: var(--accent); opacity: 1; }
-              .swiper-3d .swiper-slide-shadow-left,
-              .swiper-3d .swiper-slide-shadow-right { background-image: none !important; }
-              .swiper { touch-action: pan-y !important; }
-            `
-          }} />
-
-          <Swiper
-            effect={'coverflow'}
-            grabCursor={true}
-            centeredSlides={true}
-            slidesPerView={1.1}
-            breakpoints={{
-              640: { slidesPerView: 1.5 },
-              1024: { slidesPerView: 2 },
-            }}
-            coverflowEffect={{
-              rotate: 5,
-              stretch: 0,
-              depth: 100,
-              modifier: 2,
-              slideShadows: false,
-            }}
-            mousewheel={{
-              forceToAxis: true,
-              releaseOnEdges: true,
-            }}
-            touchStartPreventDefault={false}
-            touchMoveStopPropagation={false}
-            passiveListeners={true}
-            pagination={{ clickable: true, dynamicBullets: true }}
-            modules={[EffectCoverflow, Pagination, Mousewheel]}
-            className="w-full pb-16 pt-8"
+        <Reveal y={40} duration={0.7} className="@container w-full relative px-0 md:px-8">
+          <div
+            id="projects-track"
+            role="region"
+            aria-label="Featured projects"
+            tabIndex={0}
+            data-lenis-prevent-wheel
+            className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pt-8 pb-10 px-[13%] sm:px-[17%] lg:px-[25%] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:scroll-auto"
           >
             {featured.map((project, index) => (
-              <SwiperSlide key={project.slug} className="h-auto">
+              <div key={project.slug} className="project-slide snap-center shrink-0 w-[74cqw] sm:w-[66cqw] lg:w-[50cqw]">
                 <article
                   className="group relative h-full flex flex-col border border-border bg-bg-elevated rounded-2xl overflow-hidden shadow-card transition-all duration-500 hover:shadow-card-hover"
                 >
@@ -132,10 +89,12 @@ export function FeaturedProjects() {
                     </div>
                   </div>
                 </article>
-              </SwiperSlide>
+              </div>
             ))}
-          </Swiper>
-        </motion.div>
+          </div>
+
+          <CarouselControls targetId="projects-track" label="Featured projects controls" />
+        </Reveal>
 
       </div>
     </section>
