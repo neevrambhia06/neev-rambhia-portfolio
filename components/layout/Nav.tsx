@@ -32,11 +32,18 @@ export function Nav() {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
+  // Last value passed to setHasScrolled, so scroll events only re-render when it flips.
+  const hasScrolledRef = useRef(false);
+
   useEffect(() => {
     const handleScroll = () => {
-      setHasScrolled(window.scrollY > 20);
+      const next = window.scrollY > 20;
+      if (next === hasScrolledRef.current) return;
+      hasScrolledRef.current = next;
+      setHasScrolled(next);
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll(); // A page loaded mid-scroll starts in the right state.
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 

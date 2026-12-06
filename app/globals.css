@@ -217,3 +217,18 @@
 html[data-skip-preloader] [data-preloader] {
   display: none;
 }
+
+/* Hero sub-grid drift: one 4rem tile per loop, on the compositor. */
+@keyframes hero-grid-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(4rem, 4rem, 0); }
+}
+
+.hero-grid-drift {
+  animation: hero-grid-drift 20s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-grid-drift { animation: none; }
+}

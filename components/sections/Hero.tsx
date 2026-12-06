@@ -107,16 +107,8 @@ export function Hero() {
           />
           
           {/* Secondary Sub-grid (Animated Drift) */}
-          <motion.div 
-            className="absolute inset-0 opacity-[0.03]"
-            animate={prefersReducedMotion ? {} : {
-              backgroundPosition: ["0px 0px", "64px 64px"],
-            }}
-            transition={{
-              duration: 20,
-              repeat: Infinity,
-              ease: "linear"
-            }}
+          <div 
+            className="absolute -top-16 -left-16 right-0 bottom-0 opacity-[0.03] hero-grid-drift"
             style={{ 
               backgroundImage: `
                 linear-gradient(to right, var(--text-primary) 1px, transparent 1px), 
