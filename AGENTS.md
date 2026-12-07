@@ -8,7 +8,7 @@ Rules for any coding agent in this repo: a Next.js 15 (App Router) + Tailwind v4
 - Type: Outfit (display/headings), Inter (body), JetBrains Mono (chapter counters, labels). Headings lowercase where the design says so.
 - Structure: the home page is numbered chapters 00–09; every section has an id, an eyebrow `0N / 09 <name>` in mono, and a lowercase h2.
   - Chapters live in `lib/chapters.ts`. A chapter with `enabled: false` (writing, until R8 has posts) is hidden from the nav counter, menu and footer, but keeps its number.
-  - Temporary: the GitHub section (`components/sections/GitHubOpenSource.tsx`) carries the id `numbers`. R4's Numbers chapter takes that id over, and the GitHub section is removed in R10.
+  - The old GitHub section (`components/sections/GitHubOpenSource.tsx`) has no chapter id since R4's Numbers chapter took `numbers` over; it is removed in R10.
 - Glass: one recipe only (the `glass` utility in `globals.css`).
 - Motion: Framer Motion + Lenis only. Do not add GSAP, anime.js or other animation libraries. Every animation has a still fallback under prefers-reduced-motion (use `useReducedMotion`), and nothing hides content from screen readers or keyboard users. No scroll-jacking beyond the one pinned carousel.
 - UI components copied from reactbits.dev, 21st.dev, skiper-ui.com, reui.io or ui.watermelon.sh go in `components/ui` as single files, restyled to these tokens, with their dependencies checked first. Never install a whole kit.

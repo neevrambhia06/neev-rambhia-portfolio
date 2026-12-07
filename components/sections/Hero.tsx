@@ -99,16 +99,18 @@ export function Hero() {
             </Link>
           )}
           <ul className="divide-hairline border-hairline divide-y border-y">
-            {profile.heroStats.map((stat) => (
-              <li key={stat.label} className="py-4">
-                <p className="font-heading text-h2 leading-none font-bold tracking-tight">
-                  {stat.value}
-                </p>
-                <p className="text-label text-text-muted mt-2 font-mono">
-                  {stat.label}
-                </p>
-              </li>
-            ))}
+            {profile.stats
+              .filter((stat) => stat.heroLabel)
+              .map((stat) => (
+                <li key={stat.value} className="py-4">
+                  <p className="font-heading text-h2 leading-none font-bold tracking-tight">
+                    {stat.value}
+                  </p>
+                  <p className="text-label text-text-muted mt-2 font-mono">
+                    {stat.heroLabel}
+                  </p>
+                </li>
+              ))}
           </ul>
         </div>
       </div>

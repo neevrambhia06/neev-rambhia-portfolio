@@ -9,11 +9,16 @@ export type Education = {
   short: { degree: string; institution: string; period: string };
 };
 
-export type HeroStat = {
-  /** The figure, set large: "Top 10". */
+export type Stat = {
+  /**
+   * The figure, set large: "Top 10", "15–20 s". A plain number ("1,000")
+   * counts up in chapter 04.
+   */
   value: string;
-  /** What it counts: "Buildathon 2026". */
+  /** What it counts, under the figure in chapter 04. */
   label: string;
+  /** Shorter label for the hero widget. Only the stats it shows have one. */
+  heroLabel?: string;
 };
 
 export type Profile = {
@@ -28,8 +33,8 @@ export type Profile = {
   portrait: { src: string; alt: string };
   /** Slug (content/projects.ts) of the project in the hero's "now building" widget. */
   nowBuilding: string;
-  /** The two figures under the hero's "now building" widget. */
-  heroStats: HeroStat[];
+  /** Chapter 04's figures; those with a heroLabel also sit in the hero. */
+  stats: Stat[];
   /** The dossier card's "focus" row, joined with " · ". */
   focus: string[];
   /** The dossier card's "status" row. `open` lights the Flame Orange dot. */
@@ -69,9 +74,19 @@ export const profile: Profile = {
     alt: "Neev Rambhia, lit from behind in orange, looking at the camera",
   },
   nowBuilding: "codeatlas",
-  heroStats: [
-    { value: "Top 10", label: "Buildathon 2026" },
-    { value: "15–20 s", label: "Voltpark bookings" },
+  stats: [
+    {
+      value: "Top 10",
+      label: "Buildathon 2026, with CodeAtlas",
+      heroLabel: "Buildathon 2026",
+    },
+    {
+      value: "15–20 s",
+      label: "Voltpark booking confirmation",
+      heroLabel: "Voltpark bookings",
+    },
+    { value: "1,000", label: "payroll records automated" },
+    { value: "100", label: "concurrent users across 5 role tiers" },
   ],
   focus: ["AI systems", "full-stack products"],
   availability: { open: true, label: "available for new roles" },

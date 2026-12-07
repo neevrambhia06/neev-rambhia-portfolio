@@ -1,12 +1,12 @@
 import { Intro } from "@/components/sections/Intro";
 import { Hero } from "@/components/sections/Hero";
 import { Dossier } from "@/components/sections/Dossier";
+import { Numbers } from "@/components/sections/Numbers";
 import type { Metadata } from "next";
 import { jsonLdScript, pageMetadata, personJsonLd } from "@/lib/metadata";
 
 import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
 import { ExperienceTimeline } from "@/components/sections/ExperienceTimeline";
-import { Hackathon } from "@/components/sections/Hackathon";
 import { TechStack } from "@/components/sections/TechStack";
 import { GitHubOpenSource } from "@/components/sections/GitHubOpenSource";
 import { Contact } from "@/components/sections/Contact";
@@ -29,8 +29,8 @@ export default function HomePage() {
       <Hero />
       <Dossier />
       <FeaturedProjects />
+      <Numbers />
       <ExperienceTimeline />
-      <Hackathon />
       <TechStack />
       <GitHubOpenSource />
       <Contact />

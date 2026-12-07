@@ -46,7 +46,6 @@ export async function GitHubOpenSource() {
 
   return (
     <section
-      id="numbers"
       aria-labelledby="github-heading"
       className="bg-bg border-hairline relative border-t py-32"
     >
