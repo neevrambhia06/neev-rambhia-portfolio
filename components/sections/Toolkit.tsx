@@ -1,6 +1,14 @@
 import Image from "next/image";
-import { Blocks, CodeXml, Cpu, Database, type LucideIcon } from "lucide-react";
-import { toolGroups, tools, type ToolGroup } from "@/content/techstack";
+import {
+  Blocks,
+  Brain,
+  Cloud,
+  CodeXml,
+  Cpu,
+  Database,
+  type LucideIcon,
+} from "lucide-react";
+import { toolGroups, toolRows, type ToolGroup } from "@/content/techstack";
 import { chip } from "@/components/ui/Badge";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Marquee } from "@/components/ui/Marquee";
@@ -9,20 +17,20 @@ import { existsInPublic } from "@/lib/public-files";
 
 /** Stand-ins until the 3D icons land in public/icons/<id>.png. */
 const fallbackIcons: Record<ToolGroup["id"], LucideIcon> = {
+  "ai-ml": Brain,
   languages: CodeXml,
   frameworks: Blocks,
   data: Database,
+  cloud: Cloud,
   hardware: Cpu,
 };
 
 /**
- * Chapter 06. The four groups as cards (stacked, 2×2 from md, a row from
- * lg), then the everyday tools in two marquee rows running opposite ways,
- * full bleed.
+ * Chapter 06. The six groups as cards (stacked, two columns from md, three
+ * from lg, equal height in each row), then the everyday tools in two marquee
+ * rows running opposite ways, full bleed.
  */
 export function Toolkit() {
-  const half = Math.ceil(tools.length / 2);
-
   return (
     <section id="toolkit" className="bg-bg relative w-full py-24 md:py-32">
       <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
@@ -31,7 +39,7 @@ export function Toolkit() {
 
         <ul
           role="list"
-          className="mt-12 grid gap-4 md:mt-16 md:grid-cols-2 lg:grid-cols-4"
+          className="mt-12 grid gap-4 md:mt-16 md:grid-cols-2 lg:grid-cols-3"
         >
           {toolGroups.map((group) => (
             <GroupCard key={group.id} group={group} />
@@ -40,8 +48,8 @@ export function Toolkit() {
       </div>
 
       <MarqueeGroup title="everyday tools" className="mt-16 md:mt-24">
-        <Marquee items={tools.slice(0, half)} />
-        <Marquee items={tools.slice(half)} reverse />
+        <Marquee items={toolRows[0]} />
+        <Marquee items={toolRows[1]} reverse />
       </MarqueeGroup>
     </section>
   );
