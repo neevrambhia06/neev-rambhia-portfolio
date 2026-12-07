@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/metadata";
 import { projects } from "@/content/projects";
+import { getAllPosts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
@@ -29,5 +30,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...routes, ...projectRoutes];
+  // The blog, while it has published posts (drafts never appear).
+  const posts = getAllPosts();
+  const blogRoutes = posts.length
+    ? [
+        {
+          url: `${baseUrl}/blog`,
+          lastModified: new Date(`${posts[0].date}T00:00:00Z`),
+          changeFrequency: "weekly" as const,
+          priority: 0.8,
+        },
+        ...posts.map((post) => ({
+          url: `${baseUrl}/blog/${post.slug}`,
+          lastModified: new Date(`${post.date}T00:00:00Z`),
+          changeFrequency: "yearly" as const,
+          priority: 0.7,
+        })),
+      ]
+    : [];
+
+  return [...routes, ...projectRoutes, ...blogRoutes];
 }

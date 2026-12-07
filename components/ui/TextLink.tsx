@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
+/**
+ * A link stretched over its positioned card or row (an ::after layer), with
+ * the focus ring drawn on that layer. Add `after:rounded-*` to match the card.
+ */
+export const stretchedLink =
+  "after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-accent";
+
 type TextLinkProps = {
   href: string;
   external?: boolean;

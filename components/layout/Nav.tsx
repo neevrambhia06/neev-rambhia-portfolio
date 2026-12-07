@@ -4,7 +4,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { profile } from "@/content/profile";
-import { type ChapterId, enabledChapters, getChapter } from "@/lib/chapters";
+import {
+  type ChapterId,
+  type EnabledChapter,
+  getChapter,
+} from "@/lib/chapters";
 import { duration, ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
@@ -21,13 +25,16 @@ import {
  * Keeps the last one while a section between chapters passes; null on other
  * pages.
  */
-function useActiveChapter(pathname: string) {
+function useActiveChapter(
+  pathname: string,
+  chapters: readonly EnabledChapter[]
+) {
   const [active, setActive] = useState<ChapterId | null>(null);
 
   useEffect(() => {
     const elements =
       pathname === "/"
-        ? enabledChapters.flatMap((chapter) => {
+        ? chapters.flatMap((chapter) => {
             const element = document.getElementById(chapter.id);
             return element ? [element] : [];
           })
@@ -46,16 +53,21 @@ function useActiveChapter(pathname: string) {
     );
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
-  }, [pathname]);
+  }, [pathname, chapters]);
 
   return active;
 }
 
-export function Nav() {
+export function Nav({
+  chapters,
+}: {
+  /** The chapters to show, from the root layout (enabledChapters). */
+  chapters: readonly EnabledChapter[];
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const activeChapter = useActiveChapter(pathname);
+  const activeChapter = useActiveChapter(pathname, chapters);
   useChapterHash(pathname);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const releaseScroll = useRef<(() => void) | null>(null);
@@ -138,7 +150,13 @@ export function Nav() {
       </div>
 
       <AnimatePresence>
-        {menuOpen && <Menu activeChapter={activeChapter} onClose={closeMenu} />}
+        {menuOpen && (
+          <Menu
+            chapters={chapters}
+            activeChapter={activeChapter}
+            onClose={closeMenu}
+          />
+        )}
       </AnimatePresence>
     </header>
   );

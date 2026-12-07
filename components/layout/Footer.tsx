@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { profile } from "@/content/profile";
-import { type ChapterId, getChapter, isEnabledChapter } from "@/lib/chapters";
+import { hasPosts, visibleChapters } from "@/lib/blog";
+import { type ChapterId, getChapter } from "@/lib/chapters";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PlainLink } from "@/components/ui/PlainLink";
 import { ChapterLink } from "@/components/layout/ChapterLink";
@@ -12,7 +13,8 @@ import {
 
 const FOOTER: ChapterId = "footer";
 
-const chapterLinks = ["work", "journey", "writing"].filter(isEnabledChapter);
+/** The chapters linked under "pages", when they're shown. */
+const linkedChapters: readonly ChapterId[] = ["work", "journey", "writing"];
 
 const socials = [
   { label: "github", href: profile.links.github },
@@ -30,6 +32,10 @@ const link =
  */
 export function Footer() {
   const headingId = `${FOOTER}-heading`;
+  const showBlog = hasPosts();
+  const chapterLinks = visibleChapters()
+    .map((chapter) => chapter.id)
+    .filter((id) => linkedChapters.includes(id));
 
   return (
     <footer
@@ -61,6 +67,14 @@ export function Footer() {
                   <span className="sr-only"> (all case studies)</span>
                 </Link>
               </li>
+              {showBlog && (
+                <li>
+                  <Link href="/blog" className={link}>
+                    ./blog
+                    <span className="sr-only"> (all posts)</span>
+                  </Link>
+                </li>
+              )}
               <li>
                 <PlainLink href={profile.links.resume} className={link}>
                   ./resume

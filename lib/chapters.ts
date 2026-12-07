@@ -14,8 +14,9 @@ export type Chapter = {
   /**
    * False while the chapter has no section on the home page: it is left out
    * of the nav counter, the menu and the footer, so nothing links to it.
+   * "with-posts": shown only while content/blog has a published post.
    */
-  enabled: boolean;
+  enabled: boolean | "with-posts";
   /** Anchors from before the chapters ("/#projects"), redirected here. */
   aliases?: readonly string[];
 };
@@ -58,29 +59,31 @@ export const chapters = [
     enabled: true,
     aliases: ["tech-stack"],
   },
-  // R8 turns this on once there are posts.
-  { id: "writing", number: 7, title: "writing", enabled: false },
+  { id: "writing", number: 7, title: "writing", enabled: "with-posts" },
   { id: "contact", number: 8, title: "contact", enabled: true },
   { id: "footer", number: 9, title: "sign-off", enabled: true },
 ] as const satisfies readonly Chapter[];
 
 type ChapterEntry = (typeof chapters)[number];
-type EnabledChapter = Extract<ChapterEntry, { enabled: true }>;
+export type EnabledChapter = Exclude<ChapterEntry, { enabled: false }>;
 
 export type ChapterId = ChapterEntry["id"];
 /** Only these can be linked to; flipping `enabled` widens it. */
 export type EnabledChapterId = EnabledChapter["id"];
 
-/** The chapters to show and link to: the counter, the menu, the footer. */
-export const enabledChapters = chapters.filter(
-  (chapter): chapter is EnabledChapter => chapter.enabled
-);
+/**
+ * The chapters to show and link to: the counter, the menu, the footer.
+ * `hasPosts` comes from lib/blog (server only), so client components get
+ * this list as a prop from the root layout.
+ */
+export const enabledChapters = (hasPosts: boolean) =>
+  chapters.filter(
+    (chapter): chapter is EnabledChapter =>
+      chapter.enabled === true || (chapter.enabled === "with-posts" && hasPosts)
+  );
 
 export const isChapterId = (id: string): id is ChapterId =>
   chapters.some((chapter) => chapter.id === id);
-
-export const isEnabledChapter = (id: string): id is EnabledChapterId =>
-  enabledChapters.some((chapter) => chapter.id === id);
 
 /** The chapter an old anchor ("projects") now lives at ("work"), if any. */
 export const chapterForAlias = (alias: string): ChapterId | undefined =>

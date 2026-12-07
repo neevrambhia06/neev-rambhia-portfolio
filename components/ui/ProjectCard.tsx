@@ -4,6 +4,7 @@ import type { Project } from "@/content/projects";
 import { CardMedia } from "@/components/ui/ProjectCarousel";
 import { PlainLink } from "@/components/ui/PlainLink";
 import { ProjectCover } from "@/components/ui/ProjectCover";
+import { stretchedLink } from "@/components/ui/TextLink";
 import { chip } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
 
@@ -113,7 +114,10 @@ export function ProjectCard({
           <Link
             href={`/projects/${slug}`}
             draggable={false}
-            className="text-label text-text hover:text-accent ease-expo focus-visible:after:outline-accent inline-flex min-h-11 items-center gap-1.5 font-mono transition-colors duration-200 after:absolute after:inset-0 after:rounded-3xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px]"
+            className={cn(
+              stretchedLink,
+              "text-label text-text hover:text-accent ease-expo inline-flex min-h-11 items-center gap-1.5 font-mono transition-colors duration-200 after:rounded-3xl"
+            )}
           >
             case study<span className="sr-only">: {title}</span>
             <ArrowRight aria-hidden="true" className="size-3.5" />

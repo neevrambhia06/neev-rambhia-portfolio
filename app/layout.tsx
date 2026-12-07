@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Viewport } from "next";
 import { fontBody, fontHeading, fontMono } from "@/lib/fonts";
+import { visibleChapters } from "@/lib/blog";
 import { introScript } from "@/lib/intro";
 import { defaultMetadata } from "@/lib/metadata";
 import { palette } from "@/lib/palette";
@@ -49,7 +50,7 @@ export default function RootLayout({
         </a>
         <MotionProvider>
           <SmoothScrollProvider>
-            <Nav />
+            <Nav chapters={visibleChapters()} />
             {children}
             <Footer />
             <Cursor />
