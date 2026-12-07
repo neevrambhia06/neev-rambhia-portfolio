@@ -2,8 +2,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { projects, type CaseStudySection } from "@/content/projects";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { ProjectCover } from "@/components/ui/ProjectCover";
+import {
+  projects,
+  type CaseStudy,
+  type CaseStudySection,
+} from "@/content/projects";
 import { jsonLdScript, pageMetadata, siteConfig } from "@/lib/metadata";
+import { hasCover, projectTag } from "@/lib/projects";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -26,24 +35,36 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
+/** The case study's parts, in reading order; each gets a numbered eyebrow. */
+const parts = [
+  "problem",
+  "solution",
+  "architecture",
+  "development",
+  "challenges",
+  "result",
+] as const satisfies readonly (keyof CaseStudy)[];
+
+/** Case-study body text: Inter at 1.125rem. */
+const bodyText = "text-[1.125rem] leading-[1.7]";
+
+/** Left rail for the eyebrow from lg, a 42rem reading column beside it. */
+const partGrid =
+  "border-hairline grid gap-6 border-t py-12 md:py-16 lg:grid-cols-[16rem_minmax(0,42rem)] lg:gap-x-12";
+
 function SectionText({ section }: { section: CaseStudySection }) {
-  if (!section) return null;
   return (
-    <div className="flex flex-col gap-4">
-      {section.body.map((p, i) => (
-        <p key={i} className="text-body-lg text-text-muted leading-relaxed">
-          {p}
+    <div className="text-text-muted space-y-5">
+      {section.body.map((paragraph, i) => (
+        <p key={i} className={bodyText}>
+          {paragraph}
         </p>
       ))}
       {section.bullets && (
-        <ul className="mt-4 space-y-3">
-          {section.bullets.map((b, i) => (
-            <li
-              key={i}
-              className="text-body-lg text-text-muted flex items-start gap-3"
-            >
-              <span className="text-accent mt-1.5 shrink-0 text-sm">✦</span>
-              <span>{b}</span>
+        <ul className="marker:text-text-muted list-disc space-y-3 pl-5">
+          {section.bullets.map((bullet, i) => (
+            <li key={i} className={bodyText}>
+              {bullet}
             </li>
           ))}
         </ul>
@@ -52,12 +73,22 @@ function SectionText({ section }: { section: CaseStudySection }) {
   );
 }
 
+/**
+ * A case study: header with the links out, the cover in a flame glow, the
+ * six parts under numbered eyebrows, any gallery images, then the next
+ * project (wrapping round to the first).
+ */
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
 
   const { caseStudy } = project;
+  const sections = parts.flatMap((id) =>
+    caseStudy[id] ? [{ id, section: caseStudy[id] }] : []
+  );
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const tag = projectTag(project.slug);
   const images =
     caseStudy.gallery?.filter((img): img is { alt: string; url: string } =>
       Boolean(img.url)
@@ -81,162 +112,100 @@ export default async function ProjectPage({ params }: Props) {
     <main
       id="main-content"
       tabIndex={-1}
-      className="bg-bg min-h-svh pb-32 outline-none"
+      className="bg-bg pb-24 outline-none md:pb-32"
     >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }}
       />
-      <header className="border-hairline bg-surface border-b px-6 pt-40 pb-24 sm:px-12 md:px-24">
-        <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-12 md:flex-row md:items-end">
-          <div className="max-w-3xl">
-            <Link
-              href="/#work"
-              className="text-text-muted hover:text-accent mb-12 inline-flex font-mono text-sm tracking-widest uppercase transition-colors"
-            >
-              ← Back to Selected Work
-            </Link>
-            <h1 className="font-heading text-text mb-6 text-5xl leading-none font-bold tracking-tight md:text-7xl">
-              {project.title}
-            </h1>
-            <p className="text-text-muted max-w-2xl text-xl leading-relaxed md:text-2xl">
-              {project.summary}
-            </p>
-          </div>
 
-          <div className="flex shrink-0 flex-col gap-4">
+      <header className="mx-auto w-full max-w-7xl px-5 pt-[calc(var(--nav-height)+2rem)] md:px-8 md:pt-[calc(var(--nav-height)+4rem)]">
+        <Link
+          href="/projects"
+          className="text-label text-text-muted hover:text-text ease-expo -ml-1 inline-flex min-h-11 items-center gap-1.5 px-1 font-mono transition-colors duration-200"
+        >
+          <ArrowLeft aria-hidden="true" className="size-3.5" />
+          all projects
+        </Link>
+        {tag && <p className="text-label text-accent mt-8 font-mono">{tag}</p>}
+        <h1 className={tag ? "mt-3" : "mt-8"}>{project.title}</h1>
+        <p className="text-body-lg text-text-muted mt-5 max-w-[42rem]">
+          {project.summary}
+        </p>
+        <ul aria-label="Built with" className="mt-6 flex flex-wrap gap-2">
+          {project.tech.map((name) => (
+            <li
+              key={name}
+              className="border-hairline text-text-muted rounded-full border px-[0.75em] py-[0.25em] font-mono text-[0.75rem]"
+            >
+              {name}
+            </li>
+          ))}
+        </ul>
+        {(project.links?.live || project.links?.github) && (
+          <div className="mt-8 flex flex-wrap gap-3">
             {project.links?.live && (
-              <a
-                href={project.links.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-text text-bg flex items-center justify-center gap-2 px-8 py-4 font-mono text-sm tracking-widest uppercase transition-opacity hover:opacity-80"
-              >
-                Live Deployment ↗
-              </a>
+              <ExternalButton href={project.links.live} variant="primary">
+                live site
+              </ExternalButton>
             )}
             {project.links?.github && (
-              <a
+              <ExternalButton
                 href={project.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border-hairline text-text hover:bg-hairline flex items-center justify-center gap-2 border px-8 py-4 font-mono text-sm tracking-widest uppercase transition-colors"
+                variant={project.links?.live ? "ghost" : "primary"}
               >
-                Source Repository ↗
-              </a>
+                github
+              </ExternalButton>
             )}
           </div>
-        </div>
+        )}
       </header>
 
-      <article className="mx-auto mt-24 w-full max-w-7xl px-6 sm:px-12 md:px-24">
-        {/* ── Split View: Context & Tech ── */}
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-24">
-          <div className="flex flex-col gap-24 lg:col-span-8">
-            {/* Problem & Solution */}
-            <div className="flex flex-col gap-16">
-              {caseStudy.problem && (
-                <section>
-                  <h2 className="font-heading text-text mb-6 text-3xl font-bold">
-                    The Problem
-                  </h2>
-                  <SectionText section={caseStudy.problem} />
-                </section>
-              )}
-              {caseStudy.solution && (
-                <section className="border-accent border-l-2 py-2 pl-8">
-                  <h2 className="font-heading text-text mb-6 text-2xl font-bold">
-                    The Solution
-                  </h2>
-                  <SectionText section={caseStudy.solution} />
-                </section>
-              )}
-            </div>
-
-            {/* Architecture Focus Banner */}
-            {caseStudy.architecture && (
-              <section className="bg-surface border-hairline group relative overflow-hidden rounded-lg border p-8 md:p-12">
-                <div className="bg-hairline absolute top-0 right-0 h-32 w-32 rounded-bl-[100px] transition-transform group-hover:scale-110" />
-                <h2 className="font-heading text-text mb-6 text-3xl font-bold">
-                  System Architecture
-                </h2>
-                <SectionText section={caseStudy.architecture} />
-              </section>
-            )}
-
-            {/* Development & Challenges */}
-            <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
-              {caseStudy.development && (
-                <section>
-                  <h2 className="font-heading text-text mb-6 text-2xl font-bold">
-                    Development
-                  </h2>
-                  <SectionText section={caseStudy.development} />
-                </section>
-              )}
-              {caseStudy.challenges && (
-                <section>
-                  <h2 className="font-heading text-text mb-6 text-2xl font-bold">
-                    Engineering Challenges
-                  </h2>
-                  <SectionText section={caseStudy.challenges} />
-                </section>
-              )}
-            </div>
-          </div>
-
-          {/* Sticky Sidebar: Tech Stack & Results */}
-          <aside className="flex flex-col gap-12 lg:col-span-4">
-            <div className="sticky top-32 flex flex-col gap-12">
-              {/* Tech Stack Tags */}
-              <section className="flex flex-col gap-6">
-                <h3 className="text-text font-mono text-sm tracking-widest uppercase">
-                  Technologies
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="bg-bg border-hairline text-text-muted rounded-md border px-3 py-1.5 font-mono text-xs uppercase"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </section>
-
-              {/* Business / Technical Results */}
-              {caseStudy.result && (
-                <section className="bg-accent/10 border-accent/20 rounded-lg border p-8">
-                  <h3 className="text-text mb-6 font-mono text-sm tracking-widest uppercase">
-                    Outcomes
-                  </h3>
-                  <div className="[&_p]:text-text-muted [&_li]:text-text-muted">
-                    <SectionText section={caseStudy.result} />
-                  </div>
-                </section>
-              )}
-            </div>
-          </aside>
+      <div className="relative mx-auto mt-12 w-full max-w-7xl px-5 md:mt-16 md:px-8">
+        <div
+          aria-hidden="true"
+          className="flame-glow pointer-events-none absolute inset-x-[15%] -top-[20%] h-[140%] opacity-25 blur-3xl"
+        />
+        <div className="border-hairline relative aspect-[16/10] overflow-hidden rounded-3xl border md:aspect-[21/9]">
+          <ProjectCover
+            project={project}
+            hasCover={hasCover(project)}
+            sizes="(min-width: 80rem) 76rem, 100vw"
+            priority
+          />
         </div>
+      </div>
 
-        {/* ── Full-Width Gallery ── */}
+      <article className="mx-auto mt-16 w-full max-w-7xl px-5 md:mt-24 md:px-8">
+        {sections.map(({ id, section }, i) => (
+          <section key={id} className={partGrid}>
+            <Eyebrow
+              as="h2"
+              index={i + 1}
+              total={sections.length}
+              label={id}
+              className="lg:sticky lg:top-[calc(var(--nav-height)+2rem)] lg:self-start"
+            />
+            <SectionText section={section} />
+          </section>
+        ))}
+
         {images.length > 0 && (
-          <section className="mt-32">
-            <h2 className="font-heading text-text border-hairline mb-12 border-b pb-4 text-2xl font-bold">
-              Visual Reference
+          <section className={partGrid}>
+            <h2 className="text-label tracking-eyebrow text-text-muted font-mono font-normal">
+              gallery
             </h2>
-            <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-6">
               {images.map((img, i) => (
                 <div
                   key={i}
-                  className="bg-surface border-hairline relative aspect-[21/9] w-full overflow-hidden border"
+                  className="border-hairline bg-surface relative aspect-[16/10] overflow-hidden rounded-3xl border"
                 >
                   <Image
                     src={img.url}
                     alt={img.alt}
                     fill
-                    sizes="(max-width: 1152px) 100vw, 1152px"
+                    sizes="(min-width: 80rem) 42rem, 100vw"
                     className="object-cover"
                   />
                 </div>
@@ -245,6 +214,51 @@ export default async function ProjectPage({ params }: Props) {
           </section>
         )}
       </article>
+
+      <nav
+        aria-label="Next project"
+        className="mx-auto w-full max-w-7xl px-5 md:px-8"
+      >
+        <Link
+          href={`/projects/${next.slug}`}
+          className="group border-hairline flex flex-wrap items-baseline gap-x-4 gap-y-2 border-t pt-12 md:pt-16"
+        >
+          <span className="text-label text-text-muted font-mono">
+            <span aria-hidden="true">./</span>next:
+          </span>
+          <span className="font-heading text-h2 group-hover:text-accent ease-expo font-bold lowercase transition-colors duration-200">
+            {next.title}
+          </span>
+          <ArrowRight
+            aria-hidden="true"
+            className="text-text-muted group-hover:text-accent ease-expo size-6 self-center transition-[color,translate] duration-200 motion-safe:group-hover:translate-x-1"
+          />
+        </Link>
+      </nav>
     </main>
+  );
+}
+
+/** A Button that leaves the site: new tab, announced to screen readers. */
+function ExternalButton({
+  href,
+  variant,
+  children,
+}: {
+  href: string;
+  variant: "primary" | "ghost";
+  children: React.ReactNode;
+}) {
+  return (
+    <Button
+      href={href}
+      variant={variant}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {children}
+      <ArrowUpRight aria-hidden="true" />
+      <span className="sr-only"> (opens in a new tab)</span>
+    </Button>
   );
 }

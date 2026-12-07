@@ -1,9 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Project } from "@/content/projects";
 import { CardMedia } from "@/components/ui/ProjectCarousel";
 import { PlainLink } from "@/components/ui/PlainLink";
+import { ProjectCover } from "@/components/ui/ProjectCover";
+import { cn } from "@/lib/utils";
+
+type Layout = "carousel" | "grid";
 
 type ProjectCardProps = {
   project: Project;
@@ -11,53 +14,85 @@ type ProjectCardProps = {
   hasCover: boolean;
   /** A Flame Orange tag above the name: "top 10 · buildathon 2026". */
   tag?: string;
+  /**
+   * carousel: a slide of chapter 03's track, links beside the text from lg.
+   * grid: fills a cell of the /projects grid, links under the text.
+   */
+  layout?: Layout;
+};
+
+const layouts: Record<
+  Layout,
+  { card: string; media: string; body: string; sizes: string }
+> = {
+  carousel: {
+    card: "w-[85%] shrink-0 snap-start md:w-[70%]",
+    media: "lg:aspect-auto lg:h-[38svh]",
+    body: "lg:flex-row lg:items-end lg:justify-between",
+    sizes: "(min-width: 64rem) 70vw, 85vw",
+  },
+  grid: {
+    card: "",
+    media: "",
+    body: "",
+    sizes: "(min-width: 80rem) 40rem, (min-width: 48rem) 50vw, 100vw",
+  },
 };
 
 const sideLink =
   "text-label text-text-muted hover:text-text ease-expo relative z-10 inline-flex min-h-11 items-center gap-1.5 font-mono transition-colors duration-200";
 
 /**
- * One card in chapter 03's carousel, as an <li> of its track. The whole
- * card opens the case study: the "case study" link's ::after covers it,
- * and draws the focus ring round the card. GitHub and live links sit above
- * that layer. The picture drifts slower than the card (CardMedia) and grows
- * a little on hover.
+ * A project as an <li>: a slide of chapter 03's carousel, or a cell of the
+ * /projects grid. The whole card opens the case study: the "case study"
+ * link's ::after covers it, and draws the focus ring round the card. GitHub
+ * and live links sit above that layer. In the carousel the picture drifts
+ * slower than the card (CardMedia); it grows a little on hover.
  */
-export function ProjectCard({ project, hasCover, tag }: ProjectCardProps) {
-  const { slug, title, outcome, cover, tech, links } = project;
+export function ProjectCard({
+  project,
+  hasCover,
+  tag,
+  layout = "carousel",
+}: ProjectCardProps) {
+  const { slug, title, outcome, tech, links } = project;
+  const styles = layouts[layout];
 
   return (
     <li
       data-card=""
       data-cursor="view"
-      className="group bg-bg border-hairline relative flex w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border md:w-[70%]"
+      className={cn(
+        "group bg-bg border-hairline relative flex flex-col overflow-hidden rounded-3xl border",
+        styles.card
+      )}
     >
-      <div className="border-hairline relative aspect-[16/10] overflow-hidden border-b lg:aspect-auto lg:h-[38svh]">
+      <div
+        className={cn(
+          "border-hairline relative aspect-[16/10] overflow-hidden border-b",
+          styles.media
+        )}
+      >
         <CardMedia>
           <div className="ease-expo absolute inset-0 transition-transform duration-700 motion-safe:group-hover:scale-[1.04]">
-            {hasCover ? (
-              <Image
-                src={cover.src}
-                alt={cover.alt}
-                fill
-                sizes="(min-width: 64rem) 70vw, 85vw"
-                draggable={false}
-                className="object-cover"
-              />
-            ) : (
-              // The layer is 120% of the frame: 14% padding keeps the name
-              // inside what shows.
-              <div className="bg-surface-2 grain absolute inset-0 flex items-center justify-center px-[14%]">
-                <span className="text-text-muted text-center font-mono text-[0.875rem] text-balance">
-                  {title}
-                </span>
-              </div>
-            )}
+            <ProjectCover
+              project={project}
+              hasCover={hasCover}
+              sizes={styles.sizes}
+              // In the carousel the layer is 120% of the frame: 14% padding
+              // keeps the name inside what shows.
+              className={layout === "carousel" ? "px-[14%]" : undefined}
+            />
           </div>
         </CardMedia>
       </div>
 
-      <div className="flex flex-1 flex-col gap-6 p-5 md:p-8 lg:flex-row lg:items-end lg:justify-between">
+      <div
+        className={cn(
+          "flex flex-1 flex-col justify-between gap-6 p-5 md:p-8",
+          styles.body
+        )}
+      >
         <div className="max-w-[40rem]">
           {tag && (
             <p className="text-label text-accent mb-3 font-mono">{tag}</p>

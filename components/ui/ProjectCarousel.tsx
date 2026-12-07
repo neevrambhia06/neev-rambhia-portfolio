@@ -252,13 +252,24 @@ export function ProjectCarousel({
 }
 
 /**
- * A card's picture layer: drifts against the card's movement so it moves
- * slower than the card. It is 20% wider than the frame, which clips it, so
- * no edge ever shows. Holds still under reduced motion.
+ * A card's picture layer. Inside ProjectCarousel it drifts against the
+ * card's movement, so it moves slower than the card; it is 20% wider than
+ * the frame, which clips it, so no edge ever shows. Elsewhere (the /projects
+ * grid), and under reduced motion, it holds still.
  */
 export function CardMedia({ children }: { children: React.ReactNode }) {
   const carousel = useContext(CarouselContext);
-  if (!carousel) throw new Error("CardMedia must be inside ProjectCarousel");
+  if (!carousel) return <div className="absolute inset-0">{children}</div>;
+  return <ParallaxLayer carousel={carousel}>{children}</ParallaxLayer>;
+}
+
+function ParallaxLayer({
+  carousel,
+  children,
+}: {
+  carousel: CarouselState;
+  children: React.ReactNode;
+}) {
   const { shift, parallax, track } = carousel;
   const ref = useRef<HTMLDivElement>(null);
   /** The card's centre less the row's centre, with the track at rest. */

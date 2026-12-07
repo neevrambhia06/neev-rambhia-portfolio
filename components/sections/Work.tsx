@@ -1,24 +1,10 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { ProjectCarousel } from "@/components/ui/ProjectCarousel";
-
-/** Read at build time: a card shows a placeholder until its cover exists. */
-const inPublic = (src: string) =>
-  existsSync(path.join(process.cwd(), "public", src));
-
-/** A stat tied to the project, as its tag: "top 10 · buildathon 2026". */
-function tagFor(slug: string) {
-  const stat = profile.stats.find((s) => s.project === slug);
-  return (
-    stat && `${stat.value} · ${stat.heroLabel ?? stat.label}`.toLowerCase()
-  );
-}
+import { hasCover, projectTag } from "@/lib/projects";
 
 /**
  * Chapter 03. The featured projects in the one pinned carousel: from lg the
@@ -59,8 +45,8 @@ export function Work() {
           <ProjectCard
             key={project.slug}
             project={project}
-            hasCover={inPublic(project.cover.src)}
-            tag={tagFor(project.slug)}
+            hasCover={hasCover(project)}
+            tag={projectTag(project.slug)}
           />
         ))}
       </ProjectCarousel>
