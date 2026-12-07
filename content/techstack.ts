@@ -1,18 +1,21 @@
-export type TechCategory = {
-  label: string;
+export type ToolGroup = {
+  /** Also the icon's file name: public/icons/<id>.png. */
+  id: "languages" | "frameworks" | "data" | "hardware";
+  /** Lowercase card title. */
+  title: string;
   items: string[];
 };
 
-/**
- * Categorized technology system following the "NEEV = FOUNDATION" hierarchy.
- */
-export const techstack: TechCategory[] = [
+/** Chapter 06's four cards, in order. */
+export const toolGroups: ToolGroup[] = [
   {
-    label: "Languages & OOP",
+    id: "languages",
+    title: "languages",
     items: ["Python", "Java", "JavaScript", "TypeScript", "C++", "PHP"],
   },
   {
-    label: "Frameworks & Libraries",
+    id: "frameworks",
+    title: "frameworks",
     items: [
       "React",
       "Next.js",
@@ -25,24 +28,25 @@ export const techstack: TechCategory[] = [
     ],
   },
   {
-    label: "Databases",
-    items: ["MySQL", "PostgreSQL", "MongoDB", "Firebase", "Supabase", "NoSQL"],
+    id: "data",
+    title: "data",
+    items: ["MySQL", "PostgreSQL", "MongoDB", "Firebase", "Supabase"],
   },
   {
-    label: "Hardware & IoT",
+    id: "hardware",
+    title: "hardware & IoT",
     items: ["ESP32", "Arduino", "GPS", "DHT22", "IoT Systems"],
   },
-  {
-    label: "Tools",
-    items: [
-      "Git",
-      "GitHub",
-      "VS Code",
-      "Colab",
-      "Figma",
-      "Claude Code",
-      "Codex",
-      "Cursor",
-    ],
-  },
+];
+
+/** Everyday tools: the two marquee rows under the cards, split in half. */
+export const tools: string[] = [
+  "Git",
+  "GitHub",
+  "VS Code",
+  "Colab",
+  "Figma",
+  "Claude Code",
+  "Codex",
+  "Cursor",
 ];

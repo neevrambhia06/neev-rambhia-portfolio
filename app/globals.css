@@ -36,6 +36,23 @@
   --radius-4xl: var(--radius-4xl);
 }
 
+/* Marquee (components/ui/Marquee): the track holds --marquee-sets identical
+   lists and slides left by one of them per loop, so the seam never shows.
+   Direction and play state go through variables, not their own utilities,
+   which the shorthand would reset: --marquee-direction: reverse slides it
+   right, --marquee-play: paused stops it. `inline` writes the value into the
+   utility, so those variables resolve on the track, not on :root. */
+@theme inline {
+  --animate-marquee: marquee 30s linear infinite
+    var(--marquee-direction, normal) var(--marquee-play, running);
+
+  @keyframes marquee {
+    to {
+      transform: translateX(calc(-100% / var(--marquee-sets)));
+    }
+  }
+}
+
 @theme {
   /* Expo-out: fast start, long settle. The same curve as `ease` in lib/motion.ts. */
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -212,6 +229,29 @@
 @utility portrait-fade {
   -webkit-mask-image: linear-gradient(to bottom, black 45%, transparent 92%);
   mask-image: linear-gradient(to bottom, black 45%, transparent 92%);
+}
+
+/* Marquee rows fade out at both edges; still rows under reduced motion
+   don't. Like portrait-fade, only the mask's alpha counts. */
+@utility marquee-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  @media (prefers-reduced-motion: reduce) {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 
 /* Flame glow for an empty, aria-hidden layer behind content. */

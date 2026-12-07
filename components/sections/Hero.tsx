@@ -1,5 +1,3 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -10,11 +8,10 @@ import { Button, buttonClasses } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
+import { existsInPublic } from "@/lib/public-files";
 
 /** Read at build time: the placeholder panel shows until the photo is added. */
-const hasPortrait = existsSync(
-  path.join(process.cwd(), "public", profile.portrait.src)
-);
+const hasPortrait = existsInPublic(profile.portrait.src);
 
 /**
  * Chapter 01. Static layout: the intro sequence and the hero's motion come
