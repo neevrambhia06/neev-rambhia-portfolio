@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { chip } from "@/components/ui/Badge";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -134,10 +135,7 @@ export default async function ProjectPage({ params }: Props) {
         </p>
         <ul aria-label="Built with" className="mt-6 flex flex-wrap gap-2">
           {project.tech.map((name) => (
-            <li
-              key={name}
-              className="border-hairline text-text-muted rounded-full border px-[0.75em] py-[0.25em] font-mono text-[0.75rem]"
-            >
+            <li key={name} className={chip}>
               {name}
             </li>
           ))}

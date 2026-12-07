@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { jsonLdScript, pageMetadata, personJsonLd } from "@/lib/metadata";
 
 import { Work } from "@/components/sections/Work";
-import { ExperienceTimeline } from "@/components/sections/ExperienceTimeline";
+import { Journey } from "@/components/sections/Journey";
 import { TechStack } from "@/components/sections/TechStack";
 import { GitHubOpenSource } from "@/components/sections/GitHubOpenSource";
 import { Contact } from "@/components/sections/Contact";
@@ -30,7 +30,7 @@ export default function HomePage() {
       <Dossier />
       <Work />
       <Numbers />
-      <ExperienceTimeline />
+      <Journey />
       <TechStack />
       <GitHubOpenSource />
       <Contact />

@@ -4,6 +4,7 @@ import type { Project } from "@/content/projects";
 import { CardMedia } from "@/components/ui/ProjectCarousel";
 import { PlainLink } from "@/components/ui/PlainLink";
 import { ProjectCover } from "@/components/ui/ProjectCover";
+import { chip } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
 
 type Layout = "carousel" | "grid";
@@ -101,10 +102,7 @@ export function ProjectCard({
           <p className="text-text-muted mt-2">{outcome}</p>
           <ul aria-label="Built with" className="mt-4 flex flex-wrap gap-2">
             {tech.slice(0, 3).map((name) => (
-              <li
-                key={name}
-                className="border-hairline text-text-muted rounded-full border px-[0.75em] py-[0.25em] font-mono text-[0.75rem]"
-              >
+              <li key={name} className={chip}>
                 {name}
               </li>
             ))}
