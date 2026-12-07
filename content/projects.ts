@@ -19,6 +19,13 @@ export type Project = {
   slug: string;
   title: string;
   summary: string;
+  /** One line on what it achieved, for its card in chapter 03. */
+  outcome: string;
+  /**
+   * The card's screenshot, in public/: "/projects/<slug>-1.png". Until the
+   * file exists the card shows a placeholder panel with the project's name.
+   */
+  cover: { src: string; alt: string };
   tech: string[];
   links?: {
     github?: string;
@@ -42,6 +49,12 @@ export const projects: Project[] = [
   {
     slug: "codeatlas",
     title: "CodeAtlas",
+    outcome:
+      "Maps a codebase's architecture, user journeys and logic gaps, with evidence for every claim.",
+    cover: {
+      src: "/projects/codeatlas-1.png",
+      alt: "CodeAtlas analysis dashboard",
+    },
     summary:
       "AI Software Reasoning Engine that reconstructs architecture, capabilities, user journeys, and logic gaps directly from source repositories.",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "LLMs"],
@@ -95,6 +108,9 @@ export const projects: Project[] = [
   {
     slug: "voltpark",
     title: "Voltpark",
+    outcome:
+      "Cut EV charging booking confirmation to 15–20 seconds with Razorpay and barcodes.",
+    cover: { src: "/projects/voltpark-1.png", alt: "Voltpark dashboard" },
     summary:
       "A smart parking and EV charging platform unifying discovery, booking, and property management across multiple user roles.",
     tech: [
@@ -147,6 +163,12 @@ export const projects: Project[] = [
   {
     slug: "employee-payroll-system",
     title: "Employee Payroll Management System",
+    outcome:
+      "Automated payroll for 1,000 employee records, from 10–15 manual steps to 3–4.",
+    cover: {
+      src: "/projects/employee-payroll-system-1.png",
+      alt: "Payroll system dashboard",
+    },
     summary:
       "Automated payroll calculation for 1,000 employee records, replacing manual computation with a single MVC-driven workflow.",
     tech: ["Java", "Servlets", "JSP", "JDBC", "SQLite", "HTML/CSS"],
@@ -183,6 +205,11 @@ export const projects: Project[] = [
   {
     slug: "flex-gym-management",
     title: "Flex Gym Management System",
+    outcome: "Memberships and payments across 4 tiers for 500 active members.",
+    cover: {
+      src: "/projects/flex-gym-management-1.png",
+      alt: "Flex Gym membership dashboard",
+    },
     summary:
       "Membership and payment management system supporting 4 membership tiers, tracking 500 active member records via MySQL.",
     tech: ["HTML", "CSS", "PHP", "MySQL"],

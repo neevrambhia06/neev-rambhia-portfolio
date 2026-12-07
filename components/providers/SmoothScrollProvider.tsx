@@ -88,6 +88,19 @@ export function scrollToChapter(
 }
 
 /**
+ * Scroll the page to `top` (px from the top), through Lenis when it runs so
+ * the move eases like a wheel scroll. Reduced motion jumps.
+ */
+export function scrollPageTo(top: number) {
+  const immediate = prefersReducedMotion();
+  if (rootLenis) {
+    rootLenis.scrollTo(top, { immediate, duration: 0.8 });
+  } else {
+    window.scrollTo({ top, behavior: immediate ? "auto" : "smooth" });
+  }
+}
+
+/**
  * Move focus to a chapter without scrolling, so keyboard and screen-reader
  * users carry on from there. Chapter 00, until it has an element, focuses the
  * main landmark.

@@ -70,7 +70,9 @@
   --leading-hero: 0.85;
   --tracking-hero: -0.04em;
 
-  --text-stat: clamp(3rem, 2rem + 4vw, 6rem); /* big numbers */
+  /* Big numbers. Capped so the widest figure ("Top 10") fits a quarter of
+     the 80rem container, hairline padding included. */
+  --text-stat: clamp(3rem, 2rem + 3.25vw, 5rem);
   --leading-stat: 1;
   --tracking-stat: -0.02em;
 
@@ -312,25 +314,4 @@ html[data-intro="play"] .hero-line {
 html[data-intro="skip"] .hero-line,
 html[data-intro="done"] .hero-line {
   animation: line-rise 0.8s var(--ease-expo) calc(var(--line, 0) * 90ms) both;
-}
-
-/* Featured projects: emphasise the centred card. Progressive enhancement, no JS. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .project-slide {
-      animation: slide-focus linear both;
-      animation-timeline: view(inline);
-    }
-    @keyframes slide-focus {
-      0%,
-      100% {
-        transform: scale(0.92);
-        opacity: 0.6;
-      }
-      50% {
-        transform: scale(1);
-        opacity: 1;
-      }
-    }
-  }
 }

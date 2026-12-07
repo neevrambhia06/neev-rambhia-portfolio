@@ -11,14 +11,21 @@ export type Education = {
 
 export type Stat = {
   /**
-   * The figure, set large: "Top 10", "15–20 s". A plain number ("1,000")
+   * The figure, set large: "Top 10", "15–20". A plain number ("1,000")
    * counts up in chapter 04.
    */
   value: string;
+  /** A unit after the figure, set small in chapter 04: "s". */
+  unit?: string;
   /** What it counts, under the figure in chapter 04. */
   label: string;
   /** Shorter label for the hero widget. Only the stats it shows have one. */
   heroLabel?: string;
+  /**
+   * Slug of the project the figure belongs to. Its card in chapter 03 wears
+   * it as a Flame Orange tag: "top 10 · buildathon 2026".
+   */
+  project?: string;
 };
 
 export type Profile = {
@@ -79,9 +86,11 @@ export const profile: Profile = {
       value: "Top 10",
       label: "Buildathon 2026, with CodeAtlas",
       heroLabel: "Buildathon 2026",
+      project: "codeatlas",
     },
     {
-      value: "15–20 s",
+      value: "15–20",
+      unit: "s",
       label: "Voltpark booking confirmation",
       heroLabel: "Voltpark bookings",
     },

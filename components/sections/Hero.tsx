@@ -105,6 +105,7 @@ export function Hero() {
                 <li key={stat.value} className="py-4">
                   <p className="font-heading text-h2 leading-none font-bold tracking-tight">
                     {stat.value}
+                    {stat.unit && ` ${stat.unit}`}
                   </p>
                   <p className="text-label text-text-muted mt-2 font-mono">
                     {stat.heroLabel}
