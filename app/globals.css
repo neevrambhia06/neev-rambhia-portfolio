@@ -264,45 +264,63 @@
   );
 }
 
-/* The contact panel's flame (components/sections/Contact): two glows rising
-   from the bottom edge. Each layer is wider than the panel, so moving its
-   background-position slides the glow sideways: the hot core from 75% to 25%
-   across, the deep halo the other way, over 20s and back. Reduced motion
-   holds both in the middle. The host's top half stays dark for its text. */
+/* The contact panel's flame (components/ui/FlameDrift): two glows rising
+   from the bottom edge, each on a layer cropped to its ellipse that slides
+   sideways by --flame-shift, 20s each way and back. Only transform moves, so
+   the compositor runs it with no repaints. The hot core (::after, on top)
+   travels from 75% to 25% across, the deep halo (::before) from 10% to 90%.
+   --flame-play: paused stops both; reduced motion holds both halfway. The
+   host needs a position. */
 @utility flame-drift {
-  background-image:
-    radial-gradient(
-      40% 62% at 50% 100%,
+  overflow: hidden;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    will-change: transform;
+    animation: flame-drift 20s ease-in-out infinite alternate;
+    animation-play-state: var(--flame-play, running);
+  }
+  /* 162% x 85% of the host; travels 80% of the host, 80/162 of itself. */
+  &::before {
+    top: 15%;
+    left: 9%;
+    width: 162%;
+    --flame-shift: calc(-100% * 80 / 162);
+    background-image: radial-gradient(
+      50% 100% at 50% 100%,
+      var(--accent-deep),
+      transparent
+    );
+    animation-direction: alternate-reverse;
+  }
+  /* 120% x 62% of the host; travels 50% of the host, 50/120 of itself. */
+  &::after {
+    top: 38%;
+    left: 15%;
+    width: 120%;
+    --flame-shift: calc(-100% * 50 / 120);
+    background-image: radial-gradient(
+      50% 100% at 50% 100%,
       var(--accent) 0%,
       var(--accent-deep) 55%,
       transparent 100%
-    ),
-    radial-gradient(
-      45% 85% at 50% 100%,
-      var(--accent-deep) 0%,
-      transparent 100%
     );
-  background-size:
-    150% 100%,
-    180% 100%;
-  background-repeat: no-repeat;
-  background-position:
-    0% 0%,
-    100% 0%;
-  animation: flame-drift 20s ease-in-out infinite alternate;
+  }
   @media (prefers-reduced-motion: reduce) {
-    animation: none;
-    background-position:
-      50% 0%,
-      50% 0%;
+    &::before,
+    &::after {
+      animation: none;
+      will-change: auto;
+      transform: translateX(calc(var(--flame-shift) / 2));
+    }
   }
 }
 
 @keyframes flame-drift {
   to {
-    background-position:
-      100% 0%,
-      0% 0%;
+    transform: translateX(var(--flame-shift));
   }
 }
 
