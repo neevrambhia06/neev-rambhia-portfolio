@@ -10,7 +10,7 @@ export const experience: Experience[] = [
   {
     role: "Product Developer",
     organization: "Voltpark",
-    period: "2025",
+    period: "2026",
     summary:
       "Owned product experience and UI for an EV charging booking platform built on React, Supabase, Tailwind CSS, and Razorpay.",
     highlights: [
