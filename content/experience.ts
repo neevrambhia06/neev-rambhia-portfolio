@@ -8,21 +8,9 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    role: "Technical Training Program Intern",
-    organization: "Senkusha",
-    period: "2024",
-    summary:
-      "Engineered extraction and integration logic for an expense-tracking pipeline processing Gmail receipts.",
-    highlights: [
-      "Engineered extraction/integration logic for Swiggy Instamart within a team-built expense-tracking pipeline, parsing 7–8 structured fields from Gmail receipts with 100% accuracy",
-      "Collaborated to extend the pipeline across Swiggy Food, Zomato, and Instamart covering 3 months of receipt data",
-      "Co-built Power BI dashboard visualizations segmenting spend by platform and category",
-    ],
-  },
-  {
     role: "Product Developer",
     organization: "Voltpark",
-    period: "2023",
+    period: "2025",
     summary:
       "Owned product experience and UI for an EV charging booking platform built on React, Supabase, Tailwind CSS, and Razorpay.",
     highlights: [
@@ -32,6 +20,18 @@ export const experience: Experience[] = [
       "Integrated Razorpay payments and barcode confirmation, cutting booking confirmation time to 15–20 seconds",
       "Implemented location-based slot discovery via geolocation search, reducing manual filter steps to a single query",
       "Focused on responsive design and UX",
+    ],
+  },
+  {
+    role: "Technical Training Program Intern",
+    organization: "Senkusha",
+    period: "2024",
+    summary:
+      "Engineered extraction and integration logic for an expense-tracking pipeline processing Gmail receipts.",
+    highlights: [
+      "Engineered extraction/integration logic for Swiggy Instamart within a team-built expense-tracking pipeline, parsing 7–8 structured fields from Gmail receipts with 100% accuracy",
+      "Collaborated to extend the pipeline across Swiggy Food, Zomato, and Instamart covering 3 months of receipt data",
+      "Co-built Power BI dashboard visualizations segmenting spend by platform and category",
     ],
   },
   {

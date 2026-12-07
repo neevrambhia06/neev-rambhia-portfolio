@@ -67,14 +67,6 @@ export const journey: JourneyYear[] = [
     year: 2023,
     entries: [
       {
-        title: voltpark.role,
-        organization: voltpark.organization,
-        summary: voltpark.summary,
-        tag: "product",
-        project: "voltpark",
-        // TODO(dates): month range
-      },
-      {
         title: deloitte.role,
         organization: deloitte.organization,
         summary: deloitte.summary,
@@ -104,6 +96,15 @@ export const journey: JourneyYear[] = [
         summary: "Finished the diploma and moved on to a degree in AI and ML.",
         tag: "education",
         dates: diplomaEnd,
+      },
+      {
+        title: voltpark.role,
+        organization: voltpark.organization,
+        summary: voltpark.summary,
+        tag: "product",
+        project: "voltpark",
+        // TODO(dates): month range; placed between the diploma (Jun) and
+        // the B.E. start until the months confirm the order.
       },
       {
         title: `${degree.short.degree} begins`,
