@@ -2,12 +2,15 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
 
-// External origins the browser actually loads (see GitHubOpenSource.tsx, Contact.tsx).
+// External origins the browser actually loads (see GitHubOpenSource.tsx, ContactForm.tsx).
 // Fonts are self-hosted by next/font; there is no third-party script or analytics.
 const imgOrigins = ["https://ghchart.rshah.org"]; // GitHub contribution chart
 const apiOrigins = [
-  "https://api.web3forms.com", // contact form (fetch POST, not a form action)
+  "https://api.web3forms.com", // contact form (fetch POST)
 ];
+// Where the contact form posts when JS hasn't loaded, and the confirmation
+// page Web3Forms redirects to (form-action also covers that redirect).
+const formOrigins = ["https://api.web3forms.com", "https://web3forms.com"];
 
 // Content Security Policy, static so pages stay statically rendered (no nonces/middleware).
 // 'unsafe-inline' is needed for Next.js inline bootstrap scripts and styles;
@@ -21,7 +24,7 @@ const csp = [
   ["connect-src 'self'", ...apiOrigins].join(" "),
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  ["form-action 'self'", ...formOrigins].join(" "),
   "frame-ancestors 'none'",
   "upgrade-insecure-requests",
 ].join("; ");

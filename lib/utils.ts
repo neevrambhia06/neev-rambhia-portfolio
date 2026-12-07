@@ -18,3 +18,15 @@ const twMerge = extendTailwindMerge({
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
+
+/**
+ * A primary-button click with no modifier key. Links that scroll instead of
+ * jumping take over only these; the rest (new tab, new window) stay the
+ * browser's.
+ */
+export const isPlainClick = (event: React.MouseEvent) =>
+  event.button === 0 &&
+  !event.metaKey &&
+  !event.ctrlKey &&
+  !event.shiftKey &&
+  !event.altKey;

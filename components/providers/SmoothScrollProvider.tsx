@@ -44,32 +44,54 @@ function LenisBridge() {
   return null;
 }
 
+type ScrollOptions = {
+  /** Jump, as a native anchor link does. Reduced motion always jumps. */
+  instant?: boolean;
+};
+
 /**
  * Scroll the home page to a chapter, clearing the fixed nav, then move focus
  * there so keyboard and screen-reader users carry on from the chapter.
  * Chapter 00 is the top of the page. Does nothing for a chapter that isn't on
- * the page. `instant` jumps, as a native anchor link does.
+ * the page.
  */
 export function scrollToChapter(
   id: ChapterId,
-  { instant = false }: { instant?: boolean } = {}
+  { instant = false }: ScrollOptions = {}
 ) {
+  if (id === firstChapter.id) {
+    // Chapter 00 always goes to 0, whatever its element's position.
+    glideTo(0, instant);
+    focusChapter(id);
+    return;
+  }
   const element = document.getElementById(id);
-  const isTop = id === firstChapter.id;
-  if (!element && !isTop) return;
+  if (element) scrollToElement(element, { instant });
+}
 
-  // html's scroll-padding-top is the nav height (--nav-height), so hash
-  // jumps and these scrolls clear the bar by the same amount.
-  const navHeight = parseFloat(
-    getComputedStyle(document.documentElement).scrollPaddingTop
+/**
+ * Scroll to an element, clearing the fixed nav, then move focus to it, as
+ * scrollToChapter does for a chapter. It stops where a hash link to the
+ * element would: html's scroll-padding-top (the nav height, --nav-height)
+ * plus the element's own scroll-margin-top above it.
+ */
+export function scrollToElement(
+  element: HTMLElement,
+  { instant = false }: ScrollOptions = {}
+) {
+  const offset =
+    parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) +
+    parseFloat(getComputedStyle(element).scrollMarginTop);
+  glideTo(
+    element.getBoundingClientRect().top + window.scrollY - offset,
+    instant
   );
-  // Chapter 00 always goes to 0, whatever its element's position.
-  const top =
-    element && !isTop
-      ? element.getBoundingClientRect().top + window.scrollY - navHeight
-      : 0;
-  const immediate = instant || prefersReducedMotion();
+  focusTarget(element);
+}
 
+/** Ease to `top` (px from the top) through Lenis when it runs, or jump. */
+function glideTo(top: number, instant: boolean) {
+  const immediate = instant || prefersReducedMotion();
   if (rootLenis) {
     // Lenis caches the page size (re-measured on a 250ms debounce) and clamps
     // scrollTo to it; right after a route change it is still the previous
@@ -83,8 +105,6 @@ export function scrollToChapter(
   } else {
     window.scrollTo({ top, behavior: immediate ? "auto" : "smooth" });
   }
-
-  focusChapter(id);
 }
 
 /**
@@ -108,7 +128,11 @@ export function scrollPageTo(top: number) {
 export function focusChapter(id: ChapterId) {
   const target =
     document.getElementById(id) ?? document.getElementById("main-content");
-  if (!target) return;
+  if (target) focusTarget(target);
+}
+
+/** Focus without scrolling; tabindex -1 lets code focus a non-control. */
+function focusTarget(target: HTMLElement) {
   if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
   target.focus({ preventScroll: true });
 }

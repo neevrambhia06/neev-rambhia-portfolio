@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type EnabledChapterId, chapterHref } from "@/lib/chapters";
 import { scrollToChapter } from "@/components/providers/SmoothScrollProvider";
+import { isPlainClick } from "@/lib/utils";
 
 type ChapterLinkProps = Omit<
   React.ComponentPropsWithRef<typeof Link>,
@@ -29,15 +30,7 @@ export function ChapterLink({ chapter, onClick, ...props }: ChapterLinkProps) {
       href={chapterHref(chapter)}
       onClick={(event) => {
         onClick?.(event);
-        if (
-          event.defaultPrevented ||
-          event.button !== 0 ||
-          event.metaKey ||
-          event.ctrlKey ||
-          event.shiftKey ||
-          event.altKey
-        )
-          return;
+        if (event.defaultPrevented || !isPlainClick(event)) return;
         if (pathname !== "/") return; // useChapterHash takes it from here.
         event.preventDefault();
         scrollToChapter(chapter);

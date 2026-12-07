@@ -264,9 +264,55 @@
   );
 }
 
+/* The contact panel's flame (components/sections/Contact): two glows rising
+   from the bottom edge. Each layer is wider than the panel, so moving its
+   background-position slides the glow sideways: the hot core from 75% to 25%
+   across, the deep halo the other way, over 20s and back. Reduced motion
+   holds both in the middle. The host's top half stays dark for its text. */
+@utility flame-drift {
+  background-image:
+    radial-gradient(
+      40% 62% at 50% 100%,
+      var(--accent) 0%,
+      var(--accent-deep) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      45% 85% at 50% 100%,
+      var(--accent-deep) 0%,
+      transparent 100%
+    );
+  background-size:
+    150% 100%,
+    180% 100%;
+  background-repeat: no-repeat;
+  background-position:
+    0% 0%,
+    100% 0%;
+  animation: flame-drift 20s ease-in-out infinite alternate;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    background-position:
+      50% 0%,
+      50% 0%;
+  }
+}
+
+@keyframes flame-drift {
+  to {
+    background-position:
+      100% 0%,
+      0% 0%;
+  }
+}
+
 /* Reduced motion, for everything CSS animates: no smooth scrolling, and every
    transition and keyframe animation jumps straight to its end state. Framer
-   Motion is handled in code (MotionConfig and useReducedMotion). */
+   Motion is handled in code (MotionConfig and useReducedMotion).
+   Transitions get 0s, not a tiny duration: transition-property starts as
+   `all`, so any duration would make every property change on every element
+   a transition, and a just-unhidden element would still read as hidden (and
+   refuse focus) for that moment. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -278,7 +324,7 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-delay: 0s !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important;
   }
 }
 
