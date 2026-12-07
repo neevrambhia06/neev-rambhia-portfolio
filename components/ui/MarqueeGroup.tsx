@@ -1,13 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useInView } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
  * Marquee rows under a heading, with the pause button that keyboard and
  * touch users need to stop them (hovering the rows only pauses for a mouse).
- * The button hides under reduced motion, where nothing moves.
+ * The button hides under reduced motion, where nothing moves. The rows also
+ * stop while off screen (and until first measured: they start below the
+ * fold); the button shows only the visitor's own choice.
  */
 export function MarqueeGroup({
   title,
@@ -21,12 +24,15 @@ export function MarqueeGroup({
   children: React.ReactNode;
 }) {
   const [paused, setPaused] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const onScreen = useInView(ref);
   const Icon = paused ? Play : Pause;
 
   return (
     <div
+      ref={ref}
       className={cn("data-[paused]:[--marquee-play:paused]", className)}
-      data-paused={paused || undefined}
+      data-paused={paused || !onScreen || undefined}
     >
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
         <h3 className="text-label tracking-eyebrow text-text-muted font-mono font-normal">
