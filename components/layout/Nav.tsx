@@ -119,7 +119,7 @@ export function Nav({
           <Wordmark />
         </div>
 
-        <ChapterCounter chapter={activeChapter} />
+        <ChapterLabel chapter={activeChapter} />
 
         <div className="flex items-center justify-end gap-2">
           {/* Hidden on the wrapper: a magnetic Button sits inside its own
@@ -163,11 +163,11 @@ export function Nav({
 }
 
 /**
- * "03 / 09 selected work", centred in the bar from md up. Decorative: the
- * chapter's own eyebrow and heading say the same to assistive tech. The new
- * chapter slides in from the direction of travel.
+ * The chapter in view, "● selected work", centred in the bar from md up.
+ * Decorative: the chapter's own eyebrow and heading say the same to
+ * assistive tech. The new chapter slides in from the direction of travel.
  */
-function ChapterCounter({ chapter }: { chapter: ChapterId | null }) {
+function ChapterLabel({ chapter }: { chapter: ChapterId | null }) {
   const [previous, setPrevious] = useState(chapter);
   const [direction, setDirection] = useState(1);
   if (chapter !== previous) {

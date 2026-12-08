@@ -98,8 +98,8 @@ const typeScale = [
   },
   {
     name: "text-label",
-    spec: "JetBrains Mono, chapter counters and labels",
-    sample: <Eyebrow index={3} label="selected work" active />,
+    spec: "JetBrains Mono, chapter eyebrows and labels",
+    sample: <Eyebrow label="selected work" active />,
   },
 ];
 
@@ -113,7 +113,7 @@ export default function DesignPage() {
       tabIndex={-1}
       className="mx-auto w-full max-w-6xl px-6 pt-40 pb-32 outline-none sm:px-8"
     >
-      <Eyebrow index={0} label="design system" active />
+      <Eyebrow label="design system" active />
       <h1 className="mt-6">tokens and parts</h1>
       <p className="text-text-muted mt-6 max-w-prose">
         Three colours, three typefaces, one glass recipe. Values live in
@@ -121,7 +121,7 @@ export default function DesignPage() {
         site uses.
       </p>
 
-      <Section id="colour" index={1} title="colour">
+      <Section id="colour" title="colour">
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {colours.map((colour) => (
             <li
@@ -141,7 +141,7 @@ export default function DesignPage() {
         </ul>
       </Section>
 
-      <Section id="type" index={2} title="type">
+      <Section id="type" title="type">
         <dl className="mt-10 grid gap-12">
           {typeScale.map((step) => (
             <div key={step.name} className="border-hairline border-t pt-6">
@@ -154,7 +154,7 @@ export default function DesignPage() {
         </dl>
       </Section>
 
-      <Section id="components" index={3} title="components">
+      <Section id="components" title="components">
         <div className="mt-10 grid gap-10">
           <Demo title="Button: as a button">
             <div className="flex flex-wrap gap-4">
@@ -177,19 +177,19 @@ export default function DesignPage() {
           </Demo>
           <Demo title="Eyebrow: active and inactive">
             <div className="grid gap-2">
-              <Eyebrow index={3} label="selected work" active />
-              <Eyebrow index={4} label="experience" />
+              <Eyebrow label="selected work" active />
+              <Eyebrow label="experience" />
             </div>
           </Demo>
         </div>
       </Section>
 
-      <Section id="surfaces" index={4} title="glass, grain and glow">
+      <Section id="surfaces" title="glass, grain and glow">
         <div className="grain border-hairline bg-bg relative mt-10 overflow-hidden rounded-3xl border">
           <div aria-hidden="true" className="flame-glow absolute inset-0" />
           <div className="relative grid min-h-[28rem] place-items-center p-6 sm:p-12">
             <div className="glass max-w-sm rounded-2xl p-6">
-              <Eyebrow index={5} label="glass" active />
+              <Eyebrow label="glass" active />
               <p className="text-text-muted mt-3 text-sm">
                 Jet Black at 40% over a 16px blur, a hairline border and a Soft
                 White highlight along the top edge. The panel sits on a flame
@@ -200,7 +200,7 @@ export default function DesignPage() {
         </div>
       </Section>
 
-      <Section id="motion" index={6} title="reveal">
+      <Section id="motion" title="reveal">
         <p className="text-text-muted mt-6 max-w-prose">
           Each card below fades up 1.5rem on the shared expo-out curve as it
           scrolls in, 0.1s apart. With reduced motion or without JS they are
@@ -226,18 +226,16 @@ export default function DesignPage() {
 /** A chapter of this page: eyebrow, h2 and content. The id is also the eyebrow label. */
 function Section({
   id,
-  index,
   title,
   children,
 }: {
   id: string;
-  index: number;
   title: string;
   children: React.ReactNode;
 }) {
   return (
     <section aria-labelledby={id} className="mt-24">
-      <Eyebrow index={index} label={id} />
+      <Eyebrow label={id} />
       <h2 id={id} className="mt-4">
         {title}
       </h2>

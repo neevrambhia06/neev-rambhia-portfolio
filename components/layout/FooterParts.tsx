@@ -11,19 +11,6 @@ import {
 import { profile } from "@/content/profile";
 import { firstChapter } from "@/lib/chapters";
 import { scrollToChapter } from "@/components/providers/SmoothScrollProvider";
-import { LocalClock } from "@/components/ui/LocalClock";
-
-const { city, country, zoneLabel } = profile.location;
-
-/** "thane, in · 12:37 ist", ticking on the minute. */
-export function LocalTime() {
-  return (
-    <p>
-      {city.toLowerCase()}, {country.toLowerCase()} · <LocalClock />{" "}
-      {zoneLabel.toLowerCase()}
-    </p>
-  );
-}
 
 const toOpacity = transform([0, 0.9], [0.15, 1]);
 

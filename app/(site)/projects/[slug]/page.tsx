@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-/** The case study's parts, in reading order; each gets a numbered eyebrow. */
+/** The case study's parts, in reading order; each gets an eyebrow. */
 const parts = [
   "problem",
   "solution",
@@ -76,7 +76,7 @@ function SectionText({ body, bullets }: { body: string[]; bullets: string[] }) {
 
 /**
  * A case study: header with the links out, the cover in a flame glow, the
- * parts with something written under numbered eyebrows, any gallery images,
+ * parts with something written under their eyebrows, any gallery images,
  * then the next project in `order` (wrapping round to the first).
  */
 export default async function ProjectPage({ params }: Props) {
@@ -85,7 +85,7 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
 
   const { caseStudy } = project;
-  // A part with nothing written is skipped: "01 / 04", never an empty part.
+  // A part with nothing written is skipped, never shown empty.
   const sections = parts.flatMap((id) => {
     const body = written(caseStudy[id].body);
     const bullets = written(caseStudy[id].bullets);
@@ -178,12 +178,10 @@ export default async function ProjectPage({ params }: Props) {
       </div>
 
       <article className="mx-auto mt-16 w-full max-w-7xl px-5 md:mt-24 md:px-8">
-        {sections.map(({ id, body, bullets }, i) => (
+        {sections.map(({ id, body, bullets }) => (
           <section key={id} className={partGrid}>
             <Eyebrow
               as="h2"
-              index={i + 1}
-              total={sections.length}
               label={id}
               className="lg:sticky lg:top-[calc(var(--nav-height)+2rem)] lg:self-start"
             />

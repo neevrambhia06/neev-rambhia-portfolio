@@ -92,7 +92,6 @@ export function ProjectCarousel({
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     if (!pinned) return;
     progress.set(latest);
-    setIndex(Math.round(latest * (count - 1)));
   });
 
   // Pinned: measure how far the track travels, now and on resize.
@@ -112,7 +111,6 @@ export function ProjectCarousel({
       );
       shift.set(x.get());
       progress.set(scrollYProgress.get());
-      setIndex(Math.round(scrollYProgress.get() * (count - 1)));
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -220,12 +218,6 @@ export function ProjectCarousel({
                 className="bg-accent absolute inset-0 origin-left"
               />
             </div>
-            <p
-              aria-hidden="true"
-              className="text-label text-text-muted font-mono tabular-nums"
-            >
-              {pad(index + 1)} / {pad(count)}
-            </p>
             {!pinned && (
               <div className="flex gap-2">
                 <StepButton
@@ -428,5 +420,3 @@ function useMatches(query: string) {
   }, [query]);
   return matches;
 }
-
-const pad = (n: number) => String(n).padStart(2, "0");

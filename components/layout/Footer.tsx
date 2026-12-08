@@ -5,11 +5,7 @@ import { type ChapterId, getChapter } from "@/lib/chapters";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PlainLink } from "@/components/ui/PlainLink";
 import { ChapterLink } from "@/components/layout/ChapterLink";
-import {
-  BackToTop,
-  FooterWordmark,
-  LocalTime,
-} from "@/components/layout/FooterParts";
+import { BackToTop, FooterWordmark } from "@/components/layout/FooterParts";
 
 const FOOTER: ChapterId = "footer";
 
@@ -27,8 +23,8 @@ const link =
   "text-text hover:text-accent ease-expo inline-flex min-h-11 items-center transition-colors duration-200";
 
 /**
- * Chapter 09: page links, socials and local time, then the name, large.
- * Server-rendered; the clock, the wordmark and "back to top" are client parts.
+ * Chapter 09: page links, socials and where Neev is based, then the name,
+ * large. Server-rendered; the wordmark and "back to top" are client parts.
  */
 export function Footer() {
   const headingId = `${FOOTER}-heading`;
@@ -97,10 +93,11 @@ export function Footer() {
           </div>
 
           <div className="col-span-2 md:col-span-1">
-            <p className={columnLabel}>local time</p>
-            <div className="text-text text-button mt-3 flex min-h-11 items-center font-mono">
-              <LocalTime />
-            </div>
+            <p className={columnLabel}>based in</p>
+            <p className="text-text text-button mt-3 flex min-h-11 items-center font-mono">
+              {profile.location.city.toLowerCase()},{" "}
+              {profile.location.region.toLowerCase()}
+            </p>
           </div>
         </div>
       </div>

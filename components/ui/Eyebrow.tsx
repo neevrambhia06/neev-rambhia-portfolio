@@ -1,26 +1,15 @@
 import { cn } from "@/lib/utils";
-import {
-  type ChapterId,
-  getChapter,
-  lastChapterNumber,
-  padChapter,
-} from "@/lib/chapters";
+import { type ChapterId, getChapter } from "@/lib/chapters";
 
 type EyebrowProps = (
   | {
-      /** A home-page chapter from lib/chapters: number and name come from there. */
+      /** A home-page chapter from lib/chapters: its name comes from there. */
       chapter: ChapterId;
-      index?: never;
       label?: never;
-      total?: never;
     }
   | {
-      /** For pages outside the home chapters (the design page): 0–9. */
-      index: number;
-      /** Lowercase name, e.g. "design system". */
+      /** Lowercase name, e.g. "design system" or a case study's "problem". */
       label: string;
-      /** The number after the slash, when it isn't the home page's 09. */
-      total?: number;
       chapter?: never;
     }
 ) & {
@@ -32,10 +21,9 @@ type EyebrowProps = (
 };
 
 /**
- * Chapter eyebrow above a chapter's h2: "03 / 09 selected work" in mono.
- * The dot hangs in the margin, so the text lines up with the content below
- * whether or not the dot shows.
- * Screen readers hear "Chapter 3 of 9: selected work".
+ * Chapter eyebrow above a chapter's h2: "● selected work" in mono. The dot
+ * hangs in the margin, so the text lines up with the content below whether
+ * or not the dot shows.
  */
 export function Eyebrow({
   active = false,
@@ -43,10 +31,7 @@ export function Eyebrow({
   className,
   ...props
 }: EyebrowProps) {
-  const { number, title } = props.chapter
-    ? getChapter(props.chapter)
-    : { number: props.index, title: props.label };
-  const total = props.total ?? lastChapterNumber;
+  const title = props.chapter ? getChapter(props.chapter).title : props.label;
 
   return (
     <Tag
@@ -63,15 +48,7 @@ export function Eyebrow({
           active && "bg-accent"
         )}
       />
-      <span className="whitespace-nowrap">
-        <span aria-hidden="true">
-          {padChapter(number)} / {padChapter(total)}
-        </span>
-        <span className="sr-only">
-          Chapter {number} of {total}:
-        </span>{" "}
-        {title}
-      </span>
+      <span className="whitespace-nowrap">{title}</span>
     </Tag>
   );
 }

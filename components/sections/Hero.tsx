@@ -14,10 +14,10 @@ import { existsInPublic } from "@/lib/public-files";
 const hasPortrait = existsInPublic(profile.portrait.src);
 
 /**
- * Chapter 01. Static layout: the intro sequence and the hero's motion come
- * later (R3b). Phones stack headline, portrait, buttons, widget; from lg the
- * portrait stands in the middle between two columns. The giant wordmark is
- * cut off by the section's bottom edge.
+ * Chapter 01. Phones stack headline, buttons, portrait, then the "now
+ * building" link; from lg the portrait stands in the middle between two
+ * columns, with the buttons and the link on one line along its foot. The
+ * giant wordmark is cut off by the section's bottom edge.
  */
 export function Hero() {
   const { headline } = profile;
@@ -72,11 +72,11 @@ export function Hero() {
 
         <Portrait />
 
-        <div className="relative z-10 flex flex-col gap-8 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:w-full lg:max-w-[20rem] lg:self-center lg:justify-self-end">
-          {building && (
+        {building && (
+          <div className="relative z-10 lg:col-start-3 lg:row-start-2 lg:self-center lg:justify-self-end">
             <Link
               href={`/projects/${building.slug}`}
-              className="glass group ease-expo hover:border-accent flex min-h-11 items-center gap-3 self-start rounded-2xl px-4 py-3 transition-colors duration-200"
+              className="glass group ease-expo hover:border-accent inline-flex min-h-11 items-center gap-3 rounded-2xl px-4 py-3 transition-colors duration-200"
             >
               <span
                 aria-hidden="true"
@@ -94,23 +94,8 @@ export function Hero() {
                 className="text-text-muted group-hover:text-accent ease-expo size-4 shrink-0 transition-colors duration-200"
               />
             </Link>
-          )}
-          <ul className="divide-hairline border-hairline divide-y border-y">
-            {profile.stats
-              .filter((stat) => stat.heroLabel)
-              .map((stat) => (
-                <li key={stat.value} className="py-4">
-                  <p className="font-heading text-h2 leading-none font-bold tracking-tight">
-                    {stat.value}
-                    {stat.unit && ` ${stat.unit}`}
-                  </p>
-                  <p className="text-label text-text-muted mt-2 font-mono">
-                    {stat.heroLabel}
-                  </p>
-                </li>
-              ))}
-          </ul>
-        </div>
+          </div>
+        )}
       </div>
 
       {/* The name is in the h1; this is its picture. */}

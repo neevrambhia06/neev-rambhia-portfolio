@@ -19,13 +19,13 @@ export type Stat = {
   unit?: string;
   /** What it counts, under the figure in chapter 04. */
   label: string;
-  /** Shorter label for the hero widget. Only the stats it shows have one. */
-  heroLabel?: string;
   /**
    * Slug of the project the figure belongs to. Its card in chapter 03 wears
    * it as a Flame Orange tag: "top 10 · buildathon 2026".
    */
   project?: string;
+  /** The label in that tag, when `label` names the project itself. */
+  tag?: string;
 };
 
 export type Profile = {
@@ -40,7 +40,7 @@ export type Profile = {
   portrait: { src: string; alt: string };
   /** Slug (content/projects.ts) of the project in the hero's "now building" widget. */
   nowBuilding: string;
-  /** Chapter 04's figures; those with a heroLabel also sit in the hero. */
+  /** Chapter 04's figures. */
   stats: Stat[];
   /** The dossier card's "focus" row, joined with " · ". */
   focus: string[];
@@ -58,15 +58,13 @@ export type Profile = {
     /** Site-relative path to the résumé PDF in public/. */
     resume: string;
   };
-  /** Where Neev is, for the footer's local time. */
+  /** Where Neev is based: the dossier's "base" row and the footer. */
   location: {
     city: string;
+    /** State or province, shown after the city. */
+    region: string;
     /** ISO 3166 country code. */
     country: string;
-    /** IANA time zone. */
-    timeZone: string;
-    /** Short zone name shown after the time. */
-    zoneLabel: string;
   };
   education: Education[];
   certifications: string[];
@@ -85,14 +83,13 @@ export const profile: Profile = {
     {
       value: "Top 10",
       label: "Buildathon 2026, with CodeAtlas",
-      heroLabel: "Buildathon 2026",
       project: "codeatlas",
+      tag: "Buildathon 2026",
     },
     {
       value: "15–20",
       unit: "s",
       label: "Voltpark booking confirmation",
-      heroLabel: "Voltpark bookings",
     },
     { value: "1,000", label: "payroll records automated" },
     { value: "100", label: "concurrent users across 5 role tiers" },
@@ -123,12 +120,7 @@ export const profile: Profile = {
     linkedin: "https://www.linkedin.com/in/neevrambhia",
     resume: "/resume.pdf",
   },
-  location: {
-    city: "Thane",
-    country: "IN",
-    timeZone: "Asia/Kolkata",
-    zoneLabel: "IST",
-  },
+  location: { city: "Mumbai", region: "Maharashtra", country: "IN" },
   education: [
     {
       degree: "B.E. Artificial Intelligence & Machine Learning",

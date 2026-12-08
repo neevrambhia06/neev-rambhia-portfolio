@@ -1,7 +1,6 @@
 import { profile, type Education } from "@/content/profile";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LineReveal } from "@/components/ui/LineReveal";
-import { LocalClock } from "@/components/ui/LocalClock";
 import { Words } from "@/components/ui/Words";
 import { cn } from "@/lib/utils";
 
@@ -81,7 +80,7 @@ function FileCard() {
       <dl className="px-5 font-mono text-[0.8125rem] leading-[1.6] md:px-6">
         <Row term="role">{profile.role}</Row>
         <Row term="base">
-          {location.city}, {location.country}
+          {location.city}, {location.region}
         </Row>
         <Row term="education">
           <School entry={current} />
@@ -97,9 +96,6 @@ function FileCard() {
             <StatusDot open={availability.open} />
             {availability.label}
           </span>
-        </Row>
-        <Row term="local time">
-          <LocalClock /> {location.zoneLabel}
         </Row>
       </dl>
     </div>

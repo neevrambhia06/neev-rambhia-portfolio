@@ -1,19 +1,19 @@
 /**
  * The home page's chapters, 00–09, in page order. The single source for the
- * nav counter, the menu, the footer's page links and every chapter eyebrow.
- * Each `id` is the id of the chapter's element on the home page. Numbers are
- * fixed: a disabled chapter keeps its number, and the total stays "/ 09".
+ * menu, the footer's page links and every chapter eyebrow. Each `id` is the
+ * id of the chapter's element on the home page. Numbers are fixed (the menu
+ * shows them): a disabled chapter keeps its number.
  */
 export type Chapter = {
   /** Element id on the home page, and the `/#id` anchor. */
   id: string;
-  /** 0–9. */
+  /** 0–9: the menu's numbers, and the order chapters come in. */
   number: number;
-  /** Lowercase name shown after the counter: "03 / 09 selected work". */
+  /** Lowercase name, shown in the eyebrow: "selected work". */
   title: string;
   /**
    * False while the chapter has no section on the home page: it is left out
-   * of the nav counter, the menu and the footer, so nothing links to it.
+   * of the nav, the menu and the footer, so nothing links to it.
    * "with-posts": shown only while content/blog has a published post.
    */
   enabled: boolean | "with-posts";
@@ -72,7 +72,7 @@ export type ChapterId = ChapterEntry["id"];
 export type EnabledChapterId = EnabledChapter["id"];
 
 /**
- * The chapters to show and link to: the counter, the menu, the footer.
+ * The chapters to show and link to: the nav, the menu, the footer.
  * `hasPosts` comes from lib/blog (server only), so client components get
  * this list as a prop from the root layout.
  */
@@ -96,14 +96,11 @@ export const chapterForAlias = (alias: string): ChapterId | undefined =>
 /** Chapter 00 is the top of the page: "back to top" and the wordmark go there. */
 export const firstChapter = chapters[0];
 
-/** The number after the slash: "/ 09". */
-export const lastChapterNumber = chapters[chapters.length - 1].number;
-
 export function getChapter(id: ChapterId): Chapter {
   return chapters.find((chapter) => chapter.id === id)!;
 }
 
-/** 3 → "03". */
+/** 3 → "03", for the menu. */
 export const padChapter = (n: number) => String(n).padStart(2, "0");
 
 /** Where a chapter lives: "/#work", or "/" for chapter 00. */

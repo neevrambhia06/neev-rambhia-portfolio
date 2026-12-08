@@ -1,31 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  motion,
-  stagger,
-  useAnimate,
-  useMotionValue,
-  useTransform,
-} from "framer-motion";
+import { stagger, useAnimate } from "framer-motion";
 import { profile } from "@/content/profile";
 import { INTRO_SEEN_KEY } from "@/lib/intro";
 import { ease } from "@/lib/motion";
 
-/** In and out, for the counter and the curtain. */
+/** In and out, for the curtain. */
 const easeInOut = [0.76, 0, 0.24, 1] as const;
 
 /**
- * Chapter 00: a Jet Black curtain over the server-rendered hero. A counter
- * runs to 100%, the name rises in letter by letter, then the curtain lifts
- * (about 1.45 s). It's decorative (aria-hidden, no pointer events), and any
+ * Chapter 00: a Jet Black curtain over the server-rendered hero. The name
+ * rises in letter by letter, holds for a beat, then the curtain lifts (about
+ * 1.15 s in all). It's decorative (aria-hidden, no pointer events), and any
  * scroll, key or tap finishes it at once.
  */
 export function Intro() {
   const [scope, animate] = useAnimate<HTMLDivElement>();
   const [finished, setFinished] = useState(false);
-  const count = useMotionValue(0);
-  const percent = useTransform(count, (value) => `${Math.round(value)}%`);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -48,16 +40,16 @@ export function Intro() {
 
     let cancelled = false;
     const controls = animate([
-      [count, 100, { duration: 0.8, ease: easeInOut }],
+      // The last of the 12 letters lands at about 0.63 s.
       [
         "[data-letter]",
         { y: ["110%", "0%"] },
-        { duration: 0.35, ease, delay: stagger(0.025), at: 0.5 },
+        { duration: 0.35, ease, delay: stagger(0.025), at: 0 },
       ],
       [
         scope.current,
         { clipPath: ["inset(0% 0% 0% 0%)", "inset(0% 0% 100% 0%)"] },
-        { duration: 0.4, ease: easeInOut, at: 1.05 },
+        { duration: 0.4, ease: easeInOut, at: 0.75 },
       ],
     ]);
     controls.then(() => {
@@ -77,7 +69,7 @@ export function Intro() {
       controls.stop();
       events.forEach((type) => window.removeEventListener(type, skip));
     };
-  }, [animate, count, scope]);
+  }, [animate, scope]);
 
   if (finished) return null;
 
@@ -100,9 +92,6 @@ export function Intro() {
           </span>
         ))}
       </p>
-      <motion.p className="text-label text-text-muted absolute bottom-6 left-5 font-mono tabular-nums md:bottom-8 md:left-8">
-        {percent}
-      </motion.p>
     </div>
   );
 }
