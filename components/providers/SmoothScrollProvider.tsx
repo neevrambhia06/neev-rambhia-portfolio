@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import type Lenis from "lenis";
+import type { VirtualScrollData } from "lenis";
 import { ReactLenis, useLenis } from "lenis/react";
 import { useReducedMotion } from "framer-motion";
 import {
@@ -23,10 +24,32 @@ export function SmoothScrollProvider({
   const prefersReduced = useReducedMotion();
 
   return (
-    <ReactLenis root options={{ lerp: 0.1, smoothWheel: !prefersReduced }}>
+    <ReactLenis
+      root
+      options={{
+        lerp: 0.1,
+        smoothWheel: !prefersReduced,
+        virtualScroll: leaveShiftWheel,
+      }}
+    >
       <LenisBridge />
       {children}
     </ReactLenis>
+  );
+}
+
+/**
+ * Lenis leaves a sideways gesture (|deltaX| ≥ |deltaY|) over an element with
+ * data-lenis-prevent-horizontal to the browser, and smooth-scrolls the page
+ * for the rest. Shift+wheel is sideways too, but some browsers report it as
+ * deltaY: leave that to the browser as well, which scrolls the element across.
+ */
+function leaveShiftWheel({ event }: VirtualScrollData) {
+  return !(
+    event instanceof WheelEvent &&
+    event.shiftKey &&
+    event.target instanceof Element &&
+    event.target.closest("[data-lenis-prevent-horizontal]")
   );
 }
 
@@ -109,15 +132,40 @@ function glideTo(top: number, instant: boolean) {
 
 /**
  * Scroll the page to `top` (px from the top), through Lenis when it runs so
- * the move eases like a wheel scroll. Reduced motion jumps.
+ * the move eases like a wheel scroll. `instant` (a drag) and reduced motion
+ * jump.
  */
-export function scrollPageTo(top: number) {
-  const immediate = prefersReducedMotion();
+export function scrollPageTo(
+  top: number,
+  { instant = false }: ScrollOptions = {}
+) {
+  const immediate = instant || prefersReducedMotion();
   if (rootLenis) {
     rootLenis.scrollTo(top, { immediate, duration: 0.8 });
   } else {
-    window.scrollTo({ top, behavior: immediate ? "auto" : "smooth" });
+    window.scrollTo({ top, behavior: immediate ? "instant" : "smooth" });
   }
+}
+
+/**
+ * Move the page `delta` px as one wheel tick does: eased by Lenis, adding to
+ * a scroll already under way, and kept between `min` and `max`. Returns
+ * false when it can't move (already at that edge, or the page is locked), so
+ * the caller can leave the event to the browser.
+ */
+export function nudgePage(delta: number, min: number, max: number) {
+  const lenis = rootLenis;
+  if (lenis?.isStopped) return false;
+  const from = lenis ? lenis.targetScroll : window.scrollY;
+  const to = Math.min(max, Math.max(min, from + delta));
+  if (Math.abs(to - from) < 0.5) return false;
+  if (lenis) {
+    const { lerp, duration, easing } = lenis.options;
+    lenis.scrollTo(to, { programmatic: false, lerp, duration, easing });
+  } else {
+    window.scrollTo({ top: to, behavior: "instant" });
+  }
+  return true;
 }
 
 /**
