@@ -1,79 +1,39 @@
 import { ImageResponse } from "next/og";
-import { LogoMark } from "@/lib/og";
+import { ogOptions, ogSize, SocialCard } from "@/lib/og";
 import { palette } from "@/lib/palette";
 import { profile } from "@/content/profile";
 
-export const alt = "Neev Rambhia, AI/ML engineer and full-stack developer";
-export const size = { width: 1200, height: 630 };
+export const alt = `${profile.name}, ${profile.role}`;
+export const size = ogSize;
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
   return new ImageResponse(
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        backgroundColor: palette.bg,
-        color: palette.text,
-        padding: "72px 80px 64px",
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center" }}>
-        <LogoMark size={96} />
-      </div>
-
-      <div style={{ display: "flex", flexDirection: "column" }}>
-        <div
-          style={{
-            display: "flex",
-            fontSize: 112,
-            fontWeight: 700,
-            letterSpacing: -4,
-            lineHeight: 1,
-          }}
-        >
-          {profile.name}
-        </div>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            flexWrap: "wrap",
-            marginTop: 32,
-            fontSize: 36,
-            color: palette.textMuted,
-          }}
-        >
-          {profile.role}
-        </div>
-      </div>
-
+    <SocialCard>
       <div
         style={{
           display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          borderTop: `2px solid ${palette.text}`,
-          paddingTop: 24,
-          fontSize: 26,
-          color: palette.textMuted,
-          letterSpacing: 1,
+          fontSize: 168,
+          fontWeight: 700,
+          letterSpacing: -7,
+          lineHeight: 0.9,
         }}
       >
-        <div style={{ display: "flex" }}>neevrdev.vercel.app</div>
-        <div
-          style={{
-            display: "flex",
-            width: 48,
-            height: 6,
-            backgroundColor: palette.accent,
-          }}
-        />
+        {profile.name.toLowerCase()}
       </div>
-    </div>,
-    { ...size }
+      <div
+        style={{
+          display: "flex",
+          marginTop: 28,
+          maxWidth: 980,
+          fontSize: 38,
+          lineHeight: 1.3,
+          color: palette.textMuted,
+        }}
+      >
+        {profile.role}
+      </div>
+    </SocialCard>,
+    await ogOptions()
   );
 }

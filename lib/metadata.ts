@@ -61,7 +61,7 @@ const siteOgImage = {
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "Neev Rambhia, AI/ML engineer and full-stack developer",
+  alt: `${profile.name}, ${profile.role}`,
 };
 
 type PageMetadataInput = {

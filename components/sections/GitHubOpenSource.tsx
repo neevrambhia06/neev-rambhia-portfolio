@@ -56,9 +56,6 @@ export async function GitHubOpenSource() {
               Open Source
             </h2>
           </div>
-          <p className="text-label text-text-muted hidden font-mono md:block">
-            06 / OPEN SOURCE
-          </p>
         </div>
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_2fr] lg:gap-16">

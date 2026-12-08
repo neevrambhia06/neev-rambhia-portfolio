@@ -1,29 +1,62 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { duration, ease } from "@/lib/motion";
+import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
+import { prefersReducedMotion } from "@/lib/motion";
 
-// False until the first template has mounted after a full page load. Later mounts
-// (client-side navigations) fade in; the first one shows the server HTML as is.
+/** In and out, as the intro's curtain moves. */
+const easeInOut = [0.76, 0, 0.24, 1] as const;
+
+// False until the first page has mounted after a full load. That page shows
+// its server HTML as is; only later pages (client navigations) get a curtain.
 let hasHydrated = false;
 
+/**
+ * Wraps every page. Each route sits under the (site) group, so Next keys this
+ * template the same for all of them and never remounts it: the curtain is
+ * keyed by the pathname instead, so it plays on every page change (a hash
+ * or search change on the same page doesn't count).
+ */
 export default function Template({ children }: { children: React.ReactNode }) {
-  const [animateIn] = useState(() => hasHydrated);
-  // Only consulted when animateIn is true, which never happens during hydration.
-  const reduceMotion = useReducedMotion();
+  const pathname = usePathname();
+  return (
+    <>
+      {children}
+      <PageCurtain key={pathname} />
+    </>
+  );
+}
+
+/**
+ * A Jet Black curtain that covers the new page the moment it renders, then
+ * lifts off it (about half a second). Decorative: aria-hidden and no pointer
+ * events, so the page underneath can be read and used throughout. Skipped
+ * under reduced motion. Focus moves to the new page's main landmark, unless
+ * the link was to a chapter ("/#work"), which takes focus itself.
+ */
+function PageCurtain() {
+  // State, not the module flag: Strict Mode runs the first page's effect
+  // twice, and the second run must still know it's the first page.
+  const [firstPage] = useState(() => !hasHydrated);
+  const [play] = useState(() => !firstPage && !prefersReducedMotion());
+  const [lifted, setLifted] = useState(false);
 
   useEffect(() => {
     hasHydrated = true;
-  }, []);
+    if (firstPage || window.location.hash) return;
+    document.getElementById("main-content")?.focus({ preventScroll: true });
+  }, [firstPage]);
 
+  if (!play || lifted) return null;
   return (
     <motion.div
-      initial={animateIn && !reduceMotion ? { opacity: 0 } : false}
-      animate={{ opacity: 1 }}
-      transition={{ duration: duration.base, ease }}
-    >
-      {children}
-    </motion.div>
+      aria-hidden="true"
+      className="bg-bg pointer-events-none fixed inset-0 z-[55]"
+      initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
+      animate={{ clipPath: "inset(0% 0% 100% 0%)" }}
+      transition={{ duration: 0.5, ease: easeInOut, delay: 0.08 }}
+      onAnimationComplete={() => setLifted(true)}
+    />
   );
 }

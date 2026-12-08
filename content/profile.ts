@@ -46,8 +46,6 @@ export type Profile = {
   focus: string[];
   /** The dossier card's "status" row. `open` lights the Flame Orange dot. */
   availability: { open: boolean; label: string };
-  tagline: string;
-  aboutHeadline: string;
   bio: string[];
   interests: string[];
   leadershipNote: string;
@@ -96,10 +94,6 @@ export const profile: Profile = {
   ],
   focus: ["AI systems", "full-stack products"],
   availability: { open: true, label: "available for new roles" },
-  tagline:
-    "Engineering intelligent systems and robust software products from first principles.",
-  aboutHeadline:
-    "I believe good products start with strong foundations — understanding the problem, architecting the system, and building technology that scales.",
   bio: [
     "I bridge the gap between artificial intelligence and product engineering. Currently studying AI/ML at A.P. Shah Institute of Technology (following a foundation in Computer Engineering from SBMP), I focus on writing clean, scalable, and maintainable code.",
     "My work spans training machine learning models, designing backend architectures, and crafting intuitive user interfaces. I don't just write code; I build systems that solve real problems.",
