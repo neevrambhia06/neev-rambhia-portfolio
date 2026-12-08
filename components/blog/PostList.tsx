@@ -76,11 +76,13 @@ export function PostList({ posts }: { posts: PostListItem[] }) {
             </time>
             <div className="min-w-0">
               <h2 className="font-heading text-h3 font-semibold">
+                {/* The row has no side padding: the layer reaches past the
+                    text, so the focus ring clears it. */}
                 <Link
                   href={`/blog/${post.slug}`}
                   className={cn(
                     stretchedLink,
-                    "decoration-accent decoration-2 underline-offset-[0.2em] group-hover:underline"
+                    "decoration-accent decoration-2 underline-offset-[0.2em] group-hover:underline after:-inset-x-3 after:rounded-2xl"
                   )}
                 >
                   {post.title}

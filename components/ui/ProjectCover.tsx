@@ -33,7 +33,9 @@ export function ProjectCover({
       sizes={sizes}
       priority={priority}
       draggable={false}
-      className="object-cover"
+      // Screenshots are wider than their frames: crop from the right, as a
+      // narrow browser window would, so the logo and headline stay in view.
+      className="object-cover object-left"
     />
   ) : (
     <div

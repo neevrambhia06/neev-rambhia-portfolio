@@ -12,7 +12,7 @@ Rules for any coding agent in this repo: a Next.js 15 (App Router) + Tailwind v4
 - Glass: one recipe only (the `glass` utility in `globals.css`).
 - Motion: Framer Motion + Lenis only. Do not add GSAP, anime.js or other animation libraries. Every animation has a still fallback under prefers-reduced-motion (use `useReducedMotion`), and nothing hides content from screen readers or keyboard users. No scroll-jacking beyond the one pinned carousel.
 - UI components copied from reactbits.dev, 21st.dev, skiper-ui.com, reui.io or ui.watermelon.sh go in `components/ui` as single files, restyled to these tokens, with their dependencies checked first. Never install a whole kit.
-- Performance: home page First Load JS stays under ~220 kB (it's 185 kB now). Images via `next/image` with `sizes`; the hero portrait is the LCP image (`priority`).
+- Performance: home page First Load JS stays under ~220 kB (193 kB at the last build). Images via `next/image` with `sizes`; the hero portrait is the LCP image (`priority`).
 - Accessibility: real buttons and links, visible focus (Flame Orange 2px outline), 4.5:1 text contrast, alt text on every image, touch targets at least 44px.
 
 ## CSS units

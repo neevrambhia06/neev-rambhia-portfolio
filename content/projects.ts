@@ -64,7 +64,7 @@ export const projects: Project[] = [
       "Maps a codebase's architecture, user journeys and logic gaps, with evidence for every claim.",
     cover: {
       src: "/projects/codeatlas-1.png",
-      alt: "CodeAtlas analysis dashboard",
+      alt: "CodeAtlas landing page",
     },
     summary:
       "AI Software Reasoning Engine that reconstructs architecture, capabilities, user journeys, and logic gaps directly from source repositories.",
@@ -122,7 +122,7 @@ export const projects: Project[] = [
     title: "Voltpark",
     outcome:
       "Cut EV charging booking confirmation to 15–20 seconds with Razorpay and barcodes.",
-    cover: { src: "/projects/voltpark-1.png", alt: "Voltpark dashboard" },
+    cover: { src: "/projects/voltpark-1.png", alt: "Voltpark landing page" },
     summary:
       "A smart parking and EV charging platform unifying discovery, booking, and property management across multiple user roles.",
     tech: [
@@ -177,13 +177,13 @@ export const projects: Project[] = [
     slug: "royalty-auditor",
     title: "Royalty Auditor",
     outcome:
-      "Audits 100k+ play logs for underpaid royalties, expired licenses and out-of-territory plays.",
+      "Audits 100k+ synthetic play logs for underpaid royalties, expired licenses and out-of-territory plays.",
     cover: {
       src: "/projects/royalty-auditor-1.png",
       alt: "Royalty Auditor executive dashboard",
     },
     summary:
-      "Finds the royalties streaming platforms owe but don't pay, by checking 100k+ play logs against tiered licensing contracts.",
+      "Finds the royalties streaming platforms owe but don't pay, by checking 100k+ synthetic play logs against tiered licensing contracts.",
     tech: ["FastAPI", "React", "SQLite", "SQLAlchemy", "Recharts"],
     links: {
       github: "https://github.com/neevrambhia06/royalty-auditor",
@@ -196,7 +196,7 @@ export const projects: Project[] = [
         "Streaming platforms owe royalties under tiered licensing contracts, and some of that money never gets paid. Finding it means checking every play against its contract: what the tiered rates say it's worth, whether the license was still valid, and whether the contract covers the territory it was played in.",
       ]),
       solution: section("solution", "Solution", [
-        "Royalty Auditor checks 100k+ play logs against tiered licensing contracts and flags underpayments, expired licenses and plays in territories a contract doesn't cover. One API call, POST /api/audit/run, runs an audit.",
+        "Royalty Auditor checks 100k+ synthetic play logs against tiered licensing contracts and flags underpayments, expired licenses and plays in territories a contract doesn't cover. One API call, POST /api/audit/run, runs an audit.",
       ]),
       architecture: section(
         "architecture",
@@ -217,10 +217,10 @@ export const projects: Project[] = [
         "Read endpoints serve stats, contracts, logs, payments, audit results, violations, traces and usage aggregation. The data is synthetic: a generator script writes 100k+ play logs to SQLite.",
       ]),
       challenges: section("challenges", "Challenges", [
-        "TODO(content): what was hard to build? Not in the README.",
+        "TODO(content): what was hard to build? Not in the README, and no other doc covers it.",
       ]),
       result: section("result", "Result", [
-        "TODO(content): what audits found, or how fast they run. The README has no figures beyond the 100k+ logs.",
+        "On a synthetic set of 1,000 contracts, it flagged $52,340 in leakage and 142 violations.",
       ]),
     },
   },
@@ -262,10 +262,12 @@ export const projects: Project[] = [
         ]
       ),
       challenges: section("challenges", "Challenges", [
-        "TODO(content): what was hard to build? Not in the README.",
+        "Four kinds of user, on two kinds of screen: students and technicians on their phones, often on the move or at the repair itself, and faculty and administrators at desks.",
+        "Reporting had to stay quick, with a ticket filed in under 30 seconds. Technicians needed quick status taps on a phone; dispatchers needed dense views they could scan.",
+        "The accessibility target is WCAG 2.1 AA: 4.5:1 contrast for text, 44 × 44 px touch targets, visible keyboard focus and support for reduced motion.",
       ]),
       result: section("result", "Result", [
-        "TODO(content): who uses it, and what changed. Not in the README.",
+        "TODO(content): who uses it, and what changed. Neither the README nor PRODUCT.md has outcomes.",
       ]),
     },
   },
@@ -273,7 +275,7 @@ export const projects: Project[] = [
     slug: "codespace",
     title: "CodeSpace",
     outcome:
-      "Lighthouse 90 for performance and 100 for accessibility, with role checks in every Server Action.",
+      "Lighthouse 95 for performance and 100 for accessibility on its dashboard, with role checks in every Server Action.",
     cover: { src: "/projects/codespace-1.png", alt: "CodeSpace landing page" },
     summary:
       "An IDE-style workspace for developers: projects, tasks, code snippets and notes in one place, with role-based access checked on the server.",
@@ -286,7 +288,7 @@ export const projects: Project[] = [
     order: 5,
     caseStudy: {
       problem: section("problem", "Problem", [
-        "TODO(content): the problem it solves. The README says what CodeSpace is, not why it was built.",
+        "TODO(content): the problem it solves. The README, ARCHITECTURE.md and PERFORMANCE.md say what CodeSpace is, not why it was built.",
       ]),
       solution: section("solution", "Solution", [
         "CodeSpace puts a developer's projects, tasks, code snippets and notes in one IDE-style interface, with real role-based access.",
@@ -309,10 +311,12 @@ export const projects: Project[] = [
         ]
       ),
       challenges: section("challenges", "Challenges", [
-        "TODO(content): what was hard to build? Not in the README.",
+        'Keeping JavaScript off the page. Components are Server Components by default, and "use client" goes as far down the tree as it can, onto the interactive leaves. Server content passed into a client wrapper goes in as children, so it stays on the server.',
+        "Measuring the right page. An earlier Lighthouse audit had scored /login, not the dashboard: a route conflict let a starter page win /, and the signed-out crawler was sent to the login page. After the route was fixed, the dashboard was audited again, signed in as an admin.",
+        "That audit found two colours under WCAG AA: muted text at 4.39:1 and red link text at 3.76:1. Both went one Tailwind step darker, to gray-600 and red-600, which took accessibility from 96 to 100.",
       ]),
       result: section("result", "Result", [
-        "Lighthouse: 90 for performance, 100 for accessibility, and 178 ms of total blocking time.",
+        "Lighthouse on the signed-in dashboard, in a production build: 95 for performance and 100 for accessibility, with a 1.1 s LCP, 0 ms of total blocking time and a CLS of 0.001.",
       ]),
     },
   },
@@ -329,7 +333,7 @@ export const projects: Project[] = [
       "Automated payroll calculation for 1,000 employee records, replacing manual computation with a single MVC-driven workflow.",
     tech: ["Java", "Servlets", "JSP", "JDBC", "SQLite", "HTML/CSS"],
     links: {
-      github: "https://github.com/neevrambhia06/Employee-Payroll-System",
+      github: "https://github.com/neevrambhia06/payroll-system",
     },
     featured: false,
     order: 6,
@@ -370,9 +374,6 @@ export const projects: Project[] = [
     summary:
       "Membership and payment management system supporting 4 membership tiers, tracking 500 active member records via MySQL.",
     tech: ["HTML", "CSS", "PHP", "MySQL"],
-    links: {
-      github: "https://github.com/neevrambhia06/Flex-Gym-Management-System",
-    },
     featured: false,
     order: 7,
     caseStudy: {
