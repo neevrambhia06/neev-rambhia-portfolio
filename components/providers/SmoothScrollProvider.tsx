@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import type Lenis from "lenis";
 import type { VirtualScrollData } from "lenis";
 import { ReactLenis, useLenis } from "lenis/react";
@@ -33,6 +34,7 @@ export function SmoothScrollProvider({
       }}
     >
       <LenisBridge />
+      <RouteScroll />
       {children}
     </ReactLenis>
   );
@@ -64,6 +66,50 @@ function LenisBridge() {
       if (rootLenis === lenis) rootLenis = undefined;
     };
   }, [lenis]);
+  return null;
+}
+
+/**
+ * Where a new page starts. A link to another page starts at its top: Next
+ * scrolls there too, but if Lenis is still easing from the last wheel or
+ * swipe, it writes the old page's position back on the next frame (clamped
+ * to the new page's height). Jumping through Lenis cancels that ease.
+ * Runs before paint, under the page curtain (app/template.tsx).
+ *
+ * Left alone: a link with a hash ("/#work"), which Next scrolls to and
+ * useChapterHash focuses; Back and Forward, where Next and the browser
+ * restore the position the page was left at; and the first page of a visit.
+ */
+function RouteScroll() {
+  const pathname = usePathname();
+  const lenis = useLenis();
+  const previous = useRef(pathname);
+  /** The path Back or Forward is going to, until that page renders. */
+  const traversing = useRef<string | null>(null);
+
+  useEffect(() => {
+    const onPopState = () => {
+      traversing.current = window.location.pathname;
+      // Stop a running ease where it is, so the restored position sticks.
+      rootLenis?.scrollTo(window.scrollY, { immediate: true, force: true });
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (pathname === previous.current) return;
+    previous.current = pathname;
+    const restoring = traversing.current === pathname;
+    traversing.current = null;
+    if (restoring || window.location.hash) return;
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true, force: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, lenis]);
+
   return null;
 }
 
