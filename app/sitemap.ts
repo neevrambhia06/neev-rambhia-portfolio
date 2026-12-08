@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/metadata";
-import { projects } from "@/content/projects";
 import { getAllPosts } from "@/lib/blog";
+import { projectsInOrder } from "@/lib/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // Dynamic project routes
-  const projectRoutes = projects.map((project) => ({
+  const projectRoutes = projectsInOrder.map((project) => ({
     url: `${baseUrl}/projects/${project.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,

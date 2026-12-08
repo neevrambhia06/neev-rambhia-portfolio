@@ -7,13 +7,9 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ProjectCover } from "@/components/ui/ProjectCover";
-import {
-  projects,
-  type CaseStudy,
-  type CaseStudySection,
-} from "@/content/projects";
+import { projects, type CaseStudy } from "@/content/projects";
 import { jsonLdScript, pageMetadata, siteConfig } from "@/lib/metadata";
-import { hasCover, projectTag } from "@/lib/projects";
+import { hasCover, nextProject, projectTag } from "@/lib/projects";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -46,6 +42,10 @@ const parts = [
   "result",
 ] as const satisfies readonly (keyof CaseStudy)[];
 
+/** The lines worth showing: not blank, not a "TODO(content): …" note. */
+const written = (lines: string[] = []) =>
+  lines.filter((line) => line.trim() !== "" && !line.trim().startsWith("TODO"));
+
 /** Case-study body text: Inter at 1.125rem. */
 const bodyText = "text-[1.125rem] leading-[1.7]";
 
@@ -53,17 +53,17 @@ const bodyText = "text-[1.125rem] leading-[1.7]";
 const partGrid =
   "border-hairline grid gap-6 border-t py-12 md:py-16 lg:grid-cols-[16rem_minmax(0,42rem)] lg:gap-x-12";
 
-function SectionText({ section }: { section: CaseStudySection }) {
+function SectionText({ body, bullets }: { body: string[]; bullets: string[] }) {
   return (
     <div className="text-text-muted space-y-5">
-      {section.body.map((paragraph, i) => (
+      {body.map((paragraph, i) => (
         <p key={i} className={bodyText}>
           {paragraph}
         </p>
       ))}
-      {section.bullets && (
+      {bullets.length > 0 && (
         <ul className="marker:text-text-muted list-disc space-y-3 pl-5">
-          {section.bullets.map((bullet, i) => (
+          {bullets.map((bullet, i) => (
             <li key={i} className={bodyText}>
               {bullet}
             </li>
@@ -76,8 +76,8 @@ function SectionText({ section }: { section: CaseStudySection }) {
 
 /**
  * A case study: header with the links out, the cover in a flame glow, the
- * six parts under numbered eyebrows, any gallery images, then the next
- * project (wrapping round to the first).
+ * parts with something written under numbered eyebrows, any gallery images,
+ * then the next project in `order` (wrapping round to the first).
  */
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
@@ -85,10 +85,13 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
 
   const { caseStudy } = project;
-  const sections = parts.flatMap((id) =>
-    caseStudy[id] ? [{ id, section: caseStudy[id] }] : []
-  );
-  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  // A part with nothing written is skipped: "01 / 04", never an empty part.
+  const sections = parts.flatMap((id) => {
+    const body = written(caseStudy[id].body);
+    const bullets = written(caseStudy[id].bullets);
+    return body.length || bullets.length ? [{ id, body, bullets }] : [];
+  });
+  const next = nextProject(project);
   const tag = projectTag(project.slug);
   const images =
     caseStudy.gallery?.filter((img): img is { alt: string; url: string } =>
@@ -175,7 +178,7 @@ export default async function ProjectPage({ params }: Props) {
       </div>
 
       <article className="mx-auto mt-16 w-full max-w-7xl px-5 md:mt-24 md:px-8">
-        {sections.map(({ id, section }, i) => (
+        {sections.map(({ id, body, bullets }, i) => (
           <section key={id} className={partGrid}>
             <Eyebrow
               as="h2"
@@ -184,7 +187,7 @@ export default async function ProjectPage({ params }: Props) {
               label={id}
               className="lg:sticky lg:top-[calc(var(--nav-height)+2rem)] lg:self-start"
             />
-            <SectionText section={section} />
+            <SectionText body={body} bullets={bullets} />
           </section>
         ))}
 

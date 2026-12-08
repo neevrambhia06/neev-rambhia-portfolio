@@ -1,6 +1,11 @@
 export type CaseStudySection = {
   id: string;
   heading: string;
+  /**
+   * Paragraphs, then `bullets` as a list. A blank line or a "TODO(content):
+   * …" note is a placeholder the case study never shows; a part left with
+   * nothing else is skipped, and the rest are numbered among themselves.
+   */
   body: string[];
   bullets?: string[];
 };
@@ -19,7 +24,7 @@ export type Project = {
   slug: string;
   title: string;
   summary: string;
-  /** One line on what it achieved, for its card in chapter 03. */
+  /** One line on what it achieved, on its card or /projects row. */
   outcome: string;
   /**
    * The card's screenshot, in public/: "/projects/<slug>-1.png". Until the
@@ -32,6 +37,12 @@ export type Project = {
     live?: string;
   };
   featured: boolean;
+  /**
+   * Where the project sits wherever projects are listed, 1 first: chapter
+   * 03's carousel, /projects, each case study's "next" link. lib/projects
+   * sorts by it; nothing relies on this array's order.
+   */
+  order: number;
   caseStudy: CaseStudy;
 };
 
@@ -62,6 +73,7 @@ export const projects: Project[] = [
       github: "https://github.com/neevrambhia06/CodeAtlas",
     },
     featured: true,
+    order: 1,
     caseStudy: {
       problem: section("problem", "Problem", [
         "Developers onboarding onto unfamiliar codebases spend days reading thousands of lines of code to understand what a system actually does. There was no tool that could transform an existing repository into business-level insight — capabilities, user journeys, and logic gaps — with evidence to back every claim.",
@@ -126,6 +138,7 @@ export const projects: Project[] = [
       live: "https://voltpark-kappa.vercel.app/",
     },
     featured: true,
+    order: 2,
     caseStudy: {
       problem: section("problem", "Problem", [
         "EV drivers needed a fast, reliable way to discover and book charging slots without manual filtering, while station owners needed a secure system to manage tiers of access and payments.",
@@ -161,6 +174,149 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "royalty-auditor",
+    title: "Royalty Auditor",
+    outcome:
+      "Audits 100k+ play logs for underpaid royalties, expired licenses and out-of-territory plays.",
+    cover: {
+      src: "/projects/royalty-auditor-1.png",
+      alt: "Royalty Auditor executive dashboard",
+    },
+    summary:
+      "Finds the royalties streaming platforms owe but don't pay, by checking 100k+ play logs against tiered licensing contracts.",
+    tech: ["FastAPI", "React", "SQLite", "SQLAlchemy", "Recharts"],
+    links: {
+      github: "https://github.com/neevrambhia06/royalty-auditor",
+      live: "https://digital-license-royalty-auditor.vercel.app/",
+    },
+    featured: true,
+    order: 3,
+    caseStudy: {
+      problem: section("problem", "Problem", [
+        "Streaming platforms owe royalties under tiered licensing contracts, and some of that money never gets paid. Finding it means checking every play against its contract: what the tiered rates say it's worth, whether the license was still valid, and whether the contract covers the territory it was played in.",
+      ]),
+      solution: section("solution", "Solution", [
+        "Royalty Auditor checks 100k+ play logs against tiered licensing contracts and flags underpayments, expired licenses and plays in territories a contract doesn't cover. One API call, POST /api/audit/run, runs an audit.",
+      ]),
+      architecture: section(
+        "architecture",
+        "Architecture",
+        [
+          "Each audit is a pipeline of single-purpose agents, orchestrated by AuditOrchestrator:",
+        ],
+        [
+          "ContractReaderAgent turns contract text into machine-checkable terms.",
+          "UsageAgent aggregates raw play logs per asset, in SQL.",
+          "RoyaltyAgent applies tiered rates and minimum guarantees.",
+          "AuditAgent compares what was owed with what the ledger shows was paid.",
+          "ViolationAgent flags expired-license and out-of-territory plays.",
+        ]
+      ),
+      development: section("development", "Development", [
+        "A FastAPI backend, with SQLAlchemy over SQLite, runs the agents and serves the results. The frontend is React 18 on Vite, with TanStack Query for data fetching and Recharts for charts. It's deployed on Vercel.",
+        "Read endpoints serve stats, contracts, logs, payments, audit results, violations, traces and usage aggregation. The data is synthetic: a generator script writes 100k+ play logs to SQLite.",
+      ]),
+      challenges: section("challenges", "Challenges", [
+        "TODO(content): what was hard to build? Not in the README.",
+      ]),
+      result: section("result", "Result", [
+        "TODO(content): what audits found, or how fast they run. The README has no figures beyond the 100k+ logs.",
+      ]),
+    },
+  },
+  {
+    slug: "fixora",
+    title: "Fixora",
+    outcome:
+      "Students and staff report campus issues in one form; maintenance works them from a live queue.",
+    cover: { src: "/projects/fixora-1.png", alt: "Fixora admin dashboard" },
+    summary:
+      "Campus maintenance without the WhatsApp group: report an issue in one form, fix it from a live queue, and see what keeps breaking.",
+    tech: ["React", "Spring Boot", "PostgreSQL", "Firebase", "Docker"],
+    links: {
+      github: "https://github.com/neevrambhia06/Fixora",
+      live: "https://fixora-issues-in-solution-out.vercel.app",
+    },
+    featured: true,
+    order: 4,
+    caseStudy: {
+      problem: section("problem", "Problem", [
+        "Campus maintenance needs more than a WhatsApp group. Students and staff need one place to report what's broken, the maintenance team needs a queue to work from, and admins need to see what keeps breaking, and where.",
+      ]),
+      solution: section("solution", "Solution", [
+        "Fixora gives each of them their own part of one app: a short form to report an issue, a live queue to work through, and an admin dashboard with analytics.",
+      ]),
+      architecture: section("architecture", "Architecture", [
+        "The frontend is React 19 on Vite, with a live issue feed from Firebase Firestore. The backend is a Spring Boot 3.2 REST API on Java 21 and Spring Data JPA, using H2 locally and PostgreSQL in production. The API is Dockerized and deployed on Render; the frontend is on Vercel.",
+      ]),
+      development: section(
+        "development",
+        "Development",
+        [],
+        [
+          "Report: title, category, location, priority and description in one form.",
+          "Track: a status timeline on every issue, from open to in progress to resolved.",
+          "Triage: an admin dashboard with filters, priorities and a maintenance-team view.",
+          "Understand: analytics across categories and locations, plus campus announcements.",
+          "A REST API to list, read, create, update and delete issues, with admin login and a health check.",
+        ]
+      ),
+      challenges: section("challenges", "Challenges", [
+        "TODO(content): what was hard to build? Not in the README.",
+      ]),
+      result: section("result", "Result", [
+        "TODO(content): who uses it, and what changed. Not in the README.",
+      ]),
+    },
+  },
+  {
+    slug: "codespace",
+    title: "CodeSpace",
+    outcome:
+      "Lighthouse 90 for performance and 100 for accessibility, with role checks in every Server Action.",
+    cover: { src: "/projects/codespace-1.png", alt: "CodeSpace landing page" },
+    summary:
+      "An IDE-style workspace for developers: projects, tasks, code snippets and notes in one place, with role-based access checked on the server.",
+    tech: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma"],
+    links: {
+      github: "https://github.com/neevrambhia06/codespace",
+      live: "https://codespace-five.vercel.app",
+    },
+    featured: true,
+    order: 5,
+    caseStudy: {
+      problem: section("problem", "Problem", [
+        "TODO(content): the problem it solves. The README says what CodeSpace is, not why it was built.",
+      ]),
+      solution: section("solution", "Solution", [
+        "CodeSpace puts a developer's projects, tasks, code snippets and notes in one IDE-style interface, with real role-based access.",
+      ]),
+      architecture: section("architecture", "Architecture", [
+        "Next.js 16 on the App Router with Server Actions, React 19 and TypeScript. PostgreSQL through Prisma for data, Better Auth for sign-in, Tailwind and shadcn/ui for the interface, Zod and React Hook Form for forms, Zustand for client state, and Resend with React Email for email.",
+        "Access is checked twice: sessions in src/proxy.ts, then what a role may do inside every Server Action and Route Handler.",
+      ]),
+      development: section(
+        "development",
+        "Development",
+        [],
+        [
+          "Projects and tasks, with priority and status filters.",
+          "Snippets and notes, as a personal knowledge base.",
+          "Three roles: ADMIN, MEMBER and GUEST. New sign-ups start as GUEST.",
+          "An audit log of workspace activity, including email delivery events from Resend, received through Svix-verified webhooks.",
+          "Dynamic Open Graph images at /api/og.",
+          "Light and dark themes.",
+        ]
+      ),
+      challenges: section("challenges", "Challenges", [
+        "TODO(content): what was hard to build? Not in the README.",
+      ]),
+      result: section("result", "Result", [
+        "Lighthouse: 90 for performance, 100 for accessibility, and 178 ms of total blocking time.",
+      ]),
+    },
+  },
+  {
     slug: "employee-payroll-system",
     title: "Employee Payroll Management System",
     outcome:
@@ -175,7 +331,8 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/neevrambhia06/Employee-Payroll-System",
     },
-    featured: true,
+    featured: false,
+    order: 6,
     caseStudy: {
       problem: section("problem", "Problem Statement", [
         "Manual payroll processing for large workforces required 10–15 steps per employee. The process was heavily error-prone, time-consuming, and failed to scale for a 1,000+ employee headcount.",
@@ -217,6 +374,7 @@ export const projects: Project[] = [
       github: "https://github.com/neevrambhia06/Flex-Gym-Management-System",
     },
     featured: false,
+    order: 7,
     caseStudy: {
       problem: section("problem", "Problem Statement", [
         "Manual membership tracking and physical class scheduling led to frequent double-booking conflicts, lost records, and unreliable revenue reporting.",
