@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
   useReducedMotion,
   useSpring,
 } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Mode = "dot" | "ring" | "view";
@@ -19,7 +20,8 @@ const follow = { stiffness: 600, damping: 40, mass: 0.4 };
 
 /**
  * A small Soft White dot that trails a mouse pointer: a 3rem Flame Orange
- * ring over links and buttons, a filled "view" disc over project cards. A
+ * ring over links and buttons; over project cards, a "view ↗" pill beside
+ * it, below and right of the pointer so it never covers what's under it. A
  * 1px Jet Black edge keeps each visible on Soft White and Flame Orange
  * surfaces. Decoration only: the system cursor stays, and so does every
  * focus style. Not rendered for touch or pen (no fine pointer) or under
@@ -48,13 +50,25 @@ function CursorDot() {
   const y = useSpring(pointerY, follow);
   const [mode, setMode] = useState<Mode>("dot");
   const [visible, setVisible] = useState(false);
+  // The pill goes left of or above the pointer when it wouldn't fit right or below.
+  const pill = useRef<HTMLSpanElement>(null);
+  const [flipX, setFlipX] = useState(false);
+  const [flipY, setFlipY] = useState(false);
 
   useEffect(() => {
     let shown = false;
+    // The pill's 0.75rem offset from the pointer, and as much again to the edge.
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const room = 1.5 * rem;
     const onMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
       pointerX.set(event.clientX);
       pointerY.set(event.clientY);
+      const box = pill.current;
+      if (box) {
+        setFlipX(event.clientX + room + box.offsetWidth > window.innerWidth);
+        setFlipY(event.clientY + room + box.offsetHeight > window.innerHeight);
+      }
       if (!shown) {
         // First sighting: start at the pointer instead of flying in from 0,0.
         x.jump(event.clientX);
@@ -99,22 +113,32 @@ function CursorDot() {
     >
       <div
         className={cn(
-          "ease-expo flex -translate-1/2 items-center justify-center rounded-full border transition-[width,height,background-color,border-color] duration-300",
-          mode === "dot" && "bg-text border-bg size-2",
-          mode === "ring" &&
-            "border-accent size-12 bg-transparent shadow-[0_0_0_1px_var(--bg)]",
-          mode === "view" && "bg-text border-bg size-20"
+          "ease-expo absolute top-0 left-0 -translate-1/2 rounded-full border transition-[width,height,background-color,border-color] duration-300",
+          // Over a card the dot stays, anchoring the pill.
+          mode === "ring"
+            ? "border-accent size-12 bg-transparent shadow-[0_0_0_1px_var(--bg)]"
+            : "bg-text border-bg size-2"
+        )}
+      />
+      <span
+        ref={pill}
+        className={cn(
+          "bg-text text-bg text-label tracking-eyebrow border-bg ease-expo absolute inline-flex h-7 items-center gap-[0.35em] rounded-full border px-[0.85em] font-mono whitespace-nowrap transition-[opacity,scale] duration-200",
+          flipX ? "right-3" : "left-3",
+          flipY ? "bottom-3" : "top-3",
+          flipY
+            ? flipX
+              ? "origin-bottom-right"
+              : "origin-bottom-left"
+            : flipX
+              ? "origin-top-right"
+              : "origin-top-left",
+          mode === "view" ? "scale-100 opacity-100" : "scale-90 opacity-0"
         )}
       >
-        <span
-          className={cn(
-            "text-bg text-label tracking-eyebrow font-mono transition-opacity duration-200",
-            mode === "view" ? "opacity-100" : "opacity-0"
-          )}
-        >
-          view
-        </span>
-      </div>
+        view
+        <ArrowUpRight className="size-3.5" strokeWidth={2} />
+      </span>
     </motion.div>
   );
 }
