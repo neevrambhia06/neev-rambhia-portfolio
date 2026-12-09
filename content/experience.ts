@@ -18,7 +18,7 @@ export const experience: Experience[] = [
       "Engineered extraction and integration logic for an expense-tracking pipeline processing Gmail receipts.",
   },
   {
-    role: "Virtual Internship Participant",
+    role: "Technology Job Simulation",
     organization: "Deloitte Australia (via Forage)",
     summary:
       "Designed a data visualization dashboard proposal for a simulated client engagement.",
