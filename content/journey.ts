@@ -68,18 +68,6 @@ export const journey: JourneyYear[] = [
     ],
   },
   {
-    year: 2023,
-    entries: [
-      {
-        title: deloitte.role,
-        organization: deloitte.organization,
-        summary: deloitte.summary,
-        tag: "virtual internship",
-        // TODO(dates): month range
-      },
-    ],
-  },
-  {
     year: 2024,
     entries: [
       {
@@ -100,6 +88,14 @@ export const journey: JourneyYear[] = [
         summary: "Finished the diploma and moved on to a degree in AI and ML.",
         tag: "education",
         dates: diplomaEnd,
+      },
+      {
+        title: deloitte.role,
+        organization: deloitte.organization,
+        summary: deloitte.summary,
+        // A Forage job simulation, not an internship.
+        tag: "job simulation",
+        // TODO(dates): month
       },
       {
         title: `${degree.short.degree} begins`,
