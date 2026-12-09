@@ -5,17 +5,18 @@ import { projects } from "@/content/projects";
 import { ChapterLink } from "@/components/layout/ChapterLink";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { FlameOrb } from "@/components/ui/FlameOrb";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { monoLabel } from "@/components/ui/styles";
 import { cn } from "@/lib/utils";
 
 /**
- * Chapter 01. Phones stack headline, buttons, the flame orb, then the "now
- * building" link; from lg the orb stands in the middle between two columns,
- * with the buttons and the link on one line along its foot. The giant
- * wordmark is cut off by the section's bottom edge.
+ * Chapter 01, type only: Jet Black and the grain, no picture. The headline,
+ * role, buttons and "now building" link rest on the giant wordmark, with the
+ * quiet space above them. From md the headline steps up to the display size;
+ * from lg it spans two of the three columns, with the buttons and the link
+ * on one line beneath it, at either edge. The wordmark is cut off by the
+ * section's bottom edge.
  */
 export function Hero() {
   const { headline } = profile;
@@ -30,10 +31,10 @@ export function Hero() {
       id="hero"
       className="bg-bg grain relative flex min-h-svh w-full flex-col overflow-hidden"
     >
-      <div className="grid flex-1 gap-y-10 px-5 pt-[calc(var(--nav-height)+2.5rem)] pb-12 md:px-8 lg:grid-cols-[minmax(0,1fr)_34%_minmax(0,1fr)] lg:grid-rows-[1fr_auto] lg:gap-x-8 lg:gap-y-10 lg:pb-16">
-        <div className="relative z-10 lg:col-start-1 lg:row-start-1 lg:self-end">
+      <div className="grid flex-1 content-end gap-y-10 px-5 pt-[calc(var(--nav-height)+2.5rem)] pb-12 md:px-8 lg:grid-cols-[minmax(0,1fr)_34%_minmax(0,1fr)] lg:grid-rows-[1fr_auto] lg:gap-x-8 lg:gap-y-10 lg:pb-16">
+        <div className="relative z-10 lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:self-end">
           <Eyebrow chapter="hero" />
-          <h1 className="mt-5">
+          <h1 className="md:text-display mt-5">
             <span className="sr-only">{profile.name}: </span>
             {sentences.map((sentence, i) => (
               // The mask: padding and a matching negative margin leave room
@@ -67,8 +68,6 @@ export function Hero() {
             Resume
           </Button>
         </div>
-
-        <Orb />
 
         {building && (
           <div className="relative z-10 lg:col-start-3 lg:row-start-2 lg:self-center lg:justify-self-end">
@@ -121,25 +120,5 @@ function Accented({ text, accent }: { text: string; accent: string }) {
       <span className="text-accent">{accent}</span>
       {text.slice(at + accent.length)}
     </>
-  );
-}
-
-/**
- * The flame orb's frame. On phones it follows the buttons, 45svh tall so the
- * headline, role and buttons fit the first screen, with the orb in its
- * middle. From lg it stands in the middle column, anchored to the section's
- * bottom edge, and drifts at 0.85x the scroll speed; the orb rests on the
- * floor, so its lower edge sinks behind the wordmark. The orb is never wider
- * than the frame is tall.
- */
-function Orb() {
-  return (
-    <ScrollDrift
-      rate={0.15}
-      media="(min-width: 64rem)"
-      className="relative mx-auto flex aspect-[4/5] h-[45svh] max-w-full items-center justify-center lg:absolute lg:top-[calc(var(--nav-height)+1.5rem)] lg:bottom-0 lg:left-1/2 lg:z-0 lg:aspect-auto lg:h-auto lg:w-[34%] lg:max-w-[34rem] lg:-translate-x-1/2 lg:items-end"
-    >
-      <FlameOrb className="w-full lg:max-w-[calc(100svh-var(--nav-height)-1.5rem)]" />
-    </ScrollDrift>
   );
 }
