@@ -9,7 +9,6 @@ import { Work } from "@/components/sections/Work";
 import { Journey } from "@/components/sections/Journey";
 import { Toolkit } from "@/components/sections/Toolkit";
 import { Writing } from "@/components/sections/Writing";
-import { GitHubOpenSource } from "@/components/sections/GitHubOpenSource";
 import { Contact } from "@/components/sections/Contact";
 
 export const metadata: Metadata = pageMetadata({
@@ -34,7 +33,6 @@ export default function HomePage() {
       <Journey />
       <Toolkit />
       <Writing />
-      <GitHubOpenSource />
       <Contact />
     </main>
   );

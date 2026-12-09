@@ -2,9 +2,9 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
 
-// External origins the browser actually loads (see GitHubOpenSource.tsx, ContactForm.tsx).
-// Fonts are self-hosted by next/font; there is no third-party script or analytics.
-const imgOrigins = ["https://ghchart.rshah.org"]; // GitHub contribution chart
+// External origins the browser actually loads (see ContactForm.tsx). Images
+// come from this origin only; fonts are self-hosted by next/font; there is no
+// third-party script or analytics.
 const apiOrigins = [
   "https://api.web3forms.com", // contact form (fetch POST)
 ];
@@ -19,7 +19,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  ["img-src 'self' data: blob:", ...imgOrigins].join(" "),
+  "img-src 'self' data: blob:",
   "font-src 'self' data:",
   ["connect-src 'self'", ...apiOrigins].join(" "),
   "object-src 'none'",

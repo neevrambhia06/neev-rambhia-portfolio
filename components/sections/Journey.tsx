@@ -1,9 +1,9 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { journey, type JourneyEntry } from "@/content/journey";
 import { projects } from "@/content/projects";
-import { chip } from "@/components/ui/Badge";
+import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { chip, monoLabel } from "@/components/ui/styles";
+import { cn } from "@/lib/utils";
 import { JourneyList, JourneyYear } from "@/components/sections/JourneyParts";
 
 /**
@@ -53,7 +53,7 @@ function Entry({ entry }: { entry: JourneyEntry }) {
       <p className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="text-text font-medium">{organization}</span>
         {dates && (
-          <span className="text-label text-text-muted font-mono">{dates}</span>
+          <span className={cn(monoLabel, "text-text-muted")}>{dates}</span>
         )}
       </p>
       <p className="text-text-muted mt-3">{summary}</p>
@@ -61,13 +61,9 @@ function Entry({ entry }: { entry: JourneyEntry }) {
         <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
           {tag && <span className={chip}>{tag}</span>}
           {project && (
-            <Link
-              href={`/projects/${project.slug}`}
-              className="text-label text-text hover:text-accent ease-expo inline-flex min-h-11 items-center gap-1.5 font-mono transition-colors duration-200"
-            >
+            <ArrowLink href={`/projects/${project.slug}`}>
               case study<span className="sr-only">: {project.title}</span>
-              <ArrowRight aria-hidden="true" className="size-3.5" />
-            </Link>
+            </ArrowLink>
           )}
         </div>
       )}

@@ -9,7 +9,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { toolGroups, toolRows, type ToolGroup } from "@/content/techstack";
-import { chip } from "@/components/ui/Badge";
+import { chip } from "@/components/ui/styles";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Marquee } from "@/components/ui/Marquee";
 import { MarqueeGroup } from "@/components/ui/MarqueeGroup";

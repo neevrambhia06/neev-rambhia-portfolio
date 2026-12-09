@@ -1,11 +1,15 @@
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/content/projects";
+import { ArrowLink, arrowIcon, arrowNudge } from "@/components/ui/ArrowLink";
 import { CardMedia } from "@/components/ui/ProjectCarousel";
 import { PlainLink } from "@/components/ui/PlainLink";
 import { ProjectCover } from "@/components/ui/ProjectCover";
-import { stretchedLink } from "@/components/ui/TextLink";
-import { chip } from "@/components/ui/Badge";
+import {
+  chip,
+  labelLink,
+  monoLabel,
+  stretchedLink,
+} from "@/components/ui/styles";
 import { cn } from "@/lib/utils";
 
 type Layout = "carousel" | "grid" | "lead";
@@ -49,8 +53,8 @@ const layouts: Record<
   },
 };
 
-const sideLink =
-  "text-label text-text-muted hover:text-text ease-expo relative z-10 inline-flex min-h-11 items-center gap-1.5 font-mono transition-colors duration-200";
+/** GitHub and live: quiet, above the case-study link's layer. */
+const sideLink = cn(labelLink("quiet"), arrowNudge.out, "relative z-10");
 
 /**
  * A project as an <li>: a slide of chapter 03's carousel, or a cell of the
@@ -106,9 +110,7 @@ export function ProjectCard({
         )}
       >
         <div className="max-w-[40rem]">
-          {tag && (
-            <p className="text-label text-accent mb-3 font-mono">{tag}</p>
-          )}
+          {tag && <p className={cn(monoLabel, "text-accent mb-3")}>{tag}</p>}
           <h3>{title}</h3>
           <p className="text-text-muted mt-2">{outcome}</p>
           <TechChips tech={tech} />
@@ -177,28 +179,23 @@ function ProjectLinks({
 
   return (
     <div className="flex shrink-0 flex-wrap items-center gap-x-6">
-      <Link
+      <ArrowLink
         href={`/projects/${slug}`}
         draggable={false}
-        className={cn(
-          stretchedLink,
-          "text-label text-text hover:text-accent ease-expo inline-flex min-h-11 items-center gap-1.5 font-mono transition-colors duration-200",
-          stretch
-        )}
+        className={cn(stretchedLink, stretch)}
       >
         case study<span className="sr-only">: {title}</span>
-        <ArrowRight aria-hidden="true" className="size-3.5" />
-      </Link>
+      </ArrowLink>
       {links?.github && (
         <PlainLink href={links.github} className={sideLink}>
           github<span className="sr-only">: {title} source</span>
-          <ArrowUpRight aria-hidden="true" className="size-3.5" />
+          <ArrowUpRight aria-hidden="true" className={arrowIcon} />
         </PlainLink>
       )}
       {links?.live && (
         <PlainLink href={links.live} className={sideLink}>
           live<span className="sr-only">: {title} site</span>
-          <ArrowUpRight aria-hidden="true" className="size-3.5" />
+          <ArrowUpRight aria-hidden="true" className={arrowIcon} />
         </PlainLink>
       )}
     </div>

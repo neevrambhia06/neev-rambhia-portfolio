@@ -8,7 +8,8 @@ import { profile } from "@/content/profile";
 import { mdxComponents, postImage } from "@/components/blog/mdx";
 import { PostDateline } from "@/components/blog/PostDateline";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
-import { chip } from "@/components/ui/Badge";
+import { ArrowLink } from "@/components/ui/ArrowLink";
+import { chip, monoLabel } from "@/components/ui/styles";
 import { getAllPosts, getPost, type PostMeta } from "@/lib/blog";
 import { jsonLdScript, pageMetadata, siteConfig } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
@@ -33,9 +34,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     type: "article",
   });
 }
-
-const sideLink =
-  "text-label text-text-muted hover:text-text ease-expo inline-flex min-h-11 items-center gap-1.5 font-mono transition-colors duration-200";
 
 /**
  * A post: back link, date and reading time, title, summary, tags, cover,
@@ -80,10 +78,14 @@ export default async function PostPage({ params }: Props) {
 
       <ReadingProgress className="mx-auto w-full max-w-[42rem] px-5 md:px-0">
         <header>
-          <Link href="/blog" className={cn(sideLink, "-ml-1 px-1")}>
-            <ArrowLeft aria-hidden="true" className="size-3.5" />
+          <ArrowLink
+            href="/blog"
+            arrow="back"
+            tone="quiet"
+            className="-ml-1 px-1"
+          >
             all writing
-          </Link>
+          </ArrowLink>
           <PostDateline post={post} className="mt-8" />
           <h1 className="text-h2 mt-4">{post.title}</h1>
           <p className="text-body-lg text-text-muted mt-5">{post.summary}</p>
@@ -142,7 +144,12 @@ function Neighbour({
         label === "next" && "sm:col-start-2 sm:items-end sm:text-right"
       )}
     >
-      <span className="text-label text-text-muted inline-flex items-center gap-1.5 font-mono">
+      <span
+        className={cn(
+          monoLabel,
+          "text-text-muted inline-flex items-center gap-1.5"
+        )}
+      >
         <Arrow aria-hidden="true" className="size-3.5" />
         {label}
       </span>

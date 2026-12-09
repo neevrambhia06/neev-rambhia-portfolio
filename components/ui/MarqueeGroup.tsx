@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { useInView } from "framer-motion";
 import { Pause, Play } from "lucide-react";
+import { eyebrowLabel, labelLink } from "@/components/ui/styles";
 import { cn } from "@/lib/utils";
 
 /**
@@ -35,13 +36,11 @@ export function MarqueeGroup({
       data-paused={paused || !onScreen || undefined}
     >
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
-        <h3 className="text-label tracking-eyebrow text-text-muted font-mono font-normal">
-          {title}
-        </h3>
+        <h3 className={cn(eyebrowLabel, "font-normal")}>{title}</h3>
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
-          className="text-label text-text-muted hover:text-text ease-expo inline-flex min-h-11 items-center gap-1.5 font-mono transition-colors duration-200 motion-reduce:hidden"
+          className={cn(labelLink("quiet"), "motion-reduce:hidden")}
         >
           <Icon aria-hidden="true" className="size-3.5" />
           {paused ? "play" : "pause"}

@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { chip } from "@/components/ui/Badge";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLink, arrowNudge } from "@/components/ui/ArrowLink";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { chip, monoLabel } from "@/components/ui/styles";
 import { ProjectCover } from "@/components/ui/ProjectCover";
 import { projects, type CaseStudy } from "@/content/projects";
 import { jsonLdScript, pageMetadata, siteConfig } from "@/lib/metadata";
 import { hasCover, nextProject, projectTag } from "@/lib/projects";
+import { cn } from "@/lib/utils";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -52,6 +54,10 @@ const bodyText = "text-[1.125rem] leading-[1.7]";
 /** Left rail for the eyebrow from lg, a 42rem reading column beside it. */
 const partGrid =
   "border-hairline grid gap-6 border-t py-12 md:py-16 lg:grid-cols-[16rem_minmax(0,42rem)] lg:gap-x-12";
+
+/** A part's eyebrow, held in the rail while its text scrolls past. */
+const partEyebrow =
+  "lg:sticky lg:top-[calc(var(--nav-height)+2rem)] lg:self-start";
 
 function SectionText({ body, bullets }: { body: string[]; bullets: string[] }) {
   return (
@@ -124,14 +130,15 @@ export default async function ProjectPage({ params }: Props) {
       />
 
       <header className="mx-auto w-full max-w-7xl px-5 pt-[calc(var(--nav-height)+2rem)] md:px-8 md:pt-[calc(var(--nav-height)+4rem)]">
-        <Link
+        <ArrowLink
           href="/projects"
-          className="text-label text-text-muted hover:text-text ease-expo -ml-1 inline-flex min-h-11 items-center gap-1.5 px-1 font-mono transition-colors duration-200"
+          arrow="back"
+          tone="quiet"
+          className="-ml-1 px-1"
         >
-          <ArrowLeft aria-hidden="true" className="size-3.5" />
           all projects
-        </Link>
-        {tag && <p className="text-label text-accent mt-8 font-mono">{tag}</p>}
+        </ArrowLink>
+        {tag && <p className={cn(monoLabel, "text-accent mt-8")}>{tag}</p>}
         <h1 className={tag ? "mt-3" : "mt-8"}>{project.title}</h1>
         <p className="text-body-lg text-text-muted mt-5 max-w-[42rem]">
           {project.summary}
@@ -180,20 +187,14 @@ export default async function ProjectPage({ params }: Props) {
       <article className="mx-auto mt-16 w-full max-w-7xl px-5 md:mt-24 md:px-8">
         {sections.map(({ id, body, bullets }) => (
           <section key={id} className={partGrid}>
-            <Eyebrow
-              as="h2"
-              label={id}
-              className="lg:sticky lg:top-[calc(var(--nav-height)+2rem)] lg:self-start"
-            />
+            <Eyebrow as="h2" label={id} className={partEyebrow} />
             <SectionText body={body} bullets={bullets} />
           </section>
         ))}
 
         {images.length > 0 && (
           <section className={partGrid}>
-            <h2 className="text-label tracking-eyebrow text-text-muted font-mono font-normal">
-              gallery
-            </h2>
+            <Eyebrow as="h2" label="gallery" className={partEyebrow} />
             <div className="flex flex-col gap-6">
               {images.map((img, i) => (
                 <div
@@ -218,20 +219,22 @@ export default async function ProjectPage({ params }: Props) {
         aria-label="Next project"
         className="mx-auto w-full max-w-7xl px-5 md:px-8"
       >
+        {/* The case-study link at full size: the name and arrow turn Flame
+            Orange together and the arrow leans on, as on the cards. */}
         <Link
           href={`/projects/${next.slug}`}
-          className="group border-hairline flex flex-wrap items-baseline gap-x-4 gap-y-2 border-t pt-12 md:pt-16"
+          className={cn(
+            "border-hairline text-text hover:text-accent ease-expo flex flex-wrap items-baseline gap-x-4 gap-y-2 border-t pt-12 transition-colors duration-200 md:pt-16",
+            arrowNudge.forward
+          )}
         >
-          <span className="text-label text-text-muted font-mono">
+          <span className={cn(monoLabel, "text-text-muted")}>
             <span aria-hidden="true">./</span>next:
           </span>
-          <span className="font-heading text-h2 group-hover:text-accent ease-expo font-bold lowercase transition-colors duration-200">
+          <span className="font-heading text-h2 font-bold lowercase">
             {next.title}
           </span>
-          <ArrowRight
-            aria-hidden="true"
-            className="text-text-muted group-hover:text-accent ease-expo size-6 self-center transition-[color,translate] duration-200 motion-safe:group-hover:translate-x-1"
-          />
+          <ArrowRight aria-hidden="true" className="size-6 self-center" />
         </Link>
       </nav>
     </main>

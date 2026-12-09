@@ -1,7 +1,6 @@
 export type Education = {
   degree: string;
   institution: string;
-  location?: string;
   affiliation?: string;
   period: string;
   current?: boolean;
@@ -47,7 +46,7 @@ export type Profile = {
   /** The dossier card's "status" row. `open` lights the Flame Orange dot. */
   availability: { open: boolean; label: string };
   bio: string[];
-  interests: string[];
+  /** The dossier card's "leadership" row. */
   leadershipNote: string;
   links: {
     email: string;
@@ -97,14 +96,6 @@ export const profile: Profile = {
   bio: [
     "I bridge the gap between artificial intelligence and product engineering. Currently studying AI/ML at A.P. Shah Institute of Technology (following a foundation in Computer Engineering from SBMP), I focus on writing clean, scalable, and maintainable code.",
     "My work spans training machine learning models, designing backend architectures, and crafting intuitive user interfaces. I don't just write code; I build systems that solve real problems.",
-  ],
-  interests: [
-    "Artificial Intelligence",
-    "Machine Learning",
-    "Full-Stack Development",
-    "Product Engineering",
-    "Automation",
-    "Modern Web Technologies",
   ],
   leadershipNote:
     "As Technical Head for a multi-day Jain Temple Exhibition, I led technical operations, media coverage, and team coordination. This experience reinforced my belief that successful execution requires clear communication, problem-solving under constraints, and a strong foundational plan.",

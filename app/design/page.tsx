@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
+import { monoLabel } from "@/components/ui/styles";
 import { palette } from "@/lib/palette";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Design system",
@@ -130,7 +132,7 @@ export default function DesignPage() {
             >
               <div className={`h-24 ${colour.swatch}`} />
               <div className="p-4">
-                <p className="text-label font-mono">{colour.token}</p>
+                <p className={monoLabel}>{colour.token}</p>
                 <p className="text-caption text-text-muted mt-1 font-mono">
                   {colour.value}
                 </p>
@@ -145,7 +147,7 @@ export default function DesignPage() {
         <dl className="mt-10 grid gap-12">
           {typeScale.map((step) => (
             <div key={step.name} className="border-hairline border-t pt-6">
-              <dt className="text-label text-text-muted font-mono">
+              <dt className={cn(monoLabel, "text-text-muted")}>
                 {step.name}: {step.spec}
               </dt>
               <dd className="mt-4 overflow-hidden">{step.sample}</dd>
@@ -254,9 +256,7 @@ function Demo({
 }) {
   return (
     <div>
-      <h3 className="text-label text-text-muted font-mono font-normal">
-        {title}
-      </h3>
+      <h3 className={cn(monoLabel, "text-text-muted font-normal")}>{title}</h3>
       <div className="mt-4">{children}</div>
     </div>
   );

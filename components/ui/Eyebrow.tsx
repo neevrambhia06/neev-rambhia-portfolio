@@ -1,3 +1,4 @@
+import { eyebrowLabel } from "@/components/ui/styles";
 import { cn } from "@/lib/utils";
 import { type ChapterId, getChapter } from "@/lib/chapters";
 
@@ -37,7 +38,8 @@ export function Eyebrow({
     <Tag
       className={cn(
         // font-normal: an h2 is bold by default.
-        "text-label tracking-eyebrow text-text-muted relative flex items-center font-mono font-normal",
+        eyebrowLabel,
+        "relative flex items-center font-normal",
         className
       )}
     >

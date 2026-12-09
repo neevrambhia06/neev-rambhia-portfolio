@@ -4,6 +4,7 @@ import { hasPosts, visibleChapters } from "@/lib/blog";
 import { type ChapterId, getChapter } from "@/lib/chapters";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PlainLink } from "@/components/ui/PlainLink";
+import { eyebrowLabel } from "@/components/ui/styles";
 import { ChapterLink } from "@/components/layout/ChapterLink";
 import { BackToTop, FooterWordmark } from "@/components/layout/FooterParts";
 
@@ -18,7 +19,6 @@ const socials = [
   { label: "email", href: `mailto:${profile.links.email}` },
 ];
 
-const columnLabel = "text-label tracking-eyebrow text-text-muted font-mono";
 const link =
   "text-text hover:text-accent ease-expo inline-flex min-h-11 items-center transition-colors duration-200";
 
@@ -47,7 +47,7 @@ export function Footer() {
 
         <div className="mt-10 grid grid-cols-2 gap-x-8 gap-y-10 md:mt-14 md:grid-cols-3">
           <nav aria-label="Pages">
-            <p className={columnLabel}>pages</p>
+            <p className={eyebrowLabel}>pages</p>
             <ul className="text-button mt-3 font-mono">
               {chapterLinks.map((id) => (
                 <li key={id}>
@@ -80,7 +80,7 @@ export function Footer() {
           </nav>
 
           <div>
-            <p className={columnLabel}>elsewhere</p>
+            <p className={eyebrowLabel}>elsewhere</p>
             <ul className="text-button mt-3 font-mono">
               {socials.map((social) => (
                 <li key={social.label}>
@@ -93,7 +93,7 @@ export function Footer() {
           </div>
 
           <div className="col-span-2 md:col-span-1">
-            <p className={columnLabel}>based in</p>
+            <p className={eyebrowLabel}>based in</p>
             <p className="text-text text-button mt-3 flex min-h-11 items-center font-mono">
               {profile.location.city.toLowerCase()},{" "}
               {profile.location.region.toLowerCase()}
@@ -107,11 +107,11 @@ export function Footer() {
       </div>
 
       <div className="border-hairline mx-auto flex w-full max-w-7xl items-center justify-between gap-4 border-t px-5 py-4 md:px-8">
-        <p className={columnLabel}>
+        <p className={eyebrowLabel}>
           © {new Date().getFullYear()} {profile.name.toLowerCase()}
         </p>
         <BackToTop
-          className={`${columnLabel} hover:text-text ease-expo min-h-11 transition-colors duration-200`}
+          className={`${eyebrowLabel} hover:text-text ease-expo min-h-11 transition-colors duration-200`}
         />
       </div>
     </footer>

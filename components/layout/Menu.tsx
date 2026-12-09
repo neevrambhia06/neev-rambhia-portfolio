@@ -17,6 +17,7 @@ import { ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { PlainLink } from "@/components/ui/PlainLink";
+import { eyebrowLabel } from "@/components/ui/styles";
 import { ChapterLink } from "@/components/layout/ChapterLink";
 import { Wordmark } from "@/components/layout/Wordmark";
 
@@ -154,7 +155,7 @@ export function Menu({ chapters, activeChapter, onClose }: MenuProps) {
                       "group-hover/list:text-text-muted hover:text-text! ease-expo text-text transition-colors duration-200"
                     )}
                   >
-                    <span className="text-label tracking-eyebrow text-text-muted w-[2.5ch] shrink-0 font-mono">
+                    <span className={cn(eyebrowLabel, "w-[2.5ch] shrink-0")}>
                       {padChapter(chapter.number)}
                     </span>
                     {/* "03 selected work", not "03selected work". */}{" "}

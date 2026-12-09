@@ -32,7 +32,7 @@ export function LogoMark({ size }: { size: number }) {
 export const ogSize = { width: 1200, height: 630 };
 
 /** The site's address as the cards print it: host and path, no scheme. */
-export function ogAddress(path = "") {
+function ogAddress(path = "") {
   return `${new URL(siteConfig.url).host}${path}`;
 }
 

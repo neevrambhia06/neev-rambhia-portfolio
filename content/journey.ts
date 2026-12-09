@@ -1,6 +1,5 @@
 import { experience, type Experience } from "@/content/experience";
 import { profile, type Education } from "@/content/profile";
-import { achievements } from "@/content/achievements";
 
 export type JourneyEntry = {
   title: string;
@@ -41,14 +40,19 @@ const degree = school((e) => !!e.current);
 const [diplomaStart, diplomaEnd] = diploma.period.split(" – ");
 if (!diplomaEnd)
   throw new Error(`Unexpected diploma period "${diploma.period}"`);
-const buildathon = achievements.find((a) => a.category === "hackathon");
-if (!buildathon?.issuer)
-  throw new Error("content/achievements has no hackathon");
+/**
+ * The Buildathon result, from chapter 04's figures: "Top 10", tagged
+ * "Buildathon 2026".
+ */
+const buildathon = profile.stats.find((s) => s.project === "codeatlas");
+if (!buildathon?.tag)
+  throw new Error("content/profile has no tagged CodeAtlas stat");
 
 /**
  * Chapter 05, oldest first: one row per year. Facts come from
- * content/experience and profile.education; only the wording of each step is
- * written here. Dates missing a month are marked TODO(dates).
+ * content/experience, profile.education and profile.stats; only the wording
+ * of each step is written here. Dates missing a month are marked
+ * TODO(dates).
  */
 export const journey: JourneyYear[] = [
   {
@@ -118,8 +122,8 @@ export const journey: JourneyYear[] = [
         // Early 2026, so before the Buildathon. TODO(dates): month range
       },
       {
-        title: buildathon.title,
-        organization: buildathon.issuer,
+        title: `${buildathon.value} Finalist`,
+        organization: buildathon.tag,
         summary:
           "Built CodeAtlas, an AI engine that maps an unfamiliar codebase, and finished in the top 10.",
         tag: "hackathon",

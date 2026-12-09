@@ -8,7 +8,9 @@ import { Button, buttonClasses } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
+import { monoLabel } from "@/components/ui/styles";
 import { existsInPublic } from "@/lib/public-files";
+import { cn } from "@/lib/utils";
 
 /** Read at build time: the placeholder panel shows until the photo is added. */
 const hasPortrait = existsInPublic(profile.portrait.src);
@@ -82,7 +84,7 @@ export function Hero() {
                 aria-hidden="true"
                 className="bg-accent size-2 shrink-0 rounded-full"
               />
-              <span className="text-label text-text-muted font-mono">
+              <span className={cn(monoLabel, "text-text-muted")}>
                 now building
               </span>
               <span className="text-text group-hover:text-accent ease-expo font-medium transition-colors duration-200">

@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { ProjectCarousel } from "@/components/ui/ProjectCarousel";
@@ -29,13 +28,9 @@ export function Work() {
                 selected work
               </h2>
             </div>
-            <Link
-              href="/projects"
-              className="text-label text-text-muted hover:text-text ease-expo inline-flex min-h-11 items-center gap-1.5 font-mono transition-colors duration-200"
-            >
+            <ArrowLink href="/projects" tone="quiet">
               all projects
-              <ArrowRight aria-hidden="true" className="size-3.5" />
-            </Link>
+            </ArrowLink>
           </div>
         }
       >

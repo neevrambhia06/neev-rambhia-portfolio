@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { chip } from "@/components/ui/Badge";
+import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PostDateline } from "@/components/blog/PostDateline";
-import { stretchedLink } from "@/components/ui/TextLink";
+import { chip, stretchedLink } from "@/components/ui/styles";
 import { getAllPosts } from "@/lib/blog";
 import { cn } from "@/lib/utils";
 
@@ -24,13 +23,7 @@ export function Writing() {
             <Eyebrow chapter="writing" />
             <h2 className="mt-5">notes from the build</h2>
           </div>
-          <Link
-            href="/blog"
-            className="text-label text-text hover:text-accent ease-expo inline-flex min-h-11 items-center gap-1.5 font-mono transition-colors duration-200"
-          >
-            all writing
-            <ArrowRight aria-hidden="true" className="size-3.5" />
-          </Link>
+          <ArrowLink href="/blog">all writing</ArrowLink>
         </div>
 
         <ul

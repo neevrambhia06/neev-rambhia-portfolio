@@ -1,6 +1,7 @@
 import { profile, type Education } from "@/content/profile";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LineReveal } from "@/components/ui/LineReveal";
+import { eyebrowLabel } from "@/components/ui/styles";
 import { Words } from "@/components/ui/Words";
 import { cn } from "@/lib/utils";
 
@@ -47,7 +48,7 @@ export function Dossier() {
             ))}
           </LineReveal>
 
-          <h3 className="text-label tracking-eyebrow text-text-muted mt-12 font-mono font-normal">
+          <h3 className={cn(eyebrowLabel, "mt-12 font-normal")}>
             certifications
           </h3>
           <ul className="mt-4 flex flex-wrap gap-2">
@@ -90,6 +91,7 @@ function FileCard() {
             <School entry={previous} />
           </Row>
         )}
+        <Row term="leadership">{profile.leadershipNote}</Row>
         <Row term="focus">{profile.focus.join(" · ")}</Row>
         <Row term="status">
           <span className="flex gap-2.5">

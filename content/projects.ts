@@ -1,10 +1,9 @@
+/** One part of a case study; its key in CaseStudy is its eyebrow. */
 export type CaseStudySection = {
-  id: string;
-  heading: string;
   /**
    * Paragraphs, then `bullets` as a list. A blank line or a "TODO(content):
    * …" note is a placeholder the case study never shows; a part left with
-   * nothing else is skipped, and the rest are numbered among themselves.
+   * nothing else is skipped.
    */
   body: string[];
   bullets?: string[];
@@ -46,14 +45,9 @@ export type Project = {
   caseStudy: CaseStudy;
 };
 
-// Helper for generating standard text sections
-function section(
-  id: string,
-  heading: string,
-  body: string[],
-  bullets?: string[]
-): CaseStudySection {
-  return { id, heading, body, bullets };
+/** A case-study part: paragraphs, then any bullets. */
+function section(body: string[], bullets?: string[]): CaseStudySection {
+  return { body, bullets };
 }
 
 export const projects: Project[] = [
@@ -75,19 +69,17 @@ export const projects: Project[] = [
     featured: true,
     order: 1,
     caseStudy: {
-      problem: section("problem", "Problem", [
+      problem: section([
         "Developers onboarding onto unfamiliar codebases spend days reading thousands of lines of code to understand what a system actually does. There was no tool that could transform an existing repository into business-level insight — capabilities, user journeys, and logic gaps — with evidence to back every claim.",
       ]),
-      solution: section("solution", "Solution", [
+      solution: section([
         "CodeAtlas is an AI-powered Software Reasoning Engine designed to help developers understand unfamiliar codebases without manually reading thousands of lines of code. It parses repositories, builds a software knowledge graph, infers the application's business domain, reconstructs user journeys, detects implemented capabilities, and identifies potential logic gaps with explainable, evidence-backed reasoning.",
         "Unlike AI coding assistants that generate code, CodeAtlas focuses on understanding existing software systems by transforming source code into actionable architectural and business insights.",
       ]),
-      architecture: section("architecture", "Architecture", [
+      architecture: section([
         "I designed the complete Software Reasoning architecture: an AST-based repository parsing pipeline feeds a software knowledge graph (Neo4j), which powers a Domain Inference Engine, Capability Intelligence modules with confidence scoring, Journey Reconstruction workflows, and Logic Gap Detection. A FastAPI backend serves the analysis to a Next.js dashboard, with PostgreSQL handling application data and JWT-based authentication.",
       ]),
       development: section(
-        "development",
-        "Development",
         [
           "The system employs a phased inference model. It begins with a domain inference phase to establish the context of the repository. Rather than hallucinating capabilities, it utilizes a strict confidence/evidence model—every architectural claim it makes is backed by specific code evidence.",
         ],
@@ -102,11 +94,11 @@ export const projects: Project[] = [
           "Interactive analysis dashboard with report generation.",
         ]
       ),
-      challenges: section("challenges", "Challenges", [
+      challenges: section([
         "Preventing the LLM from hallucinating architectures that sounded plausible but didn't exist in the actual code.",
         "Parsing massive repositories without exceeding context windows or API rate limits.",
       ]),
-      result: section("result", "Result", [
+      result: section([
         "Transforms raw source code into business insight: repositories are parsed into a knowledge graph, then reasoned over to produce domains, capabilities, journeys, and logic gaps — each backed by explainable evidence and confidence scores.",
       ]),
       gallery: [
@@ -140,18 +132,16 @@ export const projects: Project[] = [
     featured: true,
     order: 2,
     caseStudy: {
-      problem: section("problem", "Problem", [
+      problem: section([
         "EV drivers needed a fast, reliable way to discover and book charging slots without manual filtering, while station owners needed a secure system to manage tiers of access and payments.",
       ]),
-      solution: section("solution", "Solution", [
+      solution: section([
         "Voltpark is a smart parking and EV charging platform designed to simplify the booking and management experience. I worked as a Product Developer, taking ownership of the product's UI and architecting core full-stack workflows from the ground up.",
       ]),
-      architecture: section("architecture", "Architecture", [
+      architecture: section([
         "I architected the database schema and system design using Supabase to support 100 concurrent users across 5 role-based access tiers and 7 relational tables. The architecture securely separates the owner dashboard from the admin dashboard and user booking flows.",
       ]),
       development: section(
-        "development",
-        "Development",
         ["The platform covers the entire lifecycle of EV charging:"],
         [
           "Location-based slot discovery via geolocation search, reducing manual filter steps to a single query.",
@@ -161,10 +151,10 @@ export const projects: Project[] = [
           "Responsive, mobile-first booking flow.",
         ]
       ),
-      challenges: section("challenges", "Challenges", [
+      challenges: section([
         "Future iterations will include deeper map integrations and expanded payment gateway options.",
       ]),
-      result: section("result", "Result", [
+      result: section([
         "15–20 second bookings: By replacing manual verification with Razorpay payments and barcode confirmation, we cut the booking confirmation time drastically (validated across 15 simulated transactions).",
       ]),
       gallery: [
@@ -192,15 +182,13 @@ export const projects: Project[] = [
     featured: true,
     order: 3,
     caseStudy: {
-      problem: section("problem", "Problem", [
+      problem: section([
         "Streaming platforms owe royalties under tiered licensing contracts, and some of that money never gets paid. Finding it means checking every play against its contract: what the tiered rates say it's worth, whether the license was still valid, and whether the contract covers the territory it was played in.",
       ]),
-      solution: section("solution", "Solution", [
+      solution: section([
         "Royalty Auditor checks 100k+ synthetic play logs against tiered licensing contracts and flags underpayments, expired licenses and plays in territories a contract doesn't cover. One API call, POST /api/audit/run, runs an audit.",
       ]),
       architecture: section(
-        "architecture",
-        "Architecture",
         [
           "Each audit is a pipeline of single-purpose agents, orchestrated by AuditOrchestrator:",
         ],
@@ -212,14 +200,14 @@ export const projects: Project[] = [
           "ViolationAgent flags expired-license and out-of-territory plays.",
         ]
       ),
-      development: section("development", "Development", [
+      development: section([
         "A FastAPI backend, with SQLAlchemy over SQLite, runs the agents and serves the results. The frontend is React 18 on Vite, with TanStack Query for data fetching and Recharts for charts. It's deployed on Vercel.",
         "Read endpoints serve stats, contracts, logs, payments, audit results, violations, traces and usage aggregation. The data is synthetic: a generator script writes 100k+ play logs to SQLite.",
       ]),
-      challenges: section("challenges", "Challenges", [
+      challenges: section([
         "TODO(content): what was hard to build? Not in the README, and no other doc covers it.",
       ]),
-      result: section("result", "Result", [
+      result: section([
         "On a synthetic set of 1,000 contracts, it flagged $52,340 in leakage and 142 violations.",
       ]),
     },
@@ -240,18 +228,16 @@ export const projects: Project[] = [
     featured: true,
     order: 4,
     caseStudy: {
-      problem: section("problem", "Problem", [
+      problem: section([
         "Campus maintenance needs more than a WhatsApp group. Students and staff need one place to report what's broken, the maintenance team needs a queue to work from, and admins need to see what keeps breaking, and where.",
       ]),
-      solution: section("solution", "Solution", [
+      solution: section([
         "Fixora gives each of them their own part of one app: a short form to report an issue, a live queue to work through, and an admin dashboard with analytics.",
       ]),
-      architecture: section("architecture", "Architecture", [
+      architecture: section([
         "The frontend is React 19 on Vite, with a live issue feed from Firebase Firestore. The backend is a Spring Boot 3.2 REST API on Java 21 and Spring Data JPA, using H2 locally and PostgreSQL in production. The API is Dockerized and deployed on Render; the frontend is on Vercel.",
       ]),
       development: section(
-        "development",
-        "Development",
         [],
         [
           "Report: title, category, location, priority and description in one form.",
@@ -261,12 +247,12 @@ export const projects: Project[] = [
           "A REST API to list, read, create, update and delete issues, with admin login and a health check.",
         ]
       ),
-      challenges: section("challenges", "Challenges", [
+      challenges: section([
         "Four kinds of user, on two kinds of screen: students and technicians on their phones, often on the move or at the repair itself, and faculty and administrators at desks.",
         "Reporting had to stay quick, with a ticket filed in under 30 seconds. Technicians needed quick status taps on a phone; dispatchers needed dense views they could scan.",
         "The accessibility target is WCAG 2.1 AA: 4.5:1 contrast for text, 44 × 44 px touch targets, visible keyboard focus and support for reduced motion.",
       ]),
-      result: section("result", "Result", [
+      result: section([
         "TODO(content): who uses it, and what changed. Neither the README nor PRODUCT.md has outcomes.",
       ]),
     },
@@ -287,19 +273,17 @@ export const projects: Project[] = [
     featured: true,
     order: 5,
     caseStudy: {
-      problem: section("problem", "Problem", [
+      problem: section([
         "TODO(content): the problem it solves. The README, ARCHITECTURE.md and PERFORMANCE.md say what CodeSpace is, not why it was built.",
       ]),
-      solution: section("solution", "Solution", [
+      solution: section([
         "CodeSpace puts a developer's projects, tasks, code snippets and notes in one IDE-style interface, with real role-based access.",
       ]),
-      architecture: section("architecture", "Architecture", [
+      architecture: section([
         "Next.js 16 on the App Router with Server Actions, React 19 and TypeScript. PostgreSQL through Prisma for data, Better Auth for sign-in, Tailwind and shadcn/ui for the interface, Zod and React Hook Form for forms, Zustand for client state, and Resend with React Email for email.",
         "Access is checked twice: sessions in src/proxy.ts, then what a role may do inside every Server Action and Route Handler.",
       ]),
       development: section(
-        "development",
-        "Development",
         [],
         [
           "Projects and tasks, with priority and status filters.",
@@ -310,12 +294,12 @@ export const projects: Project[] = [
           "Light and dark themes.",
         ]
       ),
-      challenges: section("challenges", "Challenges", [
+      challenges: section([
         'Keeping JavaScript off the page. Components are Server Components by default, and "use client" goes as far down the tree as it can, onto the interactive leaves. Server content passed into a client wrapper goes in as children, so it stays on the server.',
         "Measuring the right page. An earlier Lighthouse audit had scored /login, not the dashboard: a route conflict let a starter page win /, and the signed-out crawler was sent to the login page. After the route was fixed, the dashboard was audited again, signed in as an admin.",
         "That audit found two colours under WCAG AA: muted text at 4.39:1 and red link text at 3.76:1. Both went one Tailwind step darker, to gray-600 and red-600, which took accessibility from 96 to 100.",
       ]),
-      result: section("result", "Result", [
+      result: section([
         "Lighthouse on the signed-in dashboard, in a production build: 95 for performance and 100 for accessibility, with a 1.1 s LCP, 0 ms of total blocking time and a CLS of 0.001.",
       ]),
     },
@@ -338,25 +322,25 @@ export const projects: Project[] = [
     featured: false,
     order: 6,
     caseStudy: {
-      problem: section("problem", "Problem Statement", [
+      problem: section([
         "Manual payroll processing for large workforces required 10–15 steps per employee. The process was heavily error-prone, time-consuming, and failed to scale for a 1,000+ employee headcount.",
       ]),
-      solution: section("solution", "Overview", [
+      solution: section([
         "An enterprise-grade payroll management system built in Java. The system automates the calculation of base pay, deductions, and tax, providing a streamlined workflow for HR administrators.",
       ]),
-      architecture: section("architecture", "Architecture", [
+      architecture: section([
         "The system is built on a robust MVC (Model-View-Controller) architecture. Java Servlets handle the core business logic, a JSP-based dynamic UI serves the presentation layer, and JDBC connects to an SQLite database for persistent storage.",
       ]),
-      development: section("development", "Key Features", [
+      development: section([
         "CRUD-based employee management module.",
         "Automated payroll calculation handling base pay, deductions, and tax brackets.",
         "Dedicated report generation module.",
         "JSP-based dynamic UI that simplifies the user experience.",
       ]),
-      challenges: section("challenges", "Challenges", [
+      challenges: section([
         "Scaling calculations accurately across a large dataset while keeping the UI responsive.",
       ]),
-      result: section("result", "Result", [
+      result: section([
         "1,000 employee records automated successfully.",
         "Streamlined payroll processing from 10–15 manual steps down to just 3–4 system-driven steps via the new dynamic UI.",
       ]),
@@ -377,24 +361,24 @@ export const projects: Project[] = [
     featured: false,
     order: 7,
     caseStudy: {
-      problem: section("problem", "Problem Statement", [
+      problem: section([
         "Manual membership tracking and physical class scheduling led to frequent double-booking conflicts, lost records, and unreliable revenue reporting.",
       ]),
-      solution: section("solution", "Overview", [
+      solution: section([
         "A complete membership and payment management system designed for gym administrators to track active members, class schedules, and revenue in real time.",
       ]),
-      architecture: section("architecture", "Architecture", [
+      architecture: section([
         "A classic LAMP-stack approach: a PHP backend serving an HTML/CSS frontend, with MySQL handling all relational data including members, payments, schedules, and reports.",
       ]),
-      development: section("development", "Key Features", [
+      development: section([
         "Database-driven class scheduling system.",
         "Admin dashboard surfacing real-time reports on revenue, active members, and expiring memberships.",
         "Support for 4 distinct membership tiers with integrated payment tracking.",
       ]),
-      challenges: section("challenges", "Challenges", [
+      challenges: section([
         "Migrating historical paper-based member records into a normalized relational database.",
       ]),
-      result: section("result", "Result", [
+      result: section([
         "Zero double-bookings: Replaced manual class scheduling with a database-driven system, completely eliminating conflicts.",
         "Successfully tracked 500 active member records via the MySQL database.",
       ]),

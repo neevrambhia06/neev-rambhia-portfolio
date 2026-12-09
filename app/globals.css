@@ -132,8 +132,10 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    /* Anchor jumps clear the fixed nav. No scrollbar-gutter here: where
+    /* No scroll-behavior: smooth. In-page links glide through Lenis
+       (scrollToChapter, scrollToElement); the skip link, links from other
+       pages and Back jump, as the browser does.
+       Anchor jumps clear the fixed nav. No scrollbar-gutter here: where
        scrollbars overlay or are hidden, a reserved gutter shows as a bare
        strip down the right edge. lockScroll keeps the space while the menu
        is open instead. */
@@ -324,17 +326,14 @@
   }
 }
 
-/* Reduced motion, for everything CSS animates: no smooth scrolling, and every
-   transition and keyframe animation jumps straight to its end state. Framer
-   Motion is handled in code (MotionConfig and useReducedMotion).
+/* Reduced motion, for everything CSS animates: every transition and keyframe
+   animation jumps straight to its end state. Framer Motion is handled in
+   code (MotionConfig and useReducedMotion).
    Transitions get 0s, not a tiny duration: transition-property starts as
    `all`, so any duration would make every property change on every element
    a transition, and a just-unhidden element would still read as hidden (and
    refuse focus) for that moment. */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   ::before,
   ::after {

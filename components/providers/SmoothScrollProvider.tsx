@@ -219,7 +219,7 @@ export function nudgePage(delta: number, min: number, max: number) {
  * users carry on from there. Chapter 00, until it has an element, focuses the
  * main landmark.
  */
-export function focusChapter(id: ChapterId) {
+function focusChapter(id: ChapterId) {
   const target =
     document.getElementById(id) ?? document.getElementById("main-content");
   if (target) focusTarget(target);

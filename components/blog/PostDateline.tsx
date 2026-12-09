@@ -1,4 +1,5 @@
 import { formatPostDate, type PostMeta } from "@/lib/blog";
+import { monoLabel } from "@/components/ui/styles";
 import { cn } from "@/lib/utils";
 
 /** "7 Dec 2026   4 min read", in mono: on post cards and the post header. */
@@ -12,7 +13,8 @@ export function PostDateline({
   return (
     <p
       className={cn(
-        "text-label text-text-muted flex flex-wrap gap-x-4 font-mono",
+        monoLabel,
+        "text-text-muted flex flex-wrap gap-x-4",
         className
       )}
     >

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { stretchedLink } from "@/components/ui/TextLink";
+import { monoLabel, stretchedLink } from "@/components/ui/styles";
 import type { PostMeta } from "@/lib/blog";
 import { cn } from "@/lib/utils";
 
@@ -54,10 +54,7 @@ export function PostList({ posts }: { posts: PostListItem[] }) {
         </div>
       )}
 
-      <p
-        aria-live="polite"
-        className="text-label text-text-muted mt-8 font-mono"
-      >
+      <p aria-live="polite" className={cn(monoLabel, "text-text-muted mt-8")}>
         {shown.length} {shown.length === 1 ? "post" : "posts"}
         {tag && ` tagged ${tag}`}
       </p>
@@ -70,7 +67,7 @@ export function PostList({ posts }: { posts: PostListItem[] }) {
           >
             <time
               dateTime={post.date}
-              className="text-label text-text-muted font-mono"
+              className={cn(monoLabel, "text-text-muted")}
             >
               {post.dateLabel}
             </time>
@@ -92,7 +89,7 @@ export function PostList({ posts }: { posts: PostListItem[] }) {
                 {post.summary}
               </p>
             </div>
-            <p className="text-label text-text-muted font-mono">
+            <p className={cn(monoLabel, "text-text-muted")}>
               {post.readingTime} min read
             </p>
           </li>

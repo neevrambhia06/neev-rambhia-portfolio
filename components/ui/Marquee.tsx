@@ -1,4 +1,4 @@
-import { chip } from "@/components/ui/Badge";
+import { chip } from "@/components/ui/styles";
 import { cn } from "@/lib/utils";
 
 /** A bigger, brighter chip that never wraps. */

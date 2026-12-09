@@ -6,6 +6,7 @@ import { profile } from "@/content/profile";
 import { scrollToElement } from "@/components/providers/SmoothScrollProvider";
 import { Button } from "@/components/ui/Button";
 import { PlainLink } from "@/components/ui/PlainLink";
+import { eyebrowLabel } from "@/components/ui/styles";
 import { cn, isPlainClick } from "@/lib/utils";
 
 /** The form's heading: "Send a message" scrolls here and focuses it. */
@@ -57,10 +58,7 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <label
-        htmlFor={id}
-        className="text-label tracking-eyebrow text-text-muted font-mono"
-      >
+      <label htmlFor={id} className={eyebrowLabel}>
         {label}
       </label>
       {children}
