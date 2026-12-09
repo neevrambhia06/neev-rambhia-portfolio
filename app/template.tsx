@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
+import { coverScreen } from "@/lib/cover";
 import { prefersReducedMotion } from "@/lib/motion";
 
 /** In and out, as the intro's curtain moves. */
@@ -40,7 +41,14 @@ function PageCurtain() {
   // twice, and the second run must still know it's the first page.
   const [firstPage] = useState(() => !hasHydrated);
   const [play] = useState(() => !firstPage && !prefersReducedMotion());
+  const [lifting, setLifting] = useState(false);
   const [lifted, setLifted] = useState(false);
+
+  // The screen is covered (the petals pause) until the curtain starts to lift.
+  useEffect(
+    () => (play && !lifting ? coverScreen() : undefined),
+    [play, lifting]
+  );
 
   useEffect(() => {
     hasHydrated = true;
@@ -56,6 +64,11 @@ function PageCurtain() {
       initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
       animate={{ clipPath: "inset(0% 0% 100% 0%)" }}
       transition={{ duration: 0.5, ease: easeInOut, delay: 0.08 }}
+      // The first frame of the lift (after its delay; onAnimationStart
+      // fires before the delay).
+      onUpdate={() => {
+        if (!lifting) setLifting(true);
+      }}
       onAnimationComplete={() => setLifted(true)}
     />
   );

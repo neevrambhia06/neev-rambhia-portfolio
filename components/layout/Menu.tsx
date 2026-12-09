@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useIsPresent,
@@ -13,6 +13,7 @@ import {
   type EnabledChapter,
   padChapter,
 } from "@/lib/chapters";
+import { coverScreen } from "@/lib/cover";
 import { ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
@@ -57,6 +58,15 @@ export function Menu({ chapters, activeChapter, onClose }: MenuProps) {
   const isPresent = useIsPresent();
   const panelRef = useRef<HTMLDivElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
+  // The curtain is all the way down: the page underneath is hidden.
+  const [down, setDown] = useState(false);
+
+  // Hold the screen covered (the petals pause) from then until the curtain
+  // starts to lift, or the menu goes.
+  useEffect(
+    () => (down && isPresent ? coverScreen() : undefined),
+    [down, isPresent]
+  );
 
   useEffect(() => {
     firstLinkRef.current?.focus({ preventScroll: true });
@@ -110,6 +120,9 @@ export function Menu({ chapters, activeChapter, onClose }: MenuProps) {
           : { clipPath: closed, transition: curtainOut }
       }
       transition={reduceMotion ? { duration: 0.15 } : curtain}
+      onAnimationComplete={() => {
+        if (isPresent) setDown(true);
+      }}
       className="bg-bg grain fixed inset-0 z-50 flex flex-col"
     >
       <div className="flex h-(--nav-height) shrink-0 items-center justify-between gap-4 px-5 md:px-8">

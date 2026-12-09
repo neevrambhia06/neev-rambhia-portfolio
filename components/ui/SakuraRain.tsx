@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { screenCovered, subscribeCover } from "@/lib/cover";
 
 /** Petals at 1440px wide; the count scales with the width between these. */
 const PETALS_AT_1440 = 20;
@@ -66,8 +67,9 @@ type Start = "anywhere" | "top" | "bottom";
  * stacking context). Decorative only: aria-hidden and no pointer events.
  * Load it through SakuraRainLazy, once, from the root layout, so it lives
  * across page changes. One loop, capped at 60 fps and stopped in hidden
- * tabs, keeps its state outside React. Scrolling nudges the petals the other
- * way, nearer ones more.
+ * tabs and under a full-screen cover (lib/cover: the menu, the page-change
+ * curtain), keeps its state outside React. Scrolling nudges the petals
+ * the other way, nearer ones more.
  */
 export function SakuraRain() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -186,7 +188,7 @@ export function SakuraRain() {
     };
 
     const sync = () => {
-      const run = !document.hidden && width > 0;
+      const run = !document.hidden && !screenCovered() && width > 0;
       if (run && !frame) {
         last = 0;
         scrollSpeed = 0;
@@ -234,11 +236,13 @@ export function SakuraRain() {
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("visibilitychange", sync);
+    const unsubscribeCover = subscribeCover(sync);
 
     return () => {
       resizeObserver.disconnect();
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", sync);
+      unsubscribeCover();
       cancelAnimationFrame(frame);
     };
   }, []);
