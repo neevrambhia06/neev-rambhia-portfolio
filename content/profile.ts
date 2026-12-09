@@ -32,11 +32,6 @@ export type Profile = {
   role: string;
   /** The hero's h1. `accent` is its last word or phrase, set in Flame Orange. */
   headline: { text: string; accent: string };
-  /**
-   * Site-relative path to the hero portrait in public/. Until the file
-   * exists the hero shows a placeholder panel.
-   */
-  portrait: { src: string; alt: string };
   /** Slug (content/projects.ts) of the project in the hero's "now building" widget. */
   nowBuilding: string;
   /** Chapter 04's figures. */
@@ -74,10 +69,6 @@ export const profile: Profile = {
   name: "Neev Rambhia",
   role: "AI/ML engineer building full-stack AI products",
   headline: { text: "clarity first. then the system.", accent: "system." },
-  portrait: {
-    src: "/portrait.jpg",
-    alt: "Neev Rambhia, lit from behind in orange, looking at the camera",
-  },
   nowBuilding: "codeatlas",
   stats: [
     {

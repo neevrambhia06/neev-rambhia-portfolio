@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/content/profile";
@@ -6,20 +5,17 @@ import { projects } from "@/content/projects";
 import { ChapterLink } from "@/components/layout/ChapterLink";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { FlameOrb } from "@/components/ui/FlameOrb";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { monoLabel } from "@/components/ui/styles";
-import { existsInPublic } from "@/lib/public-files";
 import { cn } from "@/lib/utils";
 
-/** Read at build time: the placeholder panel shows until the photo is added. */
-const hasPortrait = existsInPublic(profile.portrait.src);
-
 /**
- * Chapter 01. Phones stack headline, buttons, portrait, then the "now
- * building" link; from lg the portrait stands in the middle between two
- * columns, with the buttons and the link on one line along its foot. The
- * giant wordmark is cut off by the section's bottom edge.
+ * Chapter 01. Phones stack headline, buttons, the flame orb, then the "now
+ * building" link; from lg the orb stands in the middle between two columns,
+ * with the buttons and the link on one line along its foot. The giant
+ * wordmark is cut off by the section's bottom edge.
  */
 export function Hero() {
   const { headline } = profile;
@@ -72,7 +68,7 @@ export function Hero() {
           </Button>
         </div>
 
-        <Portrait />
+        <Orb />
 
         {building && (
           <div className="relative z-10 lg:col-start-3 lg:row-start-2 lg:self-center lg:justify-self-end">
@@ -129,38 +125,21 @@ function Accented({ text, accent }: { text: string; accent: string }) {
 }
 
 /**
- * The portrait with a Flame Orange glow behind it, so the orange reads as rim
- * light. On phones it follows the buttons, capped at 45svh so the headline,
- * role and buttons fit the first screen. From lg it stands behind the
- * wordmark, anchored to the section's bottom edge, and drifts at 0.85x the
- * scroll speed.
+ * The flame orb's frame. On phones it follows the buttons, 45svh tall so the
+ * headline, role and buttons fit the first screen, with the orb in its
+ * middle. From lg it stands in the middle column, anchored to the section's
+ * bottom edge, and drifts at 0.85x the scroll speed; the orb rests on the
+ * floor, so its lower edge sinks behind the wordmark. The orb is never wider
+ * than the frame is tall.
  */
-function Portrait() {
+function Orb() {
   return (
     <ScrollDrift
       rate={0.15}
       media="(min-width: 64rem)"
-      className="relative mx-auto aspect-[4/5] h-[45svh] max-w-full lg:absolute lg:top-[calc(var(--nav-height)+1.5rem)] lg:bottom-0 lg:left-1/2 lg:z-0 lg:aspect-auto lg:h-auto lg:w-[34%] lg:max-w-[34rem] lg:-translate-x-1/2"
+      className="relative mx-auto flex aspect-[4/5] h-[45svh] max-w-full items-center justify-center lg:absolute lg:top-[calc(var(--nav-height)+1.5rem)] lg:bottom-0 lg:left-1/2 lg:z-0 lg:aspect-auto lg:h-auto lg:w-[34%] lg:max-w-[34rem] lg:-translate-x-1/2 lg:items-end"
     >
-      <div
-        aria-hidden="true"
-        className="flame-glow absolute -inset-x-[18%] -top-[8%] bottom-[25%] opacity-80 blur-3xl"
-      />
-      {hasPortrait ? (
-        <Image
-          src={profile.portrait.src}
-          alt={profile.portrait.alt}
-          fill
-          priority
-          sizes="(min-width: 1024px) 34vw, 36vh"
-          className="portrait-fade object-cover object-top"
-        />
-      ) : (
-        <div
-          aria-hidden="true"
-          className="portrait-fade from-surface-2 to-surface absolute inset-0 rounded-t-[2rem] bg-linear-to-b"
-        />
-      )}
+      <FlameOrb className="w-full lg:max-w-[calc(100svh-var(--nav-height)-1.5rem)]" />
     </ScrollDrift>
   );
 }

@@ -226,15 +226,83 @@
   }
 }
 
-/* The hero portrait fades out from halfway down, into the wordmark. Only the
-   mask's alpha counts, so black here is not a colour on screen. */
-@utility portrait-fade {
-  -webkit-mask-image: linear-gradient(to bottom, black 45%, transparent 92%);
-  mask-image: linear-gradient(to bottom, black 45%, transparent 92%);
+/* The hero's flame orb (components/ui/FlameOrb). Three layers, all three
+   colours: a halo of the glow stop fading out behind it, the body (Jet
+   Black, the glow stop held in its middle), and the hot core (Flame Orange
+   into the glow stop) that leans toward the pointer. The body's dark rim
+   against the halo is what makes it read as a sphere. orb-breathe, 6s: the
+   body swells 4% while the halo and core brighten, transform and opacity
+   only, so the compositor runs it. --orb-play: paused stops it (off
+   screen); reduced motion holds the rest pose. */
+@utility orb-halo {
+  background-image: radial-gradient(
+    closest-side,
+    var(--accent-deep) 55%,
+    transparent 100%
+  );
+  opacity: 0.3;
+  will-change: opacity;
+  animation: orb-glow 6s ease-in-out infinite;
+  animation-play-state: var(--orb-play, running);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+@utility orb-body {
+  background-image: radial-gradient(
+    closest-side,
+    var(--accent-deep) 0%,
+    var(--accent-deep) 20%,
+    var(--bg) 100%
+  );
+  will-change: transform;
+  animation: orb-breathe 6s ease-in-out infinite;
+  animation-play-state: var(--orb-play, running);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+@utility orb-core {
+  background-image: radial-gradient(
+    closest-side,
+    var(--accent) 0%,
+    var(--accent-deep) 50%,
+    transparent 100%
+  );
+  opacity: 0.85;
+  animation: orb-core 6s ease-in-out infinite;
+  animation-play-state: var(--orb-play, running);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+@keyframes orb-breathe {
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes orb-glow {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes orb-core {
+  50% {
+    opacity: 1;
+  }
 }
 
 /* Marquee rows fade out at both edges; still rows under reduced motion
-   don't. Like portrait-fade, only the mask's alpha counts. */
+   don't. Only the mask's alpha counts, so black here is not a colour on
+   screen. */
 @utility marquee-fade {
   -webkit-mask-image: linear-gradient(
     to right,
