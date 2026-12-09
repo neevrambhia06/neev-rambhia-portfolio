@@ -99,7 +99,7 @@ export const profile: Profile = {
     email: "neevrambhia06@gmail.com",
     github: "https://github.com/neevrambhia06",
     linkedin: "https://www.linkedin.com/in/neevrambhia",
-    resume: "/resume.pdf",
+    resume: "/Neev_Rambhia_Resume.pdf",
   },
   location: { city: "Mumbai", region: "Maharashtra", country: "IN" },
   education: [

@@ -20,6 +20,13 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 /**
+ * Links that open in a new tab: other sites, and PDFs such as the résumé,
+ * so the visitor keeps their place on the site.
+ */
+export const opensInNewTab = (href: string) =>
+  /^https?:\/\//.test(href) || /\.pdf$/i.test(href.split(/[?#]/)[0]);
+
+/**
  * A primary-button click with no modifier key. Links that scroll instead of
  * jumping take over only these; the rest (new tab, new window) stay the
  * browser's.

@@ -46,6 +46,16 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [
+      // The résumé's old address, from before it carried its file name.
+      {
+        source: "/resume.pdf",
+        destination: "/Neev_Rambhia_Resume.pdf",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

@@ -1,7 +1,14 @@
+import { opensInNewTab } from "@/lib/utils";
+
+/** Read after a link's text when it opens in a new tab. */
+export function NewTabNote() {
+  return <span className="sr-only"> (opens in a new tab)</span>;
+}
+
 /**
- * A plain <a> for links that leave the app: other sites (new tab, announced to
- * screen readers), mailto: and files in public/ such as the résumé PDF, which
- * next/link would try to route.
+ * A plain <a> for links that leave the app: other sites and PDFs such as the
+ * résumé (new tab, announced to screen readers), and mailto:, which next/link
+ * would try to route.
  */
 export function PlainLink({
   href,
@@ -12,15 +19,15 @@ export function PlainLink({
   className?: string;
   children: React.ReactNode;
 }) {
-  const external = /^https?:\/\//.test(href);
+  const newTab = opensInNewTab(href);
   return (
     <a
       href={href}
       className={className}
-      {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+      {...(newTab && { target: "_blank", rel: "noopener noreferrer" })}
     >
       {children}
-      {external && <span className="sr-only"> (opens in a new tab)</span>}
+      {newTab && <NewTabNote />}
     </a>
   );
 }

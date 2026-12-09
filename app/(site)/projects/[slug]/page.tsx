@@ -241,7 +241,7 @@ export default async function ProjectPage({ params }: Props) {
   );
 }
 
-/** A Button that leaves the site: new tab, announced to screen readers. */
+/** A Button to another site, with the ↗ arrow. Button opens it in a new tab. */
 function ExternalButton({
   href,
   variant,
@@ -252,15 +252,9 @@ function ExternalButton({
   children: React.ReactNode;
 }) {
   return (
-    <Button
-      href={href}
-      variant={variant}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+    <Button href={href} variant={variant}>
       {children}
       <ArrowUpRight aria-hidden="true" />
-      <span className="sr-only"> (opens in a new tab)</span>
     </Button>
   );
 }

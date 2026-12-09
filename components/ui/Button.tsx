@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { cn } from "@/lib/utils";
+import { cn, opensInNewTab } from "@/lib/utils";
 import { Magnetic } from "@/components/ui/Magnetic";
+import { NewTabNote } from "@/components/ui/PlainLink";
 
 type Variant = "primary" | "ghost" | "accent";
 
@@ -44,8 +45,9 @@ export const buttonClasses = (
 ) => cn(base, variants[variant], className);
 
 /**
- * Site pages go through next/link. Other sites, and files in public/ such as
- * /resume.pdf (next/link would try to route them), are plain anchors.
+ * Site pages go through next/link. Other sites, mailto: and files in public/
+ * such as the résumé PDF (next/link would try to route them) are plain
+ * anchors; other sites and PDFs open in a new tab, as PlainLink does.
  */
 const isPage = (href: string) =>
   href.startsWith("/") &&
@@ -65,6 +67,16 @@ export function Button({
       <button className={classes} {...props} type={props.type ?? "button"} />
     ) : isPage(props.href) ? (
       <Link className={classes} {...props} />
+    ) : props.target === undefined && opensInNewTab(props.href) ? (
+      <a
+        className={classes}
+        target="_blank"
+        rel="noopener noreferrer"
+        {...props}
+      >
+        {props.children}
+        <NewTabNote />
+      </a>
     ) : (
       <a className={classes} {...props} />
     );
