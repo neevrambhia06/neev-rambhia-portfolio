@@ -15,7 +15,7 @@ const countable = (value: string) =>
  */
 export function Numbers() {
   return (
-    <section id="numbers" className="bg-bg relative w-full py-24 md:py-32">
+    <section id="numbers" className="relative w-full py-24 md:py-32">
       <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
         <Eyebrow chapter="numbers" />
         <h2 className="mt-5">by the numbers</h2>

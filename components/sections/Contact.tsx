@@ -14,14 +14,15 @@ import {
  */
 export function Contact() {
   return (
-    <section id="contact" className="bg-bg relative w-full py-24 md:py-32">
+    <section id="contact" className="relative w-full py-24 md:py-32">
       <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
         {/* The flame sits under the panel rather than inside it, so it shows
             through the side borders as the panel's own background would.
             inset-y-px stops it at the top and bottom borders (1px), as a
             background sized to the padding box does. Both take the radius
-            from here. */}
-        <div className="relative rounded-4xl">
+            from here. Jet Black under both keeps the site's petals out of
+            the panel. */}
+        <div className="bg-bg relative rounded-4xl">
           <FlameDrift className="inset-y-px rounded-[inherit]" />
           <div className="border-hairline grain relative rounded-[inherit] border px-6 pt-10 pb-40 md:px-12 md:pt-14 md:pb-48 lg:px-16 lg:pt-16 lg:pb-56">
             <Eyebrow chapter="contact" />

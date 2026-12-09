@@ -32,7 +32,7 @@ const fallbackIcons: Record<ToolGroup["id"], LucideIcon> = {
  */
 export function Toolkit() {
   return (
-    <section id="toolkit" className="bg-bg relative w-full py-24 md:py-32">
+    <section id="toolkit" className="relative w-full py-24 md:py-32">
       <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
         <Eyebrow chapter="toolkit" />
         <h2 className="mt-5">what i build with</h2>

@@ -13,7 +13,7 @@ export default function NotFound() {
     <main
       id="main-content"
       tabIndex={-1}
-      className="bg-bg grain relative flex min-h-svh w-full flex-col justify-end overflow-hidden pt-[calc(var(--nav-height)+4rem)] pb-24 outline-none md:pb-32"
+      className="grain relative flex min-h-svh w-full flex-col justify-end overflow-hidden pt-[calc(var(--nav-height)+4rem)] pb-24 outline-none md:pb-32"
     >
       {/* Decorative: the heading carries the message. */}
       <p

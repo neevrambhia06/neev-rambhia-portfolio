@@ -12,7 +12,7 @@ import { JourneyList, JourneyYear } from "@/components/sections/JourneyParts";
  */
 export function Journey() {
   return (
-    <section id="journey" className="bg-bg relative w-full py-24 md:py-32">
+    <section id="journey" className="relative w-full py-24 md:py-32">
       <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
         <Eyebrow chapter="journey" />
         <h2 className="mt-5">the road so far</h2>

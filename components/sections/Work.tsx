@@ -15,7 +15,7 @@ export function Work() {
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="bg-bg relative w-full py-24 md:py-32"
+      className="relative w-full py-24 md:py-32"
     >
       <ProjectCarousel
         count={featuredProjects.length}

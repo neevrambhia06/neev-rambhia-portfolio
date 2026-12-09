@@ -37,7 +37,7 @@ export function Footer() {
     <footer
       id={FOOTER}
       aria-labelledby={headingId}
-      className="bg-bg border-hairline relative w-full overflow-hidden border-t"
+      className="border-hairline relative w-full overflow-hidden border-t"
     >
       <div className="mx-auto w-full max-w-7xl px-5 pt-16 md:px-8 md:pt-24">
         <Eyebrow chapter={FOOTER} />

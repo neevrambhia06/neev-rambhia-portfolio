@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { cn } from "@/lib/utils";
 
 /** Petals at 1440px wide; the count scales with the width between these. */
-const PETALS_AT_1440 = 28;
-const MIN_PETALS = 12;
-const MAX_PETALS = 40;
+const PETALS_AT_1440 = 20;
+const MIN_PETALS = 10;
+const MAX_PETALS = 28;
 /** Petal length in px, smallest to largest. */
 const MIN_SIZE = 6;
 const MAX_SIZE = 15;
@@ -16,6 +15,24 @@ const MAX_STEP = 0.05;
 /** Skip frames sooner than this (ms), so 120 Hz screens draw at 60 fps. */
 const MIN_FRAME = 1000 / 60 - 2;
 const COLOR_VARS = ["--petal-1", "--petal-2", "--petal-3", "--petal-4"];
+/**
+ * Scroll parallax: the share of the scroll speed a petal moves against the
+ * scroll, from the farthest petal to the nearest, so they hang in the air
+ * rather than ride the glass.
+ */
+const MIN_PARALLAX = 0.03;
+const MAX_PARALLAX = 0.1;
+/** Scroll speeds above this (px per second) count as this. */
+const MAX_SCROLL_SPEED = 2500;
+/** A frame that moves the page further (px) is a jump, not a scroll. */
+const MAX_SCROLL_STEP = 600;
+/** Time constant (s) of the eased scroll speed the petals follow. */
+const SCROLL_EASE = 0.25;
+/**
+ * How far past the top or bottom edge (px) a petal goes before it's
+ * replaced, so one brought in from below isn't gone again at once.
+ */
+const EDGE_MARGIN = 60;
 
 type Petal = {
   /** Centre of the sway, and the petal's height on the canvas, in px. */
@@ -35,16 +52,24 @@ type Petal = {
   /** The 3D flip: scaleY follows cos(flip). */
   flip: number;
   flipSpeed: number;
+  /** Share of the scroll speed it moves against the scroll. */
+  parallax: number;
   color: string;
 };
 
+/** Where a new petal starts: anywhere, above the top or below the bottom. */
+type Start = "anywhere" | "top" | "bottom";
+
 /**
- * Flame Orange petals drifting down the hero on one canvas. Decorative only:
- * aria-hidden, no pointer events, and absolutely positioned so it takes no
- * space. Load it through SakuraRainLazy. The loop runs only while the canvas
- * is on screen and the tab is visible, and keeps its state outside React.
+ * Flame Orange petals drifting down the whole site on one fixed canvas, over
+ * the body's Jet Black and under everything else (z-index -10 in the root
+ * stacking context). Decorative only: aria-hidden and no pointer events.
+ * Load it through SakuraRainLazy, once, from the root layout, so it lives
+ * across page changes. One loop, capped at 60 fps and stopped in hidden
+ * tabs, keeps its state outside React. Scrolling nudges the petals the other
+ * way, nearer ones more.
  */
-export function SakuraRain({ className }: { className?: string }) {
+export function SakuraRain() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -64,17 +89,23 @@ export function SakuraRain({ className }: { className?: string }) {
     let dpr = 1;
     let frame = 0;
     let last = 0;
-    let onScreen = false;
-    let tabVisible = !document.hidden;
+    /** Kept by a scroll listener, so the loop never reads layout itself. */
+    let scroll = window.scrollY;
+    let lastScroll = scroll;
+    /** Eased scroll speed, px per second; positive scrolls down. */
+    let scrollSpeed = 0;
 
-    const spawn = (seeded: boolean): Petal => {
+    const spawn = (start: Start): Petal => {
       // Nearer petals are bigger, fall faster and drift further.
       const depth = Math.random() ** 1.5;
       const size = MIN_SIZE + depth * (MAX_SIZE - MIN_SIZE);
+      let y = Math.random() * height;
+      if (start === "top") y = -size - Math.random() * 40;
+      if (start === "bottom") y = height + size + Math.random() * 40;
       return {
         // The wind carries petals right, so some start left of the edge.
         x: (Math.random() * 1.15 - 0.15) * width,
-        y: seeded ? Math.random() * height : -size - Math.random() * 40,
+        y,
         size,
         vy: 26 + depth * 40 + Math.random() * 10,
         vx: 10 + depth * 14,
@@ -85,20 +116,37 @@ export function SakuraRain({ className }: { className?: string }) {
         spin: (0.3 + Math.random() * 0.8) * (Math.random() < 0.5 ? -1 : 1),
         flip: Math.random() * Math.PI * 2,
         flipSpeed: 1.2 + Math.random() * 1.8,
+        parallax: MIN_PARALLAX + depth * (MAX_PARALLAX - MIN_PARALLAX),
         color: colors[Math.floor(Math.random() * colors.length)] ?? "",
       };
+    };
+
+    const followScroll = (dt: number) => {
+      const delta = scroll - lastScroll;
+      lastScroll = scroll;
+      if (!dt) return;
+      // A jump (a new page, a hash link) is no wind: ease back to still.
+      const speed =
+        Math.abs(delta) > MAX_SCROLL_STEP
+          ? 0
+          : Math.max(-MAX_SCROLL_SPEED, Math.min(MAX_SCROLL_SPEED, delta / dt));
+      scrollSpeed += (speed - scrollSpeed) * (1 - Math.exp(-dt / SCROLL_EASE));
     };
 
     const step = (dt: number) => {
       for (let i = 0; i < petals.length; i++) {
         const p = petals[i];
-        p.y += p.vy * dt;
+        p.y += (p.vy - scrollSpeed * p.parallax) * dt;
         p.x += p.vx * dt;
         p.swayPhase += p.swaySpeed * dt;
         p.rotation += p.spin * dt;
         p.flip += p.flipSpeed * dt;
-        const gone = p.y - p.size > height || p.x - p.swayAmp - p.size > width;
-        if (gone) petals[i] = spawn(false);
+        const gone =
+          p.y - p.size > height + EDGE_MARGIN ||
+          p.x - p.swayAmp - p.size > width;
+        if (gone) petals[i] = spawn("top");
+        // Blown up past the top by a scroll down: back in from below.
+        else if (p.y + p.size < -EDGE_MARGIN) petals[i] = spawn("bottom");
       }
     };
 
@@ -132,14 +180,16 @@ export function SakuraRain({ className }: { className?: string }) {
       if (last && now - last < MIN_FRAME) return;
       const dt = last ? Math.min((now - last) / 1000, MAX_STEP) : 0;
       last = now;
+      followScroll(dt);
       step(dt);
       draw();
     };
 
     const sync = () => {
-      const run = onScreen && tabVisible && width > 0;
+      const run = !document.hidden && width > 0;
       if (run && !frame) {
         last = 0;
+        scrollSpeed = 0;
         frame = requestAnimationFrame(tick);
       } else if (!run && frame) {
         cancelAnimationFrame(frame);
@@ -167,7 +217,7 @@ export function SakuraRain({ className }: { className?: string }) {
         MAX_PETALS,
         Math.max(MIN_PETALS, Math.round((PETALS_AT_1440 * width) / 1440))
       );
-      while (petals.length < count) petals.push(spawn(true));
+      while (petals.length < count) petals.push(spawn("anywhere"));
       petals.length = count;
 
       // Resizing clears the canvas: paint now rather than wait for a frame.
@@ -179,22 +229,16 @@ export function SakuraRain({ className }: { className?: string }) {
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
 
-    const intersectionObserver = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
-      sync();
-    });
-    intersectionObserver.observe(canvas);
-
-    const onVisibility = () => {
-      tabVisible = !document.hidden;
-      sync();
+    const onScroll = () => {
+      scroll = window.scrollY;
     };
-    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("visibilitychange", sync);
 
     return () => {
       resizeObserver.disconnect();
-      intersectionObserver.disconnect();
-      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("visibilitychange", sync);
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -203,10 +247,9 @@ export function SakuraRain({ className }: { className?: string }) {
     <canvas
       ref={ref}
       aria-hidden="true"
-      className={cn(
-        "pointer-events-none absolute inset-0 size-full opacity-0 transition-opacity duration-1000 data-[ready]:opacity-100",
-        className
-      )}
+      // h-lvh rather than bottom-0: the canvas keeps its size as a phone's
+      // address bar slides, instead of being cleared and redrawn mid-scroll.
+      className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-lvh w-full opacity-0 transition-opacity duration-1000 data-[ready]:opacity-100"
     />
   );
 }

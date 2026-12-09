@@ -69,7 +69,7 @@ export default async function PostPage({ params }: Props) {
     <main
       id="main-content"
       tabIndex={-1}
-      className="bg-bg pt-[calc(var(--nav-height)+2rem)] pb-24 outline-none md:pt-[calc(var(--nav-height)+4rem)] md:pb-32"
+      className="pt-[calc(var(--nav-height)+2rem)] pb-24 outline-none md:pt-[calc(var(--nav-height)+4rem)] md:pb-32"
     >
       <script
         type="application/ld+json"

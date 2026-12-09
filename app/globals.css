@@ -70,7 +70,7 @@
   --hairline: rgb(242 240 235 / 0.1); /* 1px borders and rules */
   --accent: #ff5a1f; /* Flame Orange (6.3:1); Jet Black text on it, never Soft White */
   --accent-deep: #8a2a08; /* glow stop only, never text */
-  /* The hero's petals (components/ui/SakuraRain): Flame Orange and three
+  /* The site's falling petals (components/ui/SakuraRain): Flame Orange and three
      tints of it, drawn at partial opacity. Decoration only, never text. */
   --petal-1: var(--accent);
   --petal-2: #ff7a45;

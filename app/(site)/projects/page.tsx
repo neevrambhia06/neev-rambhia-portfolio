@@ -28,7 +28,7 @@ export default function ProjectsPage() {
     <main
       id="main-content"
       tabIndex={-1}
-      className="bg-bg pt-[calc(var(--nav-height)+4rem)] pb-24 outline-none md:pt-[calc(var(--nav-height)+6rem)] md:pb-32"
+      className="pt-[calc(var(--nav-height)+4rem)] pb-24 outline-none md:pt-[calc(var(--nav-height)+6rem)] md:pb-32"
     >
       <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
         <h1>projects</h1>

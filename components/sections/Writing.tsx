@@ -16,7 +16,7 @@ export function Writing() {
   if (posts.length === 0) return null;
 
   return (
-    <section id="writing" className="bg-bg relative w-full py-24 md:py-32">
+    <section id="writing" className="relative w-full py-24 md:py-32">
       <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
           <div>

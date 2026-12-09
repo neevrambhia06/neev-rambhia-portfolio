@@ -11,6 +11,7 @@ import { MotionProvider } from "@/components/providers/MotionProvider";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { Cursor } from "@/components/ui/Cursor";
+import { SakuraRainLazy } from "@/components/ui/SakuraRainLazy";
 
 export const metadata = defaultMetadata;
 
@@ -50,6 +51,8 @@ export default function RootLayout({
         </a>
         <MotionProvider>
           <SmoothScrollProvider>
+            {/* Behind every page; stays mounted as pages change. */}
+            <SakuraRainLazy />
             <Nav chapters={visibleChapters()} />
             {children}
             <Footer />

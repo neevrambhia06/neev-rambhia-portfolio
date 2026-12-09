@@ -122,7 +122,7 @@ export default async function ProjectPage({ params }: Props) {
     <main
       id="main-content"
       tabIndex={-1}
-      className="bg-bg pb-24 outline-none md:pb-32"
+      className="pb-24 outline-none md:pb-32"
     >
       <script
         type="application/ld+json"

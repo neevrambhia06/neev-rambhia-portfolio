@@ -16,7 +16,7 @@ export function Dossier() {
   return (
     <section
       id="dossier"
-      className="bg-bg relative w-full overflow-clip py-24 md:py-32 lg:py-40"
+      className="relative w-full overflow-clip py-24 md:py-32 lg:py-40"
     >
       <div className="mx-auto grid w-full max-w-7xl gap-y-12 px-5 md:px-8 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-10">
         <header className="lg:col-span-6 lg:col-start-7 lg:row-start-1">
