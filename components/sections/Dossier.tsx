@@ -91,7 +91,12 @@ function FileCard() {
             <School entry={previous} />
           </Row>
         )}
-        <Row term="leadership">{profile.leadershipNote}</Row>
+        <Row term="leadership">
+          <TwoLines
+            primary={profile.leadership.role}
+            secondary={profile.leadership.organization}
+          />
+        </Row>
         <Row term="focus">{profile.focus.join(" · ")}</Row>
         <Row term="status">
           <span className="flex gap-2.5">
@@ -115,11 +120,25 @@ function Row({ term, children }: { term: string; children: React.ReactNode }) {
 
 function School({ entry }: { entry: Education }) {
   return (
+    <TwoLines
+      primary={entry.short.degree}
+      secondary={`${entry.short.institution}, ${entry.short.period}`}
+    />
+  );
+}
+
+/** A row's value on two lines: the fact, then where it was, muted. */
+function TwoLines({
+  primary,
+  secondary,
+}: {
+  primary: string;
+  secondary: string;
+}) {
+  return (
     <>
-      <span className="block">{entry.short.degree}</span>
-      <span className="text-text-muted block">
-        {entry.short.institution}, {entry.short.period}
-      </span>
+      <span className="block">{primary}</span>
+      <span className="text-text-muted block">{secondary}</span>
     </>
   );
 }

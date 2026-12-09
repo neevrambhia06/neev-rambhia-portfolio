@@ -46,8 +46,11 @@ export type Profile = {
   /** The dossier card's "status" row. `open` lights the Flame Orange dot. */
   availability: { open: boolean; label: string };
   bio: string[];
-  /** The dossier card's "leadership" row. */
-  leadershipNote: string;
+  /**
+   * The dossier card's "leadership" row: the role, then the organization
+   * muted under it, like the education rows.
+   */
+  leadership: { role: string; organization: string };
   links: {
     email: string;
     github: string;
@@ -97,8 +100,10 @@ export const profile: Profile = {
     "I bridge the gap between artificial intelligence and product engineering. Currently studying AI/ML at A.P. Shah Institute of Technology (following a foundation in Computer Engineering from SBMP), I focus on writing clean, scalable, and maintainable code.",
     "My work spans training machine learning models, designing backend architectures, and crafting intuitive user interfaces. I don't just write code; I build systems that solve real problems.",
   ],
-  leadershipNote:
-    "As Technical Head for a multi-day Jain Temple Exhibition, I led technical operations, media coverage, and team coordination. This experience reinforced my belief that successful execution requires clear communication, problem-solving under constraints, and a strong foundational plan.",
+  leadership: {
+    role: "Technical Head",
+    organization: "Jain Temple Exhibition",
+  },
   links: {
     email: "neevrambhia06@gmail.com",
     github: "https://github.com/neevrambhia06",
