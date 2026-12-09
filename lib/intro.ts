@@ -15,3 +15,21 @@ export const INTRO_SEEN_KEY = "intro-seen";
  * and the hero headline's reveal off it, so a visit without JS sees neither.
  */
 export const introScript = `(function(){var s="skip";try{if(!sessionStorage.getItem("${INTRO_SEEN_KEY}")&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches)s="play"}catch(e){}document.documentElement.dataset.intro=s})()`;
+
+/**
+ * Browser only: true while chapter 00 plays over the hero
+ * (html[data-intro="play"]).
+ */
+export function introPlaying() {
+  return document.documentElement.dataset.intro === "play";
+}
+
+/** Browser only: calls back whenever html[data-intro] changes. */
+export function subscribeIntro(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-intro"],
+  });
+  return () => observer.disconnect();
+}

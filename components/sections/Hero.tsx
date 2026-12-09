@@ -6,6 +6,7 @@ import { ChapterLink } from "@/components/layout/ChapterLink";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Magnetic } from "@/components/ui/Magnetic";
+import { SakuraRainLazy } from "@/components/ui/SakuraRainLazy";
 import { ScrollDrift } from "@/components/ui/ScrollDrift";
 import { monoLabel } from "@/components/ui/styles";
 import { cn } from "@/lib/utils";
@@ -16,7 +17,8 @@ import { cn } from "@/lib/utils";
  * quiet space above them. From md the headline steps up to the display size;
  * from lg it spans two of the three columns, with the buttons and the link
  * on one line beneath it, at either edge. The wordmark is cut off by the
- * section's bottom edge.
+ * section's bottom edge. Petals fall over the background, under the text,
+ * buttons and wordmark.
  */
 export function Hero() {
   const { headline } = profile;
@@ -31,6 +33,7 @@ export function Hero() {
       id="hero"
       className="bg-bg grain relative flex min-h-svh w-full flex-col overflow-hidden"
     >
+      <SakuraRainLazy className="z-[5]" />
       <div className="grid flex-1 content-end gap-y-10 px-5 pt-[calc(var(--nav-height)+2.5rem)] pb-12 md:px-8 lg:grid-cols-[minmax(0,1fr)_34%_minmax(0,1fr)] lg:grid-rows-[1fr_auto] lg:gap-x-8 lg:gap-y-10 lg:pb-16">
         <div className="relative z-10 lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:self-end">
           <Eyebrow chapter="hero" />
